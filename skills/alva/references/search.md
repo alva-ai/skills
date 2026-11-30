@@ -1,11 +1,16 @@
 # Content Search
 
 Use the runtime's exposed web search tool for open-web research:
-news, public statements and source documents. Inspect relevant originals with
-its page-reading tools, following the exposed tool schema. X/Twitter post
-content follows [Twitter/X](#twitterx). If native search is unavailable, or a
-plain Feed/Automation script needs search, use the SDKs below. Do not invent a
-tool or call the managed search transport directly.
+news, public statements and published source documents. Inspect relevant
+originals with its page-reading tools, following the exposed tool schema.
+X/Twitter post content follows [Twitter/X](#twitterx). If native search is
+unavailable, or a plain Feed/Automation script needs search, use the SDKs below.
+Do not invent a tool or call the managed search transport directly.
+
+The routes in this file are complementary, not a fixed order. Choose by where
+the material is likely to live, and move to another route when the results point
+there. A specific original the user wants read follows
+[Finding An Original](#finding-an-original).
 
 Prices, financial datasets, exact account history and engagement metrics retain
 their [Data Skills](data-skills.md) routes. News, YouTube, Reddit and podcast
@@ -13,6 +18,35 @@ handle subscriptions remain in `feed_widgets`; search SDKs are in `unified_searc
 Apply [content-legitimacy.md](content-legitimacy.md): finding a page is not
 verification of its contents, and a source's opinion remains an attributed claim.
 For an existing Thesis's progress, use [Signals](thesis.md#thesis-tracking) first.
+
+## Finding An Original
+
+When the user wants a specific original (an investor letter, report, deck, memo,
+filing or transcript) rather than coverage of it, search where it is likely to
+be published or shared. Independent routes may share a tool round.
+
+- **Published by its owner:** the issuer's site and regulatory filings, then
+  open-web search with the exact title and a file-type or domain scope.
+- **Shared rather than published** (fund letters, sell-side or industry PDFs,
+  decks, memos): these travel as links in posts. Search for posts that link to
+  the document through the [Twitter/X](#twitterx) live search, narrowed to posts
+  carrying links when its contract supports that, and through
+  [Reddit](#reddit); resolve shortened links and open their targets.
+- **Leads already in hand:** coverage that quotes or links the document, or a
+  result whose title or URL shows a copy exists, tells you where it circulates.
+  Follow the lead on a route that can read it instead of repeating the query.
+
+A 403, 429, captcha or empty page means that route is blocked, not that the
+document is unavailable: switch route. Do not fetch search engines' result
+pages with raw HTTP requests. Respect logins, paywalls and access controls.
+
+Confirm a candidate is the requested document before relying on it: title,
+issuer, period or date, and length. For a copy on an unofficial host, name
+where it was found. Until the original is read, say that the answer rests on
+secondary sources.
+
+Ask the user for the file only after the routes that could plausibly hold it
+have been tried, and name the routes checked.
 
 ## Worldline
 
@@ -204,7 +238,8 @@ credentials or scope, ask the user to reconnect X in Alva. To see what the
 accounts they follow are saying, read those handles through the routes below.
 Keep these personal reads out of group channels.
 
-1. **Post-content or topic search:** when the catalog lists a live-search
+1. **Post-content or topic search, including posts that link
+   to a document or page:** when the catalog lists a live-search
    endpoint, use it per its current contract. Fetch one page first; follow its
    cursor only when more evidence is needed.
 2. **Known account or post:** use the catalog's `by-handle` timeline or
@@ -285,6 +320,7 @@ Start with the sources needed to answer the question. Expand when evidence is
 missing, contradictory, or broad coverage is requested; stop when the question
 is adequately supported. The wider-search patterns below apply when needed:
 
+- **Change the route, not only the query**: when several queries on one index return the same secondary coverage, another index or source type (X posts, Reddit, Worldline, the issuer's own pages) is the next step, not a reworded query.
 - **Multiple queries > one broad query**: 3-5 queries with genuinely different angles (price action, fundamentals, sentiment, events, controversy) produce far better coverage than one keyword dump. Dedup results by URL across queries.
 - **Oversample then rank**: Search for ~15 items per source, rank by engagement/freshness/relevance, keep top N. Never trust raw search order as quality order.
 - **Entity alias expansion**: When coverage or identity is uncertain, search both the symbol (`$NVDA`, `NVDA`) and the company name (`NVIDIA`). For crypto, include common aliases (`BTC`, `Bitcoin`, `#BTC`). Code should handle this expansion — don't rely on a single query string to cover all variants.

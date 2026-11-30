@@ -1,0 +1,83 @@
+# fix(alva): find a shared original before asking the user for the file (v1.38.2)
+
+## 1. Background and Current State
+
+- Issue #710 (prd, 2026-11-29): asked to read a fund's quarterly investor
+  letter, the agent searched only the open web, hand-rolled scrapers against
+  search-engine result pages, and asked the user to upload the PDF. After the
+  user said "use tweets", the X live search found the 167-page PDF in about
+  36 seconds.
+- v1.37.1 `references/search.md`:
+  - the opening sends "news, public statements and source documents" to
+    open-web search;
+  - the Twitter/X section covers post content, topics and accounts only;
+  - nothing says what a 403, 429 or captcha means, or when asking the user for
+    a file is appropriate;
+  - Search Quality Patterns widens queries, never the route.
+
+## 2. Problem Model and End-to-End Behavior
+
+- B1 — For a specific original, the agent searches where it is published or
+  shared: issuer and filings, open web, posts that link to it on X, Reddit.
+- B2 — Coverage or a result that shows a copy exists is a lead to follow on a
+  route that can read it.
+- B3 — A blocked route (403, 429, captcha, empty page) is not evidence that the
+  document is unavailable; the agent switches route and does not scrape
+  search-engine result pages.
+- B4 — The agent asks the user for the file only after the plausible routes
+  were tried, and names them.
+- B5 — A found copy is confirmed (title, issuer, period, length) and an
+  unofficial host is named; logins, paywalls and access controls are respected.
+- Unchanged: X routes still come from the social-feeds Data Skill catalog per
+  its current contract; no endpoint or query operator is inlined.
+
+## 3. Research, Findings, and Architecture Decision
+
+- D1 — State route choice as a principle (where the material lives) in the
+  opening, rather than add an X-specific exception for fund letters.
+- D2 — One short `Finding An Original` section holds B1-B5; the Twitter/X
+  route 1 label gains "posts that link to a document or page".
+- D3 — One Search Quality bullet covers the general case: change the route
+  when queries on one index keep returning the same secondary coverage.
+- D4 — Patch release v1.38.2 with its eval assertion.
+
+## 4. Implementation Design
+
+- Docs: `skills/alva/references/search.md`, `skills/alva/SKILL.md` (version).
+- Evals: new case `issue710.find-original-document`, two mutations in
+  `mutation-smoke.mjs`, the version check, both reports.
+
+### Serial Implementation Checklist
+
+- [x] Opening principle and `Finding An Original` (B1-B5, D1, D2).
+- [x] Twitter/X route 1 label and the Search Quality bullet (D2, D3).
+- [x] Eval case, mutations and version bump (D4).
+- [x] Regenerate the reports.
+
+## 5. Verification and E2E Design
+
+- `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
+  139/139 cases, 1788/1788 checks.
+- Baseline (`--treeish origin/main`): 137/139; the two failures are this
+  change (the version and the new case).
+- `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
+  130/130 mutations fail as expected, including the two new ones (asking the
+  user first; reading a blocked route as absence).
+- `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
+- E2E Required: no; documentation and eval change. The issue's scenario was
+  not replayed against a live agent.
+
+## 6. Human Decisions and Interaction
+
+- 2026-11-30: the human asked to review issue #710 and make search less rigid.
+
+## 7. Outcome and Evidence
+
+- B1-B5 and D1-D4 done as designed. Evidence is section 5.
+
+## 8. Remaining Work
+
+- Replay the issue's prompt on a build with this skill to confirm the agent
+  reaches the X route unprompted.
+- #709 (v1.38.0) also edits `references/search.md`; whichever merges second
+  rebases and re-pins the version.

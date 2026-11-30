@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.38.1",
+        "version: v1.38.2",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -3373,6 +3373,55 @@
           "includes": [
             "In a first-Thesis onboarding turn, use the labels in\n[Onboarding first Thesis](#onboarding-first-thesis) instead.",
             "`open_url` action, except in a first-Thesis onboarding turn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "issue710.find-original-document",
+      "group": "issue710",
+      "target": "corpus",
+      "description": "Finding a specific original document tries the routes where it is shared, treats a blocked route as blocked rather than absent, and asks the user for the file last.",
+      "section_includes": [
+        {
+          "file": "references/search.md",
+          "heading": "Finding An Original",
+          "label": "original document routes",
+          "includes": [
+            "search where it is likely to\nbe published or shared",
+            "Shared rather than published",
+            "through the [Twitter/X](#twitterx) live search",
+            "resolve shortened links and open their targets",
+            "tells you where it circulates",
+            "means that route is blocked, not that the\ndocument is unavailable",
+            "Do not fetch search engines' result\npages with raw HTTP requests",
+            "Respect logins, paywalls and access controls",
+            "Confirm a candidate is the requested document",
+            "Ask the user for the file only after the routes that could plausibly hold it\nhave been tried"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "Twitter/X",
+          "label": "X live search covers linked documents",
+          "includes": [
+            "including posts that link to a document"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "Search Quality Patterns",
+          "label": "switch route",
+          "includes": [
+            "Change the route, not only the query"
+          ]
+        }
+      ],
+      "file_includes": [
+        {
+          "file": "references/search.md",
+          "includes": [
+            "The routes in this file are complementary, not a fixed order"
           ]
         }
       ]

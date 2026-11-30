@@ -13,6 +13,20 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "find-original-ask-user-first",
+    file: "references/search.md",
+    remove: "Ask the user for the file only after the routes that could plausibly hold it",
+    replacement: "Ask the user for the file when open-web search does not find it",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
+    id: "find-original-blocked-means-absent",
+    file: "references/search.md",
+    remove: "means that route is blocked, not that the",
+    replacement: "means the",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
     id: "thesis-preview-no-field-write-prose",
     file: "references/thesis.md",
     remove: "without describing internal storage or field writes.",

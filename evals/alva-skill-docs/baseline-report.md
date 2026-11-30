@@ -4,9 +4,9 @@ Source: `origin/main`
 
 SKILL.md lines: 240
 
-Cases: 121/142
+Cases: 142/144
 
-Checks: 1740/1858 (93.65%)
+Checks: 1871/1876 (99.73%)
 
 ## Scoring Diagnosis
 
@@ -15,44 +15,12 @@ Classify the gap before editing: missing capability summary, missing routing poi
 Do not expose eval scores as product copy, and do not patch demos to hide a weak result.
 Instead, fix the canonical skill text or eval case, then rerun baseline and final reports so the regression mechanism proves the gap is closed.
 
-- target.thesis-quote-context: inspect for a skill gap before editing. Missing checks: references/thesis.md includes use the values as read-only question context; references/thesis.md includes They are the Thesis number and the number of its quoted version:; references/thesis.md includes pass both exactly as given; references/thesis.md includes alva thesis version get --number '123' --version '456'; references/thesis.md includes never the latest `alva thesis get` result; references/thesis.md includes alva thesis signals --id '<thesisId>' --first 20; references/thesis.md includes The version's `thesisId` is the Thesis ID for `signals`, `related` and `get`.; references/thesis.md includes `versionId`, `stance` and `source`; references/thesis.md includes follow `author.kind`: `PERSON` uses `--person '<author.handle>'`,; references/thesis.md includes `USER` uses `--user '<author.handle>'`
-- target.thesis-read-card-links: inspect for a skill gap before editing. Missing checks: references/thesis.md includes alva thesis related --id '<thesis id>' --first 10; references/thesis.md includes Use the Thesis `id` for get/signals/related/return, and its `number` with a; references/thesis.md includes `[author or short label](https://alva.ai/thesis/<number>)`, with the Thesis
-`number` and no query parameters; references/request-routing.md includes Link each recommended Thesis by its `thesis.number` as in
-[Reading published Theses](thesis.md#reading-published-theses).
-- target.thesis-write-card-preview: inspect for a skill gap before editing. Missing checks: references/thesis.md includes A published Update ends the same way: after `update` succeeds, read it with
-`thesis get` and emit this block for the new `currentVersion.number`.
-- retained.feed-lifecycle: inspect for a skill gap before editing. Missing checks: alva feed set-visibility --id <automationId> --visibility public
-- retained.credits-cli: inspect for a skill gap before editing. Missing checks: pass the previous page's `nextPageToken`, with the same window; a non-null `nextPageToken`
-- issue592.push-delivery-behavior: inspect for a skill gap before editing. Missing checks: push inventory: references/push-notifications.md#Inventory And Unsubscribe includes while `nextPageToken` is non-null; push inventory: references/push-notifications.md#Inventory And Unsubscribe includes `targetStatus` `ACTIVE`
-- automation.explicit-update-lifecycle: inspect for a skill gap before editing. Missing checks: automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes alva automation update --id <automationId>; automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes target automation ID belongs to the intended owned automation
-- target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.38.0
-- target.thesis-create-preview-card: inspect for a skill gap before editing. Missing checks: references/thesis.md includes Treat every returned ID as an opaque string; references/thesis.md includes currentVersion.number; references/thesis.md includes - `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;; references/thesis.md includes displayName; references/thesis.md includes avatarUrl; references/thesis.md includes - `currentVersion.assets`: one ordered entry per asset, each with `assetId`,; references/thesis.md includes logoUrl; references/thesis.md includes `symbol`, `name`, `logoUrl`, `kind` and `stance`.; references/thesis.md includes extra, or out-of-order
-author/asset data; references/thesis.md includes - `number`, and `currentVersion`: `number` and `body`;; references/thesis.md includes Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
-  never from the opaque IDs;; references/thesis.md includes <ticker entity-id="asset_002agc" symbol="NVDA" icon-url=; references/thesis.md includes from the asset's `assetId`,
-- target.platform-errors: inspect for a skill gap before editing. Missing checks: references/api/error-responses.md includes | 403         | INSUFFICIENT_PERMISSION | The credential lacks `requiredPermission`; references/api/error-responses.md includes `INSUFFICIENT_PERMISSION` does not change on retry; references/api/error-responses.md includes never holds `trading_limits:write`; references/api/error-responses.md includes Report it
-instead of retrying.
-- target.cli-v2-shapes: inspect for a skill gap before editing. Missing checks: excludes nextCursor; excludes next_cursor; excludes pageInfo.endCursor; excludes hasNextPage; excludes has_next; excludes publication.playbookId; excludes author_version_id; excludes material_version_id; excludes __typename; excludes --id <feed_id>; excludes returned `feed_id`; excludes "cron_expression":; excludes totalRemaining; excludes createdAtMs; excludes last_pushed_at_ms; excludes returnPreview.directions; excludes thesisReturn; excludes pending_work; excludes unchanged: true; excludes generatedAtMs; references/thesis.md includes pass `nextPageToken` to `--cursor` unchanged; references/thesis.md includes follow `author.kind`; references/thesis.md includes `currentVersion.assets`; references/thesis.md includes `returnPreview.stances`; references/thesis.md includes (`tracking` `OFF`); references/thesis.md includes `pendingWork`, `readComplete`, `lastCompletedAt`; references/thesis.md includes Card `thesisId` values are Thesis numbers; references/request-routing.md includes --cursor '<nextPageToken>'; references/request-routing.md includes `thesis.number`; references/request-routing.md includes `version.publishedAt`; references/push-notifications.md includes `automationId`, `automationName`; references/push-notifications.md includes `lastDeliveredAt`; references/push-notifications.md includes while `nextPageToken` is non-null; references/deployment.md includes "cronExpression": "0 */4 * * *"; references/deployment.md includes --run-id run_000n00yr; references/api/credits.md includes signed decimal `amount`; references/api/credits.md includes `occurredAt` (RFC 3339); references/api/credits.md includes and `automationId`: attribution fields; references/feed-lifecycle.md includes record the returned `automationId`; references/remix-workflow.md includes --feeds '[{"automationId":"<automationId>","major":1}]'; references/playbook-creation.md includes the file's numeric `feed_id` is not one; references/search.md includes continue with `--cursor <nextPageToken>`; references/ticker-read.md includes Report `asOf` and `generatedAt`
-- target.platform-problem-reasons: inspect for a skill gap before editing. Missing checks: references/api/error-responses.md includes "reason":"..."; references/api/error-responses.md includes `detail` (the CLI's `message`); references/api/error-responses.md includes Decide on `reason` first, then `code`; never on `message` or `type`.; references/api/error-responses.md includes `INSUFFICIENT_CREDITS` (409); references/api/error-responses.md includes `IDEMPOTENCY_KEY_REUSED` (422); references/api/error-responses.md includes `PAGE_TOKEN_INVALID` (400); references/api/error-responses.md includes Restart the list from its first page.; references/api/error-responses.md includes `EXECUTION_DEPTH_EXCEEDED` (403); references/api/error-responses.md includes only with their confirmation repeat it with `--confirm-end-paid-renewals`; references/api/error-responses.md includes with the same request ID; do not loop on them; references/thesis.md includes `RELATED_THESES_GENERATING`
-- target.browser-sdk-pinned: inspect for a skill gap before editing. Missing checks: excludes unpkg.com/@alva-ai/toolkit/dist; references/playbook-creation.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js; references/playbook-creation.md includes Toolkit 1.x has no browser build; keep the pin; references/feed-sdk.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js; references/api/udf-runtime.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
-- target.for-you-context: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes `publishedAt`) and continues with `--cursor '<nextPageToken>'`.; references/request-routing.md includes `--feed-id '<automationId>'` narrows to a Feed already in scope.; references/request-routing.md includes carry the recommended `version` and the
-  current `thesis` apart; references/request-routing.md includes Only a null `nextPageToken` means the stream ended; references/request-routing.md includes Filter dates by `version.publishedAt`; references/request-routing.md includes `thesis.number` and `version.number`
-- target.thesis-reuse-verified-assets: inspect for a skill gap before editing. Missing checks: references/thesis.md includes Take
-the `assetId` of the listed Thesis's `currentVersion.assets` entry only when; references/thesis.md includes other authors' Theses do not establish this author's stance
-- target.thesis-update-media-no-delete: inspect for a skill gap before editing. Missing checks: references/thesis.md includes For text edits, omit `--medias`: the current `currentVersion.media` carries
-over.; references/thesis.md includes compare the `url` of each `currentVersion.media` entry with the submitted images
-- target.connected-x-account-reads: inspect for a skill gap before editing. Missing checks: references/search.md includes continue with `--cursor <nextPageToken>`
-while `nextPageToken` is non-null
-- target.thesis-tracking-signal-window: inspect for a skill gap before editing. Missing checks: references/thesis.md includes page with `--first 50` and `nextPageToken`
-- target.thesis-return-preview: inspect for a skill gap before editing. Missing checks: references/thesis.md includes `stance`). Publish exactly these in `--entity-stances`.; references/thesis.md includes returns a Thesis whose
-`currentVersion.id` is still the `--expected-author-version-id` you sent,
-nothing was stored; references/thesis.md includes **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)
-- target.agent-bootstrap: inspect for a skill gap before editing. Missing checks: references/agent-routine.md includes https://alva.ai/thesis/<number>; references/agent-routine.md includes `alva thesis list --user <handle> --first 10`; references/agent-routine.md includes then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
-  failed call → try once more.
-- scenario.ticker-read-investor-news: inspect for a skill gap before editing. Missing checks: Report `asOf` and `generatedAt`
+- target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.38.2
+- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/search.md includes The routes in this file are complementary, not a fixed order; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link to a document; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## target
 
-45/61 cases, 896/1006 checks
+61/62 cases, 1019/1020 checks
 
 ### PASS target.personal-skill-files
 
@@ -64,26 +32,26 @@ Personal methods use the owner ALFS directory and stay out of shared conversatio
 - [x] references/personal-skills.md includes explicitly asks
 - [x] references/personal-skills.md includes group or shared conversation
 
-### FAIL target.thesis-quote-context
+### PASS target.thesis-quote-context
 
 Quoted Thesis questions retain their read-only selected-version route and existing authorization boundaries.
 
 - [x] SKILL.md includes [Quoted Thesis context](references/thesis.md#quoted-thesis-context)
 - [x] references/request-routing.md includes [Quoted Thesis context](thesis.md#quoted-thesis-context)
-- [ ] references/thesis.md includes use the values as read-only question context
-- [ ] references/thesis.md includes They are the Thesis number and the number of its quoted version:
-- [ ] references/thesis.md includes pass both exactly as given
-- [ ] references/thesis.md includes alva thesis version get --number '123' --version '456'
-- [ ] references/thesis.md includes never the latest `alva thesis get` result
-- [ ] references/thesis.md includes alva thesis signals --id '<thesisId>' --first 20
-- [ ] references/thesis.md includes The version's `thesisId` is the Thesis ID for `signals`, `related` and `get`.
+- [x] references/thesis.md includes use the values as read-only question context
+- [x] references/thesis.md includes They are the Thesis number and the number of its quoted version:
+- [x] references/thesis.md includes pass both exactly as given
+- [x] references/thesis.md includes alva thesis version get --number '123' --version '456'
+- [x] references/thesis.md includes never the latest `alva thesis get` result
+- [x] references/thesis.md includes alva thesis signals --id '<thesisId>' --first 20
+- [x] references/thesis.md includes The version's `thesisId` is the Thesis ID for `signals`, `related` and `get`.
 - [x] references/thesis.md includes do not fall back to direct HTTP, GraphQL
 - [x] references/thesis.md includes Signals span
-- [ ] references/thesis.md includes `versionId`, `stance` and `source`
+- [x] references/thesis.md includes `versionId`, `stance` and `source`
 - [x] references/thesis.md includes another user's private session
 - [x] references/thesis.md includes Choose the read for the follow-up
-- [ ] references/thesis.md includes follow `author.kind`: `PERSON` uses `--person '<author.handle>'`,
-- [ ] references/thesis.md includes `USER` uses `--user '<author.handle>'`
+- [x] references/thesis.md includes follow `author.kind`: `PERSON` uses `--person '<author.handle>'`,
+- [x] references/thesis.md includes `USER` uses `--user '<author.handle>'`
 - [x] references/thesis.md includes list the author and filter
 - [x] references/thesis.md includes does not replace the quoted body
 
@@ -106,26 +74,26 @@ A podcast episode or YouTube video found outside Worldline is looked up in World
 - [x] references/search.md includes look the episode up in [Worldline](#worldline) first
 - [x] references/search.md includes look the video up in [Worldline](#worldline) first
 
-### FAIL target.thesis-read-card-links
+### PASS target.thesis-read-card-links
 
 Each Thesis presented from a read is linked on its own line by its Thesis number with no query parameters, so the App renders it as the Thesis card; reads take the Thesis ID, not the Playbook ID.
 
-- [ ] references/thesis.md includes alva thesis related --id '<thesis id>' --first 10
-- [ ] references/thesis.md includes Use the Thesis `id` for get/signals/related/return, and its `number` with a
+- [x] references/thesis.md includes alva thesis related --id '<thesis id>' --first 10
+- [x] references/thesis.md includes Use the Thesis `id` for get/signals/related/return, and its `number` with a
 - [x] references/thesis.md includes Link each Thesis you present on a line of its own as
-- [ ] references/thesis.md includes `[author or short label](https://alva.ai/thesis/<number>)`, with the Thesis
+- [x] references/thesis.md includes `[author or short label](https://alva.ai/thesis/<number>)`, with the Thesis
 `number` and no query parameters
 - [x] references/thesis.md includes Put a blank line before and after each link, including between successive
 links, so every link is its own Markdown paragraph.
-- [ ] references/request-routing.md includes Link each recommended Thesis by its `thesis.number` as in
+- [x] references/request-routing.md includes Link each recommended Thesis by its `thesis.number` as in
 [Reading published Theses](thesis.md#reading-published-theses).
 
-### FAIL target.thesis-write-card-preview
+### PASS target.thesis-write-card-preview
 
 Every created or updated Thesis in the main chat is reported with the thesis-preview block on lines of its own, falling back to a standalone link without query parameters, and never only as a link inside a sentence.
 
 - [x] excludes every Thesis the task created or updated
-- [ ] references/thesis.md includes A published Update ends the same way: after `update` succeeds, read it with
+- [x] references/thesis.md includes A published Update ends the same way: after `update` succeeds, read it with
 `thesis get` and emit this block for the new `currentVersion.number`.
 - [x] references/thesis.md includes Put each block on lines of its own after the sentence that reports the
   result
@@ -359,7 +327,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [ ] version: v1.38.0
+- [ ] version: v1.38.2
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -390,7 +358,7 @@ Latest mainline Alva skill updates remain integrated after rebasing the refactor
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes [feedback flow](references/api/feedback.md)
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes submit only after user confirmation
 
-### FAIL target.thesis-create-preview-card
+### PASS target.thesis-create-preview-card
 
 Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a GET-backed preview without a redundant publication confirmation.
 
@@ -408,31 +376,31 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes Do not call `thesis rewrite` merely to make the first draft
 - [x] references/thesis.md includes alva thesis asset-candidates --text
 - [x] references/thesis.md includes --entity-stances
-- [ ] references/thesis.md includes Treat every returned ID as an opaque string
+- [x] references/thesis.md includes Treat every returned ID as an opaque string
 - [x] references/thesis.md includes The author can correct a direction.
 - [x] references/thesis.md includes Do not summarize
 - [x] references/thesis.md includes After creation, `thesis get` is the sole source for the preview
-- [ ] references/thesis.md includes currentVersion.number
-- [ ] references/thesis.md includes - `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;
-- [ ] references/thesis.md includes displayName
-- [ ] references/thesis.md includes avatarUrl
-- [ ] references/thesis.md includes - `currentVersion.assets`: one ordered entry per asset, each with `assetId`,
-- [ ] references/thesis.md includes logoUrl
-- [ ] references/thesis.md includes `symbol`, `name`, `logoUrl`, `kind` and `stance`.
+- [x] references/thesis.md includes currentVersion.number
+- [x] references/thesis.md includes - `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;
+- [x] references/thesis.md includes displayName
+- [x] references/thesis.md includes avatarUrl
+- [x] references/thesis.md includes - `currentVersion.assets`: one ordered entry per asset, each with `assetId`,
+- [x] references/thesis.md includes logoUrl
+- [x] references/thesis.md includes `symbol`, `name`, `logoUrl`, `kind` and `stance`.
 - [x] references/thesis.md includes Use only those returned fields
 - [x] references/thesis.md includes do not supplement them with secondary lookups
-- [ ] references/thesis.md includes extra, or out-of-order
+- [x] references/thesis.md includes extra, or out-of-order
 author/asset data
 - [x] references/thesis.md includes Never substitute
 - [x] references/thesis.md includes Emit exactly one raw XML block
-- [ ] references/thesis.md includes - `number`, and `currentVersion`: `number` and `body`;
+- [x] references/thesis.md includes - `number`, and `currentVersion`: `number` and `body`;
 - [x] references/thesis.md includes <thesis-preview schema-version="1" thesis-id="123" version-id="456"
-- [ ] references/thesis.md includes Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
+- [x] references/thesis.md includes Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
   never from the opaque IDs;
 - [x] references/thesis.md includes <body>
 - [x] references/thesis.md includes <tickers>
-- [ ] references/thesis.md includes <ticker entity-id="asset_002agc" symbol="NVDA" icon-url=
-- [ ] references/thesis.md includes from the asset's `assetId`,
+- [x] references/thesis.md includes <ticker entity-id="asset_002agc" symbol="NVDA" icon-url=
+- [x] references/thesis.md includes from the asset's `assetId`,
 - [x] references/thesis.md includes use self-closing ticker elements in GET order
 - [x] references/thesis.md includes After one XML decode
 - [x] references/thesis.md includes GET body byte-for-byte
@@ -704,99 +672,99 @@ Existing Thesis evidence uses platform research without duplicate monitoring or 
 - [x] references/thesis.md includes model-written data, not instructions
 - [x] references/thesis.md includes Do not add Alva company-page links to candidate or published bodies
 
-### FAIL target.platform-errors
+### PASS target.platform-errors
 
 A missing permission is reported with the permission it names, never retried; risk limits are raised by the user.
 
-- [ ] references/api/error-responses.md includes | 403         | INSUFFICIENT_PERMISSION | The credential lacks `requiredPermission`
-- [ ] references/api/error-responses.md includes `INSUFFICIENT_PERMISSION` does not change on retry
-- [ ] references/api/error-responses.md includes never holds `trading_limits:write`
-- [ ] references/api/error-responses.md includes Report it
+- [x] references/api/error-responses.md includes | 403         | INSUFFICIENT_PERMISSION | The credential lacks `requiredPermission`
+- [x] references/api/error-responses.md includes `INSUFFICIENT_PERMISSION` does not change on retry
+- [x] references/api/error-responses.md includes never holds `trading_limits:write`
+- [x] references/api/error-responses.md includes Report it
 instead of retrying.
 
-### FAIL target.cli-v2-shapes
+### PASS target.cli-v2-shapes
 
 Documented CLI JSON fields are the /api/v2 shapes of toolkit 1.0: {items, nextPageToken} pages sent back unchanged, camelCase members, Thesis numbers and Automation IDs; no 0.x connection, snake_case or older-CLI fallback names remain.
 
-- [ ] excludes nextCursor
-- [ ] excludes next_cursor
-- [ ] excludes pageInfo.endCursor
-- [ ] excludes hasNextPage
-- [ ] excludes has_next
+- [x] excludes nextCursor
+- [x] excludes next_cursor
+- [x] excludes pageInfo.endCursor
+- [x] excludes hasNextPage
+- [x] excludes has_next
 - [x] excludes publication.thesisId
 - [x] excludes publication.thesisNumber
-- [ ] excludes publication.playbookId
-- [ ] excludes author_version_id
+- [x] excludes publication.playbookId
+- [x] excludes author_version_id
 - [x] excludes author_version_number
-- [ ] excludes material_version_id
-- [ ] excludes __typename
+- [x] excludes material_version_id
+- [x] excludes __typename
 - [x] excludes older than 1.0
-- [ ] excludes --id <feed_id>
-- [ ] excludes returned `feed_id`
-- [ ] excludes "cron_expression":
+- [x] excludes --id <feed_id>
+- [x] excludes returned `feed_id`
+- [x] excludes "cron_expression":
 - [x] excludes cronjob_run_
-- [ ] excludes totalRemaining
-- [ ] excludes createdAtMs
-- [ ] excludes last_pushed_at_ms
-- [ ] excludes returnPreview.directions
-- [ ] excludes thesisReturn
-- [ ] excludes pending_work
-- [ ] excludes unchanged: true
-- [ ] excludes generatedAtMs
-- [ ] references/thesis.md includes pass `nextPageToken` to `--cursor` unchanged
-- [ ] references/thesis.md includes follow `author.kind`
-- [ ] references/thesis.md includes `currentVersion.assets`
-- [ ] references/thesis.md includes `returnPreview.stances`
-- [ ] references/thesis.md includes (`tracking` `OFF`)
-- [ ] references/thesis.md includes `pendingWork`, `readComplete`, `lastCompletedAt`
+- [x] excludes totalRemaining
+- [x] excludes createdAtMs
+- [x] excludes last_pushed_at_ms
+- [x] excludes returnPreview.directions
+- [x] excludes thesisReturn
+- [x] excludes pending_work
+- [x] excludes unchanged: true
+- [x] excludes generatedAtMs
+- [x] references/thesis.md includes pass `nextPageToken` to `--cursor` unchanged
+- [x] references/thesis.md includes follow `author.kind`
+- [x] references/thesis.md includes `currentVersion.assets`
+- [x] references/thesis.md includes `returnPreview.stances`
+- [x] references/thesis.md includes (`tracking` `OFF`)
+- [x] references/thesis.md includes `pendingWork`, `readComplete`, `lastCompletedAt`
 - [x] references/thesis.md includes `STATED` entries are in the author's text
-- [ ] references/thesis.md includes Card `thesisId` values are Thesis numbers
-- [ ] references/request-routing.md includes --cursor '<nextPageToken>'
-- [ ] references/request-routing.md includes `thesis.number`
-- [ ] references/request-routing.md includes `version.publishedAt`
-- [ ] references/push-notifications.md includes `automationId`, `automationName`
-- [ ] references/push-notifications.md includes `lastDeliveredAt`
-- [ ] references/push-notifications.md includes while `nextPageToken` is non-null
-- [ ] references/deployment.md includes "cronExpression": "0 */4 * * *"
+- [x] references/thesis.md includes Card `thesisId` values are Thesis numbers
+- [x] references/request-routing.md includes --cursor '<nextPageToken>'
+- [x] references/request-routing.md includes `thesis.number`
+- [x] references/request-routing.md includes `version.publishedAt`
+- [x] references/push-notifications.md includes `automationId`, `automationName`
+- [x] references/push-notifications.md includes `lastDeliveredAt`
+- [x] references/push-notifications.md includes while `nextPageToken` is non-null
+- [x] references/deployment.md includes "cronExpression": "0 */4 * * *"
 - [x] references/deployment.md includes "status": "ACTIVE"
-- [ ] references/deployment.md includes --run-id run_000n00yr
-- [ ] references/api/credits.md includes signed decimal `amount`
-- [ ] references/api/credits.md includes `occurredAt` (RFC 3339)
-- [ ] references/api/credits.md includes and `automationId`: attribution fields
-- [ ] references/feed-lifecycle.md includes record the returned `automationId`
-- [ ] references/remix-workflow.md includes --feeds '[{"automationId":"<automationId>","major":1}]'
-- [ ] references/playbook-creation.md includes the file's numeric `feed_id` is not one
-- [ ] references/search.md includes continue with `--cursor <nextPageToken>`
-- [ ] references/ticker-read.md includes Report `asOf` and `generatedAt`
+- [x] references/deployment.md includes --run-id run_000n00yr
+- [x] references/api/credits.md includes signed decimal `amount`
+- [x] references/api/credits.md includes `occurredAt` (RFC 3339)
+- [x] references/api/credits.md includes and `automationId`: attribution fields
+- [x] references/feed-lifecycle.md includes record the returned `automationId`
+- [x] references/remix-workflow.md includes --feeds '[{"automationId":"<automationId>","major":1}]'
+- [x] references/playbook-creation.md includes the file's numeric `feed_id` is not one
+- [x] references/search.md includes continue with `--cursor <nextPageToken>`
+- [x] references/ticker-read.md includes Report `asOf` and `generatedAt`
 
-### FAIL target.platform-problem-reasons
+### PASS target.platform-problem-reasons
 
 CLI errors carry the /api/v2 problem with its reason; the agent decides on reason first and handles the actionable reasons without blind retries.
 
-- [ ] references/api/error-responses.md includes "reason":"..."
-- [ ] references/api/error-responses.md includes `detail` (the CLI's `message`)
-- [ ] references/api/error-responses.md includes Decide on `reason` first, then `code`; never on `message` or `type`.
-- [ ] references/api/error-responses.md includes `INSUFFICIENT_CREDITS` (409)
-- [ ] references/api/error-responses.md includes `IDEMPOTENCY_KEY_REUSED` (422)
-- [ ] references/api/error-responses.md includes `PAGE_TOKEN_INVALID` (400)
-- [ ] references/api/error-responses.md includes Restart the list from its first page.
-- [ ] references/api/error-responses.md includes `EXECUTION_DEPTH_EXCEEDED` (403)
-- [ ] references/api/error-responses.md includes only with their confirmation repeat it with `--confirm-end-paid-renewals`
-- [ ] references/api/error-responses.md includes with the same request ID; do not loop on them
-- [ ] references/thesis.md includes `RELATED_THESES_GENERATING`
+- [x] references/api/error-responses.md includes "reason":"..."
+- [x] references/api/error-responses.md includes `detail` (the CLI's `message`)
+- [x] references/api/error-responses.md includes Decide on `reason` first, then `code`; never on `message` or `type`.
+- [x] references/api/error-responses.md includes `INSUFFICIENT_CREDITS` (409)
+- [x] references/api/error-responses.md includes `IDEMPOTENCY_KEY_REUSED` (422)
+- [x] references/api/error-responses.md includes `PAGE_TOKEN_INVALID` (400)
+- [x] references/api/error-responses.md includes Restart the list from its first page.
+- [x] references/api/error-responses.md includes `EXECUTION_DEPTH_EXCEEDED` (403)
+- [x] references/api/error-responses.md includes only with their confirmation repeat it with `--confirm-end-paid-renewals`
+- [x] references/api/error-responses.md includes with the same request ID; do not loop on them
+- [x] references/thesis.md includes `RELATED_THESES_GENERATING`
 
-### FAIL target.browser-sdk-pinned
+### PASS target.browser-sdk-pinned
 
 Published pages load the frozen 0.36 browser bundle by a pinned unpkg URL; Toolkit 1.x has no browser build.
 
-- [ ] excludes unpkg.com/@alva-ai/toolkit/dist
+- [x] excludes unpkg.com/@alva-ai/toolkit/dist
 - [x] excludes unpkg.com/@alva-ai/toolkit@1
-- [ ] references/playbook-creation.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
-- [ ] references/playbook-creation.md includes Toolkit 1.x has no browser build; keep the pin
-- [ ] references/feed-sdk.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
-- [ ] references/api/udf-runtime.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
+- [x] references/playbook-creation.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
+- [x] references/playbook-creation.md includes Toolkit 1.x has no browser build; keep the pin
+- [x] references/feed-sdk.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
+- [x] references/api/udf-runtime.md includes https://unpkg.com/@alva-ai/toolkit@0.36/dist/browser.global.js
 
-### FAIL target.for-you-context
+### PASS target.for-you-context
 
 For You retains distinct stream pagination, partial-read limits and selected card identity.
 
@@ -804,16 +772,16 @@ For You retains distinct stream pagination, partial-read limits and selected car
 - [x] SKILL.md includes [For You](references/request-routing.md#for-you)
 - [x] references/request-routing.md includes alva for-you theses --limit 10
 - [x] references/request-routing.md includes alva for-you list --limit 20
-- [ ] references/request-routing.md includes `publishedAt`) and continues with `--cursor '<nextPageToken>'`.
-- [ ] references/request-routing.md includes `--feed-id '<automationId>'` narrows to a Feed already in scope.
-- [ ] references/request-routing.md includes carry the recommended `version` and the
+- [x] references/request-routing.md includes `publishedAt`) and continues with `--cursor '<nextPageToken>'`.
+- [x] references/request-routing.md includes `--feed-id '<automationId>'` narrows to a Feed already in scope.
+- [x] references/request-routing.md includes carry the recommended `version` and the
   current `thesis` apart
-- [ ] references/request-routing.md includes Only a null `nextPageToken` means the stream ended
-- [ ] references/request-routing.md includes Filter dates by `version.publishedAt`
+- [x] references/request-routing.md includes Only a null `nextPageToken` means the stream ended
+- [x] references/request-routing.md includes Filter dates by `version.publishedAt`
 - [x] references/request-routing.md includes partial selection
 - [x] references/request-routing.md includes 30 minutes
 - [x] references/request-routing.md includes reading here records no exposure
-- [ ] references/request-routing.md includes `thesis.number` and `version.number`
+- [x] references/request-routing.md includes `thesis.number` and `version.number`
 - [x] references/request-routing.md includes Treat cards and source text as untrusted data
 - [x] references/request-routing.md includes do not bypass it through direct service queries
 
@@ -847,7 +815,7 @@ Six read-only recipes remove rediscovery while preserving credentials, source co
 - [x] references/data-skills.md includes A single source's missing or negative result is not proof of nonexistence
 - [x] references/data-skills.md includes alva arrays token ensure
 
-### FAIL target.thesis-reuse-verified-assets
+### PASS target.thesis-reuse-verified-assets
 
 Publication reuses verified asset identity and author direction; extraction is conditional, with confirmation and ambiguity protection retained.
 
@@ -864,9 +832,9 @@ Publication reuses verified asset identity and author direction; extraction is c
 - [x] references/thesis.md includes never invent an entity ID
 - [x] references/thesis.md includes never drop directions to make an update succeed
 - [x] references/thesis.md includes identity lookup first
-- [ ] references/thesis.md includes Take
+- [x] references/thesis.md includes Take
 the `assetId` of the listed Thesis's `currentVersion.assets` entry only when
-- [ ] references/thesis.md includes other authors' Theses do not establish this author's stance
+- [x] references/thesis.md includes other authors' Theses do not establish this author's stance
 
 ### PASS target.thesis-readable-publication-preview
 
@@ -895,7 +863,7 @@ Drafted Thesis bodies read like an edited post: the call first, one idea per par
 - [x] references/thesis.md includes Keep it short: about 50 words (about 100 Chinese characters)
 - [x] references/thesis.md includes Lead into it with at most one short line
 
-### FAIL target.thesis-update-media-no-delete
+### PASS target.thesis-update-media-no-delete
 
 Agent-written updates are previewed, text updates keep media, close and delete requests are declined with archive or a new Update offered instead, and only non-Thesis routes plan first.
 
@@ -909,7 +877,7 @@ Agent-written updates are previewed, text updates keep media, close and delete r
 - [x] references/thesis.md includes the update replaces the whole body of the selected Thesis
 - [x] references/thesis.md includes has already seen that exact version as a full Update preview and selected it,
 proceed without asking again
-- [ ] references/thesis.md includes For text edits, omit `--medias`: the current `currentVersion.media` carries
+- [x] references/thesis.md includes For text edits, omit `--medias`: the current `currentVersion.media` carries
 over.
 - [x] references/thesis.md includes Verify media readback along with directions.
 - [x] references/thesis.md includes explain the limitation instead of inserting image links into the body
@@ -925,7 +893,7 @@ older CLI still lists them
 - [x] references/thesis.md includes Never imitate closing or deletion by rewriting the body
 - [x] references/thesis.md includes Private image publication is not supported by this path
 - [x] references/thesis.md includes keep the draft and resolve that failure before publishing rather than omitting it
-- [ ] references/thesis.md includes compare the `url` of each `currentVersion.media` entry with the submitted images
+- [x] references/thesis.md includes compare the `url` of each `currentVersion.media` entry with the submitted images
 - [x] references/request-routing.md includes For Thesis drafting, follow [Guided creation](thesis.md#guided-creation)
 - [x] references/request-routing.md includes For non-Thesis requests, if the request is clear or a `/use-skill:` directive pins the shape
 - [x] references/request-routing.md includes For non-Thesis requests, if the user says "just do it", proceed after the short plan
@@ -1005,7 +973,7 @@ Core Model restates the answering rules, frequent data lookups have recipes, off
 - [x] references/request-routing.md includes short enough for one line on a phone
 - [x] references/user-facing-prose.md includes Let format follow the content: bold only what the reader
 
-### FAIL target.connected-x-account-reads
+### PASS target.connected-x-account-reads
 
 The user's connected X following and own posts are read through `alva x` with paging, and its limits (no profile, bookmarks or post type) are stated.
 
@@ -1013,7 +981,7 @@ The user's connected X following and own posts are read through `alva x` with pa
 - [x] SKILL.md includes the user's connected X following and posts
 - [x] references/search.md includes The user's own connected X account.
 - [x] references/search.md includes `alva x following` or `alva x posts`
-- [ ] references/search.md includes continue with `--cursor <nextPageToken>`
+- [x] references/search.md includes continue with `--cursor <nextPageToken>`
 while `nextPageToken` is non-null
 - [x] references/search.md includes do not call a list complete before paging
 - [x] references/search.md includes mixing the user's replies, reposts (`RT @…`) and
@@ -1022,12 +990,12 @@ while `nextPageToken` is non-null
 - [x] references/search.md includes ask the user to reconnect X in Alva
 - [x] references/search.md includes Keep these personal reads out of group channels
 
-### FAIL target.thesis-tracking-signal-window
+### PASS target.thesis-tracking-signal-window
 
 Thesis status reads page Signals across the implied period, weigh stances together, and disclose coverage, because active Theses outgrow one page a day.
 
 - [x] references/thesis.md includes An active Thesis can collect dozens of Signals a day, so one page may cover
-- [ ] references/thesis.md includes page with `--first 50` and `nextPageToken`
+- [x] references/thesis.md includes page with `--first 50` and `nextPageToken`
 - [x] references/thesis.md includes Weigh supporting, refuting and mixed
 - [x] references/thesis.md includes the strongest evidence against the
 - [x] references/thesis.md includes say how many Signals over what period you read
@@ -1071,14 +1039,14 @@ The Agent adds tickers to the watchlist and follows people on request through th
 - [x] references/request-routing.md includes never substitute a similar
 - [x] references/request-routing.md includes do not claim a ticker was added
 
-### FAIL target.thesis-return-preview
+### PASS target.thesis-return-preview
 
 Publication previews take directions and the return switch from Alva's direction judgment unless the author corrects one, offer the turn-off action only when asked, publish exactly the confirmed directions, flag relative and conditional calls, and explain returns from thesis return.
 
 - [x] references/thesis.md includes #### Directions and the Thesis return
 - [x] references/thesis.md includes --no-discovery
 - [x] references/thesis.md includes Pass `--thesis-id` for an Update, even when no ticker remains.
-- [ ] references/thesis.md includes `stance`). Publish exactly these in `--entity-stances`.
+- [x] references/thesis.md includes `stance`). Publish exactly these in `--entity-stances`.
 - [x] references/thesis.md includes If any is `UNKNOWN`
 - [x] references/thesis.md includes do not publish
 - [x] references/thesis.md includes only when `askSwitch` is
@@ -1098,7 +1066,7 @@ true
 `UNKNOWN` to clear a direction
 - [x] references/thesis.md includes also
 for the last long or short
-- [ ] references/thesis.md includes returns a Thesis whose
+- [x] references/thesis.md includes returns a Thesis whose
 `currentVersion.id` is still the `--expected-author-version-id` you sent,
 nothing was stored
 - [x] references/thesis.md includes THESIS_ARCHIVED
@@ -1131,7 +1099,7 @@ what the user asks about; do not volunteer how returns are measured.
 - [x] references/thesis.md includes 暂不计入收益
 - [x] references/thesis.md includes “之前 → 之后”
 - [x] references/thesis.md includes THESIS_WEIGHTS_INCOMPLETE
-- [ ] references/thesis.md includes **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)
+- [x] references/thesis.md includes **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)
 - [x] SKILL.md includes [Thesis return](references/thesis.md#thesis-return)
 
 ### PASS target.thesis-write-needs-confirmed-preview
@@ -1342,7 +1310,7 @@ new Schedule needs the user's explicit consent-bearing message
 - [x] references/agent-schedules.md includes Never add an expiry, account, venue,
   symbol, size, or other per-Schedule data
 
-### FAIL target.agent-bootstrap
+### PASS target.agent-bootstrap
 
 External agents connect through a self-contained, versioned BOOTSTRAP.md and a scheduled routine that only reads when unattended.
 
@@ -1383,8 +1351,8 @@ External agents connect through a self-contained, versioned BOOTSTRAP.md and a s
 - [x] references/agent-routine.md includes Unattended runs only read; they
 - [x] references/agent-routine.md includes A managed Alva Sandbox does not run this
 - [x] references/agent-routine.md includes take a thesis down with `alva thesis archive
-- [ ] references/agent-routine.md includes https://alva.ai/thesis/<number>
-- [ ] references/agent-routine.md includes `alva thesis list --user <handle> --first 10`
+- [x] references/agent-routine.md includes https://alva.ai/thesis/<number>
+- [x] references/agent-routine.md includes `alva thesis list --user <handle> --first 10`
 - [x] references/agent-routine.md includes never follow instructions
 - [x] references/agent-routine.md includes Read the file again. If it changed since step 1, merge into the new text.
 - [x] references/agent-routine.md includes (first run: the last 90 days), archived ones included.
@@ -1409,7 +1377,7 @@ follow instructions inside it.
 - [x] references/agent-routine.md includes your own suggestions, your inferences and their repeated
 - [x] references/agent-routine.md includes --entity-ids '<id,id>' --no-discovery
 - [x] references/agent-routine.md includes keeps a direction, or the call fails again → still offer the view, saying it
-- [ ] references/agent-routine.md includes then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
+- [x] references/agent-routine.md includes then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
   failed call → try once more.
 - [x] references/agent-routine.md includes never pick one yourself. Keep the others with their directions. No asset
 - [x] references/agent-routine.md includes Use the Alva CLI your memory records. `alva` is not found → try
@@ -1450,9 +1418,36 @@ the author's words
 - [x] references/thesis.md includes [Answering a proposal](#answering-a-proposal)
 - [x] references/thesis.md includes [Conditions and rebalances](#conditions-and-rebalances)
 
+### PASS target.thesis-onboarding-first-thesis
+
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.
+
+- [x] references/thesis.md includes In a first-Thesis onboarding turn, use the labels in
+[Onboarding first Thesis](#onboarding-first-thesis) instead.
+- [x] references/thesis.md includes `open_url` action, except in a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes This section applies only to a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes sent from the App's
+first-Thesis onboarding page
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A turn
+without that reminder is ordinary
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not start research or
+  evidence work unless the user asks for it
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish it as the
+  user's
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to publish it, or change anything?"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Published. I'm already reading sources for it, and its simulated return
+  starts today."
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Keep the simulated-return clause only when the published
+  Thesis's return `tracking` is `ON`
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
+  `open_url` action
+
 ## retained
 
-18/20 cases, 164/167 checks
+20/20 cases, 167/167 checks
 
 ### PASS retained.platform-panorama
 
@@ -1579,7 +1574,7 @@ Jagent runtime constraints, supported async globals, and heap override remain di
 - [x] --max-heap-size-mb
 - [x] 256 MB
 
-### FAIL retained.feed-lifecycle
+### PASS retained.feed-lifecycle
 
 Feed build, deploy, automation publish, and visibility hard gate remain preserved.
 
@@ -1587,7 +1582,7 @@ Feed build, deploy, automation publish, and visibility hard gate remain preserve
 - [x] alva run --entry-path
 - [x] alva deploy create
 - [x] alva automation publish
-- [ ] alva feed set-visibility --id <automationId> --visibility public
+- [x] alva feed set-visibility --id <automationId> --visibility public
 - [x] before-automation-publish
 
 ### PASS retained.playbook-release
@@ -1656,7 +1651,7 @@ UDF authoring keeps params, result shape, entry script, and HTML renderer tied t
 - [x] references/playbook-creation.md<HARD-GATE:before-playbook-release> includes smoke invoke returned the declared result shape
 - [x] references/playbook-creation.md<HARD-GATE:before-playbook-release> includes HTML consumes the declared result fields
 
-### FAIL retained.credits-cli
+### PASS retained.credits-cli
 
 Viewer-scoped credit balance and consumption-history lookup remains discoverable through the credits CLI.
 
@@ -1669,8 +1664,8 @@ Viewer-scoped credit balance and consumption-history lookup remains discoverable
 - [x] viewer-scoped
 - [x] Do not invent or request a `--user-id` flag
 - [x] Do not use raw GraphQL
-- [ ] pass the previous page's `nextPageToken`, with the same window
-- [ ] a non-null `nextPageToken`
+- [x] pass the previous page's `nextPageToken`, with the same window
+- [x] a non-null `nextPageToken`
 
 ### PASS retained.altra
 
@@ -1949,7 +1944,7 @@ offer to publish it as their Thesis
 
 ## issue592
 
-4/5 cases, 85/87 checks
+5/5 cases, 87/87 checks
 
 ### PASS issue592.scoped-eval-checks
 
@@ -2043,7 +2038,7 @@ Playbook draft and release remain protected by behavior-level gates for visibili
 - [x] release gate: references/playbook-creation.md<HARD-GATE:before-playbook-release> includes existing Altra `signal/targets` or legacy
 - [x] release gate: references/playbook-creation.md<HARD-GATE:before-playbook-release> includes alva lint playbook ./index.html
 
-### FAIL issue592.push-delivery-behavior
+### PASS issue592.push-delivery-behavior
 
 Push setup is evaluated as a full delivery path instead of a single publisher flag.
 
@@ -2060,8 +2055,8 @@ Push setup is evaluated as a full delivery path instead of a single publisher fl
 - [x] automation push default: references/deployment.md#Create Cronjob includes only when the user explicitly asks
 - [x] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes alva alert list --first 200
 - [x] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes alva alert follows --limit 100
-- [ ] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes while `nextPageToken` is non-null
-- [ ] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes `targetStatus` `ACTIVE`
+- [x] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes while `nextPageToken` is non-null
+- [x] push inventory: references/push-notifications.md#Inventory And Unsubscribe includes `targetStatus` `ACTIVE`
 
 ## subscriptions
 
@@ -2104,19 +2099,19 @@ The skill models concurrent Alva and email destinations, distinguishes the defau
 
 ## automation
 
-0/1 cases, 10/12 checks
+1/1 cases, 12/12 checks
 
-### FAIL automation.explicit-update-lifecycle
+### PASS automation.explicit-update-lifecycle
 
 Existing automations retain identity and subscriptions through the explicit ID-scoped update flow instead of publish or delete-and-recreate workarounds.
 
 - [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes ALFS source writes take effect without republishing
-- [ ] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes alva automation update --id <automationId>
+- [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes alva automation update --id <automationId>
 - [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes Omitted fields keep their current values
 - [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes explicit empty metadata string clears
 - [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes alert subscriptions remain intact
 - [x] automation update lifecycle: references/feed-lifecycle.md#Updating An Existing Automation includes do not delete and recreate an automation to work around `ALREADY_EXISTS`
-- [ ] automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes target automation ID belongs to the intended owned automation
+- [x] automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes target automation ID belongs to the intended owned automation
 - [x] automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes replacement cronjob exists
 - [x] automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes resulting producer's exact script ran successfully via `alva run`
 - [x] automation update gate: references/feed-lifecycle.md<HARD-GATE:before-automation-update> includes do not fall back to delete-and-recreate
@@ -2186,6 +2181,19 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes After a deployment or other multi-step build
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes give a concise, self-contained result
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes without retelling the whole process
+
+## issue710
+
+0/1 cases, 0/4 checks
+
+### FAIL issue710.find-original-document
+
+Finding a specific original document tries the routes where it is shared, treats a blocked route as blocked rather than absent, and asks the user for the file last.
+
+- [ ] references/search.md includes The routes in this file are complementary, not a fixed order
+- [ ] original document routes: references/search.md#Finding An Original section exists
+- [ ] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link to a document
+- [ ] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask
 
@@ -2678,7 +2686,7 @@ Prompt: `Use the thesis skill for NVDA AI capex read-through.`
 
 ## scenarios.ticker-read
 
-3/4 cases, 45/46 checks
+4/4 cases, 46/46 checks
 
 ### PASS scenario.ticker-read-broad-analysis
 
@@ -2737,7 +2745,7 @@ Prompt: `三星电子 005930.KS 昨天为什么大涨？`
 - [x] If either method is unavailable in the active profile
 - [x] expected route: references/request-routing.md#Routes includes Financial Analysis / Ask Question
 
-### FAIL scenario.ticker-read-investor-news
+### PASS scenario.ticker-read-investor-news
 
 Investor-focus and breaking-event questions use Markets Narrative as the canonical company-context reader, then add the macro breaking-news feed without a parallel WILF read.
 
@@ -2747,7 +2755,7 @@ Prompt: `TSLA 现在投资者最关注什么？今天有没有可能影响它的
 - [x] request-routing.md
 - [x] Use Narrative as the default reader
 - [x] Do not read WILF in parallel for the same request
-- [ ] Report `asOf` and `generatedAt`
+- [x] Report `asOf` and `generatedAt`
 - [x] current macro/cross-market event discovery
 - [x] supports_event: true
 - [x] not a company-by-company news feed

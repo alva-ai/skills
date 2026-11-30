@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 142/142
+Cases: 144/144
 
-Checks: 1858/1858 (100.00%)
+Checks: 1885/1885 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-61/61 cases, 1006/1006 checks
+62/62 cases, 1020/1020 checks
 
 ### PASS target.personal-skill-files
 
@@ -326,7 +326,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.38.0
+- [x] version: v1.38.2
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -1417,6 +1417,33 @@ the author's words
 - [x] references/thesis.md includes [Answering a proposal](#answering-a-proposal)
 - [x] references/thesis.md includes [Conditions and rebalances](#conditions-and-rebalances)
 
+### PASS target.thesis-onboarding-first-thesis
+
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.
+
+- [x] references/thesis.md includes In a first-Thesis onboarding turn, use the labels in
+[Onboarding first Thesis](#onboarding-first-thesis) instead.
+- [x] references/thesis.md includes `open_url` action, except in a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes This section applies only to a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes sent from the App's
+first-Thesis onboarding page
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A turn
+without that reminder is ordinary
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not start research or
+  evidence work unless the user asks for it
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish it as the
+  user's
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to publish it, or change anything?"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Published. I'm already reading sources for it, and its simulated return
+  starts today."
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Keep the simulated-return clause only when the published
+  Thesis's return `tracking` is `ON`
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
+  `open_url` action
+
 ## retained
 
 20/20 cases, 167/167 checks
@@ -2153,6 +2180,32 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes After a deployment or other multi-step build
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes give a concise, self-contained result
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes without retelling the whole process
+
+## issue710
+
+1/1 cases, 13/13 checks
+
+### PASS issue710.find-original-document
+
+Finding a specific original document tries the routes where it is shared, treats a blocked route as blocked rather than absent, and asks the user for the file last.
+
+- [x] references/search.md includes The routes in this file are complementary, not a fixed order
+- [x] original document routes: references/search.md#Finding An Original includes search where it is likely to
+be published or shared
+- [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
+- [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
+- [x] original document routes: references/search.md#Finding An Original includes resolve shortened links and open their targets
+- [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
+- [x] original document routes: references/search.md#Finding An Original includes means that route is blocked, not that the
+document is unavailable
+- [x] original document routes: references/search.md#Finding An Original includes Do not fetch search engines' result
+pages with raw HTTP requests
+- [x] original document routes: references/search.md#Finding An Original includes Respect logins, paywalls and access controls
+- [x] original document routes: references/search.md#Finding An Original includes Confirm a candidate is the requested document
+- [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it
+have been tried
+- [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link to a document
+- [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask
 
