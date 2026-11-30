@@ -3146,15 +3146,16 @@
       "id": "target.thesis-onboarding-first-thesis",
       "group": "target",
       "target": "corpus",
-      "description": "In the first-Thesis onboarding session (the session profile's First Thesis purpose) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
+      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
       "section_includes": [
         {
           "file": "references/thesis.md",
           "heading": "Onboarding first Thesis",
           "label": "onboarding first-Thesis rules",
           "includes": [
-            "applies only in the first-Thesis onboarding session",
-            "\"Session Purpose: First Thesis\"",
+            "This section applies only to a first-Thesis onboarding turn",
+            "sent from the App's\nfirst-Thesis onboarding page",
+            "A turn\nwithout that reminder is ordinary",
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
             "never publish it as the\n  user's",
@@ -3171,8 +3172,8 @@
         {
           "file": "references/thesis.md",
           "includes": [
-            "In the first-Thesis onboarding session, use the labels in\n[Onboarding first Thesis](#onboarding-first-thesis) instead.",
-            "`open_url` action, except in the first-Thesis onboarding session"
+            "In a first-Thesis onboarding turn, use the labels in\n[Onboarding first Thesis](#onboarding-first-thesis) instead.",
+            "`open_url` action, except in a first-Thesis onboarding turn"
           ]
         }
       ]

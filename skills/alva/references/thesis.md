@@ -293,12 +293,14 @@ need not be confirmed again.
 
 ## Onboarding first Thesis
 
-This section applies only in the first-Thesis onboarding session: the session
-profile has a "Session Purpose: First Thesis" section. There the user is
-writing their first Thesis as a step of App onboarding, and the App moves on
-with its own Continue button once a Thesis is published. Everywhere else,
-ignore this section. The rest of this reference still applies; where they
-differ, this section decides in that session.
+This section applies only to a first-Thesis onboarding turn: the user's
+message carries a system reminder that it was sent from the App's
+first-Thesis onboarding page. There the user is writing their first Thesis as
+a step of App onboarding, in the main conversation with Alva, and the App
+moves on with its own Continue button once a Thesis is published. A turn
+without that reminder is ordinary, even in the same conversation right after
+an onboarding turn: ignore this section there. The rest of this reference
+still applies; where they differ, this section decides in an onboarding turn.
 
 - Draft fast. Draft from the user's own words. Do not start research or
   evidence work unless the user asks for it; record unverified premises in
@@ -530,7 +532,7 @@ Stop if declined.
 When `PresentActions` is available, always end the preview with localized
 `send_prompt` actions: “发布这一版” / "Publish this version" and “修改” / "Edit",
 plus “关闭收益并发布” / "Turn off return and publish" only when `askSwitch` is
-true. In the first-Thesis onboarding session, use the labels in
+true. In a first-Thesis onboarding turn, use the labels in
 [Onboarding first Thesis](#onboarding-first-thesis) instead. Do not repeat them
 in prose. Name the displayed candidate in the publish
 prompt so it is tied to that candidate and its settings, including the
@@ -625,7 +627,7 @@ malformed field is failure. On incomplete GET data, report the created ID and
 only verified fields in plain text; do not emit partial XML. The preview is a
 completion card, not another confirmation gate. If an authoritative HTTPS Thesis
 URL is available and `PresentActions` is supported, also offer it as an
-`open_url` action, except in the first-Thesis onboarding session; otherwise use
+`open_url` action, except in a first-Thesis onboarding turn; otherwise use
 the existing preview card without inventing a URL.
 
 A published Update ends the same way: after `update` succeeds, read it with

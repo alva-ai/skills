@@ -259,6 +259,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-create-preview-card", "target.useful-next-step-actions"],
   },
   {
+    id: "thesis-onboarding-sticks-to-the-conversation",
+    file: "references/thesis.md",
+    remove: "A turn\nwithout that reminder is ordinary, even in the same conversation right after\nan onboarding turn: ignore this section there.",
+    replacement: "Once the conversation has had an onboarding turn, keep following this section.",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "thesis-onboarding-return-clause-unless-off",
     file: "references/thesis.md",
     remove: "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`;",
