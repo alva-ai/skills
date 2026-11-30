@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 142/142
+Cases: 144/144
 
-Checks: 1858/1858 (100.00%)
+Checks: 1910/1910 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-61/61 cases, 1006/1006 checks
+62/62 cases, 1020/1020 checks
 
 ### PASS target.personal-skill-files
 
@@ -326,7 +326,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.38.0
+- [x] version: v1.38.2
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -1417,6 +1417,33 @@ the author's words
 - [x] references/thesis.md includes [Answering a proposal](#answering-a-proposal)
 - [x] references/thesis.md includes [Conditions and rebalances](#conditions-and-rebalances)
 
+### PASS target.thesis-onboarding-first-thesis
+
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.
+
+- [x] references/thesis.md includes In a first-Thesis onboarding turn, use the labels in
+[Onboarding first Thesis](#onboarding-first-thesis) instead.
+- [x] references/thesis.md includes `open_url` action, except in a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes This section applies only to a first-Thesis onboarding turn
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes sent from the App's
+first-Thesis onboarding page
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A turn
+without that reminder is ordinary
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not start research or
+  evidence work unless the user asks for it
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish it as the
+  user's
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to publish it, or change anything?"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Published. I'm already reading sources for it, and its simulated return
+  starts today."
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Keep the simulated-return clause only when the published
+  Thesis's return `tracking` is `ON`
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
+  `open_url` action
+
 ## retained
 
 20/20 cases, 167/167 checks
@@ -2153,6 +2180,53 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes After a deployment or other multi-step build
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes give a concise, self-contained result
 - [x] concise completion update: references/user-facing-prose.md#Final Replies includes without retelling the whole process
+
+## issue710
+
+1/1 cases, 38/38 checks
+
+### PASS issue710.find-original-document
+
+Search routes are chosen by where material lives; a specific original is looked for where it is shared, a blocked route is not absence, access boundaries hold, and the user is asked for the file last.
+
+- [x] excludes filter:links
+- [x] references/request-routing.md includes original-document search follow [search.md](search.md)
+- [x] SKILL.md includes finding an original document
+- [x] route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order
+- [x] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
+- [x] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
+- [x] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
+- [x] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
+- [x] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
+- [x] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
+- [x] route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)
+- [x] route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)
+- [x] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
+- [x] original document routes: references/search.md#Finding An Original includes be published or shared
+- [x] original document routes: references/search.md#Finding An Original includes SEC filings and corporate event transcripts
+- [x] original document routes: references/search.md#Finding An Original includes analyst and shareholder meetings, conference presentations, guidance
+- [x] original document routes: references/search.md#Finding An Original includes then [YouTube](#youtube) for a
+- [x] original document routes: references/search.md#Finding An Original includes For a paywalled wire story, see the free source
+- [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
+- [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
+- [x] original document routes: references/search.md#Finding An Original includes narrowed to posts carrying links as its contract describes
+- [x] original document routes: references/search.md#Finding An Original includes Open each target from the expanded link and preview title the X results carry
+- [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
+- [x] original document routes: references/search.md#Finding An Original includes sell-side or industry PDFs
+- [x] original document routes: references/search.md#Finding An Original includes A copy anyone can open is fair to read, wherever it is hosted
+- [x] original document routes: references/search.md#Finding An Original includes do not defeat a login, paywall or access control
+- [x] original document routes: references/search.md#Finding An Original includes the full document rather than an excerpt
+- [x] original document routes: references/search.md#Finding An Original includes not publisher-verified
+- [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked
+- [x] original document routes: references/search.md#Finding An Original includes say what was actually inspected and limit claims to it
+- [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
+- [x] free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint
+- [x] free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event
+- [x] free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
+- [x] Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill
+- [x] Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes
+- [x] Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried
+- [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask
 

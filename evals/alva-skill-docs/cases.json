@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.38.1",
+        "version: v1.38.2",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -3375,6 +3375,108 @@
             "`open_url` action, except in a first-Thesis onboarding turn"
           ]
         }
+      ]
+    },
+    {
+      "id": "issue710.find-original-document",
+      "group": "issue710",
+      "target": "corpus",
+      "description": "Search routes are chosen by where material lives; a specific original is looked for where it is shared, a blocked route is not absence, access boundaries hold, and the user is asked for the file last.",
+      "section_includes": [
+        {
+          "file": "references/search.md",
+          "heading": "Content Search",
+          "label": "route choice and blocked routes",
+          "includes": [
+            "complementary, not a fixed order",
+            "when one keeps returning the same secondary coverage or is blocked",
+            "means that route is blocked, not that the material is unavailable",
+            "not fetch search engines' result pages with raw HTTP requests",
+            "Anything publicly reachable on the web is in scope",
+            "including a public copy of material that sits behind a login or paywall",
+            "the only limit is defeating a login, paywall or access control itself",
+            "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)",
+            "Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)",
+            "neither is a blocked route"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "Finding An Original",
+          "label": "original document routes",
+          "includes": [
+            "be published or shared",
+            "SEC filings and corporate event transcripts",
+            "analyst and shareholder meetings, conference presentations, guidance",
+            "then [YouTube](#youtube) for a",
+            "For a paywalled wire story, see the free source",
+            "Shared rather than published",
+            "through the [Twitter/X](#twitterx) live search",
+            "narrowed to posts carrying links as its contract describes",
+            "Open each target from the expanded link and preview title the X results carry",
+            "tells you where it circulates",
+            "sell-side or industry PDFs",
+            "A copy anyone can open is fair to read, wherever it is hosted",
+            "do not defeat a login, paywall or access control",
+            "the full document rather than an excerpt",
+            "not publisher-verified",
+            "Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked",
+            "say what was actually inspected and limit claims to it"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "Twitter/X",
+          "label": "X live search covers linked documents",
+          "includes": [
+            "including posts that link"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "News",
+          "label": "free source page for a wire story",
+          "includes": [
+            "a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint",
+            "the publisher's own page or another free page reporting the same event",
+            "A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "YouTube",
+          "label": "Arrays video route before giving up",
+          "includes": [
+            "if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill",
+            "Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes",
+            "say you could not read the transcript and name the routes tried"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "Search Quality Patterns",
+          "label": "switch route",
+          "includes": [
+            "Change the route, not only the query"
+          ]
+        }
+      ],
+      "file_includes": [
+        {
+          "file": "references/request-routing.md",
+          "includes": [
+            "original-document search follow [search.md](search.md)"
+          ]
+        },
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "finding an original document"
+          ]
+        }
+      ],
+      "excludes": [
+        "filter:links"
       ]
     }
   ]
