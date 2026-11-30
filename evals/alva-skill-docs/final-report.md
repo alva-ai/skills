@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 144/144
 
-Checks: 1900/1900 (100.00%)
+Checks: 1901/1901 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -2183,7 +2183,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-1/1 cases, 28/28 checks
+1/1 cases, 29/29 checks
 
 ### PASS issue710.find-original-document
 
@@ -2206,7 +2206,8 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] original document routes: references/search.md#Finding An Original includes SEC filings and earnings call transcripts come from
 - [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
 - [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
-- [x] original document routes: references/search.md#Finding An Original includes resolve shortened links and open their targets
+- [x] original document routes: references/search.md#Finding An Original includes narrowed to posts carrying links as its contract describes
+- [x] original document routes: references/search.md#Finding An Original includes Open each target from the expanded link and preview title the X results carry
 - [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
 - [x] original document routes: references/search.md#Finding An Original includes sell-side or industry PDFs
 - [x] original document routes: references/search.md#Finding An Original includes A copy anyone can open is fair to read, wherever it is hosted

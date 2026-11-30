@@ -76,6 +76,13 @@ const MUTATIONS = [
     expectFailedCases: ["issue710.find-original-document"],
   },
   {
+    id: "find-original-resolve-short-links",
+    file: "references/search.md",
+    remove: "Open each target from",
+    replacement: "Resolve each shortened link before opening it, ignoring",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
     id: "search-route-pointer-dropped",
     file: "references/request-routing.md",
     remove: " Web, X, Worldline and original-document search follow [search.md](search.md).",

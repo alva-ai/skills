@@ -19,6 +19,8 @@
 
 - B1 — For a specific original, the agent searches where it is published or
   shared: issuer and filings, open web, posts that link to it on X, Reddit.
+  On X it narrows to posts carrying links and opens the expanded link and
+  preview title the results carry, without resolving t.co links itself.
 - B2 — Coverage or a result that shows a copy exists is a lead to follow on a
   route that can read it.
 - B3 — A blocked route (403, 429, captcha, empty page) is not evidence that the
@@ -38,7 +40,9 @@
 - B7 — B3 and route switching apply to every search, not only to originals,
   and the agent reaches `search.md` from the Ask route.
 - Unchanged: X routes still come from the social-feeds Data Skill catalog per
-  its current contract; no endpoint or query operator is inlined.
+  its current contract; no endpoint, query operator or field name is inlined.
+  The link-narrowing and expanded-link wording relies on arrays-skills v1.1.23
+  (alva-ai/arrays-skills#4), live in prd, stg and x402 since 2026-11-30.
 
 ## 3. Research, Findings, and Architecture Decision
 
@@ -75,7 +79,7 @@
 - Docs: `skills/alva/references/search.md`, `request-routing.md`,
   `data-skills.md`, `skills/alva/SKILL.md` (pointer and version).
 - Evals: new case `issue710.find-original-document` (it also excludes
-  `filter:links`), ten mutations in `mutation-smoke.mjs`, the version check,
+  `filter:links`), eleven mutations in `mutation-smoke.mjs`, the version check,
   both reports.
 
 ### Serial Implementation Checklist
@@ -86,6 +90,7 @@
 - [x] Regenerate the reports.
 - [x] Apply the review findings (B6, B7, D5, D6) and regenerate.
 - [x] Apply the second review's findings (B5, B6, D7) and regenerate.
+- [x] Read X links from the expanded link once arrays-skills v1.1.23 is live (B1).
 
 ## 5. Verification and E2E Design
 
@@ -94,12 +99,13 @@
 - Baseline (`--treeish origin/main`): 137/139; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  138/138 mutations fail as expected, including the ten new ones (asking the
+  139/139 mutations fail as expected, including the eleven new ones (asking the
   user first; asking before trying the routes; reading a blocked route as
   absence; treating an Arrays 401 as a blocked route; dropping the X route;
   allowing result-page scraping; defeating a paywall; putting public copies of
   paywalled material out of scope; summarizing an unread original from
-  coverage; dropping the pointer from `request-routing.md`).
+  coverage; resolving short links instead of reading the expanded link;
+  dropping the pointer from `request-routing.md`).
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
 - E2E Required: no; documentation and eval change. The issue's scenario was
   not replayed against a live agent.

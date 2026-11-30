@@ -44,9 +44,10 @@ be published or shared. Independent routes may share a tool round.
 - **Shared rather than published** (fund letters, sell-side or industry PDFs,
   research reports, decks, memos): these travel as links in public posts.
   Search for posts that link to it through the [Twitter/X](#twitterx) live
-  search, narrowed to posts carrying links when its contract supports that, and
-  through [Reddit](#reddit) if X does not turn it up; resolve shortened links
-  and open their targets.
+  search, narrowed to posts carrying links as its contract describes, and
+  through [Reddit](#reddit) if X does not turn it up. Open each target from
+  the expanded link and preview title the X results carry, without resolving
+  shortened links yourself.
 - **Leads already in hand:** coverage that quotes or links the document, or a
   result whose title or URL shows a copy exists, tells you where it circulates.
   Follow the lead on a route that can read it instead of repeating the query.
