@@ -148,8 +148,7 @@ division: guided drafting, revision requests, `thesis rewrite`, and `update`.
   not a reason to edit the claim. A request to revise, polish, or tighten the
   text asks for editing, not for a different view.
 - Edit freely for expression: wording, order, structure, grammar, formatting,
-  and asset naming such as `1211 HK` to `BYD Company Limited (1211.HK)`. You
-  may propose a [summary](#summary).
+  and asset naming such as `1211 HK` to `BYD Company Limited (1211.HK)`.
 - Body claims come from the author: what they wrote, or what they explicitly
   agreed to in this conversation. A general "ok" or silence is not agreement
   to a specific addition. Suggest your own additions in Notes when they would
@@ -214,6 +213,16 @@ Keep it short: about 50 words (about 100 Chinese characters) when the
 author gave one or two reasons. With more reasons, give each one short line
 in a list. Go over only to keep an author's claim, never to add your own.
 
+### Summary
+
+The summary is the Thesis's name: one line shown on its card next to the
+author. Alva generates it automatically after publishing, and no one can set
+or change it. Pass no `--summary` on create or update, and never offer to
+write, propose or rename it; when the author asks to rename a Thesis, say that
+Alva generates the name. Right after publishing, and after a body change, it
+may be briefly empty while Alva generates it; that is not a failure. Thesis
+reads such as `alva thesis get` return it.
+
 ## Thesis discussion
 
 Follow the user's line of thought and respond to their specific point in a few
@@ -236,7 +245,7 @@ one of their own, not just asked for yours: a direction on an asset or theme
 with a reason in their words is enough, and it need not be final. Use one
 low-pressure sentence with a short version in their words attached, once per
 view. When they lean a direction without giving a reason, ask what drives it
-first. A finished draft the user writes or pastes, such as a headed view with
+first. A finished draft the user writes or pastes, such as a titled view with
 a direction and its reasoning, is ready as written: after responding to it,
 offer to publish it as their Thesis. Discussion
 alone does not authorize creating or modifying a Thesis. Memory writes follow
@@ -276,8 +285,8 @@ Otherwise, guide the request to one candidate before confirmation:
    Never invent evidence, numbers, citations, entities, or causal claims.
 4. Draft one candidate that carries the author's claims as described in
    [Authorship](#authorship). An open-ended create request permits drafting a
-   candidate and an optional [summary](#summary); it does not permit
-   publication. Do not call `thesis rewrite` merely to make the first draft.
+   candidate; it does not permit publication. Do not call `thesis rewrite`
+   merely to make the first draft.
 
 Do not add Alva company-page links to candidate or published bodies. Preserve
 the author's links and legitimate supporting citations.
@@ -317,20 +326,6 @@ against the stated asset; never invent an entity ID. A broad description such
 as "semiconductor ETF" does not identify SMH uniquely: use confirmed context or
 ask which fund. If identity remains ambiguous or extraction fails without
 another verified ID, clarify that point before publishing.
-
-#### Summary
-
-The summary is the one-line name shown on the Thesis card next to the author.
-It is optional: when none is sent, Alva writes one after publication. You may
-propose one with a new Thesis candidate you draft: one sentence on a single
-line, at most 1000 UTF-8 bytes, in the body's language, passed as `--summary`.
-For a body the author supplied to publish as is, send none unless the author
-gives one; a heading in their text stays in the body. On `update`, send
-`--summary` when the author asks to change it. Omitted, the current summary is
-kept only if the body is unchanged: a body change without `--summary` clears
-it and Alva writes a new one. So with a body change, resend the current summary
-(from `alva thesis get`) when the author gave or approved it; otherwise omit it
-and do not say it is kept.
 
 #### Directions and the Thesis return
 
@@ -436,8 +431,7 @@ give every long and short a weight, or none, and preview again; a total above
 
 Preserve the selected body exactly, including wording, language, whitespace and
 line breaks. Do not summarize, rewrite, translate, correct, expand, or add
-assets absent from that body or the user's request. Send only a
-[summary](#summary) the author gave or you proposed with it.
+assets absent from that body or the user's request.
 Still read the body once as its editor: briefly flag material internal
 inconsistencies or unfinished passages in Notes before calling `alva thesis create`,
 keeping the body unchanged.
@@ -450,7 +444,7 @@ Present the preview in the user's language:
   filename). A body already shown in full in this conversation, or typed by the
   user and asked to publish unchanged, may be referenced instead: use one short
   preview line without repeating the body.
-- **Summary**, when one is sent, and **visibility** (public by default).
+- **Visibility** (public by default).
 - **Assets:** name each company or ticker with its confirmed direction.
   Use localized direction labels: “看多 / 看空 / 无方向” in Chinese, “Bullish / Bearish / No direction” in English
   (`NONE` is no direction). Use the same labels everywhere you name a
@@ -496,7 +490,7 @@ considered, that confirmation is their decision to publish despite them.
 Previously discussed Notes and ordinary editorial suggestions need no new
 approval. Research or rewriting alone never authorizes publication.
 
-Any change to the body, summary, visibility, assets, stances, or Signals voids
+Any change to the body, visibility, assets, stances, or Signals voids
 the confirmation: show the new preview. Recheck asset identities and directions
 when they change; a wording-only edit reuses unchanged verified IDs and does
 not require extraction.
@@ -527,7 +521,7 @@ An old button does not authorize a changed candidate, and repeated approval of
 an already completed creation must not create another Thesis; verify its
 existing ID.
 
-One sentence is valid. Summary, tickers, and entity IDs are optional. Visibility
+One sentence is valid. Tickers and entity IDs are optional. Visibility
 defaults to public in the preview; always pass the confirmed one as
 `--visibility`, which create requires. Generate one nonzero UUID per creation intent and keep it
 with the exact payload as `--request-id`; a changed intent requires a new UUID.
@@ -535,7 +529,7 @@ with the exact payload as `--request-id`; a changed intent requires a new UUID.
 Use confirmed catalog IDs and directions directly:
 
 ```sh
-alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--summary '<summary>'] [--entity-ids '<id,id>' --entity-stances '[{"entity_id":"745337","stance":"bearish"}]'] [--track-return false] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
+alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--entity-ids '<id,id>' --entity-stances '[{"entity_id":"745337","stance":"bearish"}]'] [--track-return false] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
 alva thesis get --id '<returned thesis id>'
 ```
 
@@ -615,7 +609,7 @@ updated Thesis must be reported with it:
   its own instead, with no query parameters.
   Keep each link in its own Markdown paragraph, with a blank line before
   and after each link, including between successive links. A single newline
-  after the summary is not enough.
+  after the reporting sentence is not enough.
 - Never report a created or updated Thesis only as a link inside a sentence:
   the App leaves such a link as text and shows no card.
 
@@ -681,15 +675,14 @@ into the body.
 - `update`: publish the author's revised view under
   [Authorship](#authorship); retain unchanged fields and send `--id`, a new
   `--request-id`, `--expected-author-version-id`, `--body`, explicit
-  `--visibility`, plus retained optional fields. For a body-only edit, send
+  `--visibility`, plus retained optional fields (the
+  [summary](#summary) is not one). For a body-only edit, send
   `--entity-stances` with the retained entity
   IDs from `returnPreview.directions`. If the tool rejects that flag, stop and
   report the limitation; never drop directions to make an update succeed.
   Verify returned directions.
   Omitting optional fields clears
-  them, except [`--summary`](#summary): omitted, it is kept only while the
-  body is unchanged;
-  never default an existing private Thesis to public. Report a
+  them; never default an existing private Thesis to public. Report a
   published Update with the preview block from
   [Created Thesis preview](#created-thesis-preview).
 
