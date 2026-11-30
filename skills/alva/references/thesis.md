@@ -250,8 +250,8 @@ one of their own, not just asked for yours: a direction on an asset or theme
 with a reason in their words is enough, and it need not be final. Use one
 low-pressure sentence with a short version in their words attached, once per
 view. When they lean a direction without giving a reason, ask what drives it
-first. A finished draft the user writes or pastes, such as a titled view with
-a direction and its reasoning, is ready as written: after responding to it,
+first. A finished draft the user writes or pastes, such as a view with a
+heading, a direction and its reasoning, is ready as written: after responding to it,
 offer to publish it as their Thesis. Discussion
 alone does not authorize creating or modifying a Thesis. Memory writes follow
 [memory.md](memory.md).
