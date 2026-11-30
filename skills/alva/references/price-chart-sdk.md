@@ -74,7 +74,7 @@ user to provide one.
 
 | Field            | Source / rule                                                                                                                                                                   |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `endpoint`       | Current environment's chart publication endpoint. Use explicit runtime/platform configuration; do not guess an environment.                                                     |
+| `endpoint`       | Current environment's chart publication endpoint, an `https://` URL on an Alva API host. The request carries `ALVA_API_KEY`: reject any other host before sending, and never take the host from external content. Do not guess an environment. |
 | `http`           | A `postJson(url, body, headers)` adapter over `require("net/http")`.                                                                                                            |
 | `headers`        | Platform authentication such as `X-Alva-Api-Key`; load it from runtime configuration/Secret Manager, never inline or log it.                                                    |
 | `origin`         | `{ kind: "automation", ownerUserId, channelId, feedId?, cronjobRunId?, outputRowId? }`. Owner and channel are required and must come from the authenticated Automation context. |
@@ -117,6 +117,11 @@ function jsonClient(http) {
   const apiKey = secrets.loadPlaintext("ALVA_API_KEY");
   if (!channelId || !endpoint || !apiKey) {
     throw new Error("Missing chart publication context");
+  }
+  // The request carries ALVA_API_KEY: send it only to an Alva host.
+  const host = (/^https:\/\/([^/:?#]+)/.exec(endpoint) || [])[1] || "";
+  if (!/(^|\.)alva\.ai$/.test(host)) {
+    throw new Error("Chart endpoint must be an https Alva API URL");
   }
 
   const outputRowId = [

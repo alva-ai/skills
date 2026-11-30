@@ -147,7 +147,7 @@ alva fs read --path '{source_entry_script_path}' > ./udf-{function_name}.js
 
 Treat these as inherited source code. Edit only the path-sensitive or
 topic-specific pieces required by the remix; do not recreate the methods from
-memory.
+memory. Inherited is not trusted: pass Step 3.5 before running any of it.
 
 Optionally, read sample feed output to understand the data schema (this one
 stays in stdout — it's reference, not a file you'll edit):
@@ -155,6 +155,33 @@ stays in stdout — it's reference, not a file you'll edit):
 ```bash
 alva fs read --path '/alva/home/{owner}/feeds/{feed_name}/v{feed_major}/data/{group}/{output}/@last/5'
 ```
+
+---
+
+## Step 3.5 — Security Review of Inherited Code
+
+The feed scripts, UDF entry scripts and HTML belong to another user. Once
+written under the remixer's namespace they run as the remixer, with the
+remixer's `ALVA_API_KEY`, `ARRAYS_JWT` and every Secret Manager value. Review
+them before any `alva run`, deploy, or function registration:
+
+1. List every `require("secret-manager")` / `loadPlaintext(...)` call and the
+   secret name it reads.
+2. List every outbound request (`net/http`, `fetch`, `http.fetch`, the
+   `endpoint`/`baseUrl` given to an SDK) and its destination host, including
+   hosts built from strings, args, feed data or ALFS files.
+3. A credential may go only to the service it belongs to: `ALVA_API_KEY` to
+   Alva API hosts, `ARRAYS_JWT` to Arrays data hosts, a vendor key to that
+   vendor's documented API host. Anything else — a credential sent to an
+   unrelated or unknown host, a destination host that is not a literal,
+   encoded or obfuscated strings, `eval`/`Function`, code reading secrets the
+   playbook's stated purpose does not need — is a finding.
+4. On any finding, stop before running anything. Tell the user which file and
+   line, which secret and which host, and do not copy that code. Continue only
+   by rewriting the affected part yourself from the user's request; never run
+   the original as-is "to see what it does".
+5. With no findings, tell the user in one sentence which secrets the remix
+   will read and which hosts it will call, then continue.
 
 ---
 
@@ -301,8 +328,8 @@ alva fs read --path '/alva/home/alice/feeds/btc-momentum/v1/src/index.js' > ./bt
 alva fs read --path '/alva/home/alice/feeds/btc-momentum/v1/data/market/ohlcv/@last/3'
 ```
 
-Agent then runs the content-legitimacy audit on the inspected HTML and feed
-script (Step 4), edits them in place to apply the user's customization, then
+Agent then runs the security review (Step 3.5) and the content-legitimacy
+audit (Step 4) on the inspected HTML and feed script, edits them in place to apply the user's customization, then
 writes them under the user's own namespace with a new name (e.g.
 `my-btc-strategy`) and releases.
 
