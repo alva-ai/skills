@@ -3406,7 +3406,10 @@
           "label": "original document routes",
           "includes": [
             "be published or shared",
-            "SEC filings and earnings call transcripts come from",
+            "SEC filings and corporate event transcripts",
+            "analyst and shareholder meetings, conference presentations, guidance",
+            "then [YouTube](#youtube) for a",
+            "For a paywalled wire story, see the free source",
             "Shared rather than published",
             "through the [Twitter/X](#twitterx) live search",
             "narrowed to posts carrying links as its contract describes",
@@ -3427,6 +3430,26 @@
           "label": "X live search covers linked documents",
           "includes": [
             "including posts that link"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "News",
+          "label": "free source page for a wire story",
+          "includes": [
+            "a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint",
+            "the publisher's own page or another free page reporting the same event",
+            "A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "YouTube",
+          "label": "Arrays video route before giving up",
+          "includes": [
+            "if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill",
+            "Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes",
+            "say you could not read the transcript and name the routes tried"
           ]
         },
         {

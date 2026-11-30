@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 142/144
 
-Checks: 1872/1888 (99.15%)
+Checks: 1872/1894 (98.84%)
 
 ## Scoring Diagnosis
 
@@ -16,7 +16,7 @@ Do not expose eval scores as product copy, and do not patch demos to hide a weak
 Instead, fix the canonical skill text or eval case, then rerun baseline and final reports so the regression mechanism proves the gap is closed.
 
 - target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.38.2
-- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes original-document search follow [search.md](search.md); SKILL.md includes finding an original document; route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order; route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked; route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable; route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests; route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope; route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall; route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself; route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays); route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback); route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
+- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes original-document search follow [search.md](search.md); SKILL.md includes finding an original document; route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order; route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked; route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable; route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests; route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope; route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall; route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself; route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays); route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback); route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link; free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint; free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event; free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed; Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill; Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes; Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## target
 
@@ -2184,7 +2184,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-0/1 cases, 1/16 checks
+0/1 cases, 1/22 checks
 
 ### FAIL issue710.find-original-document
 
@@ -2205,6 +2205,12 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [ ] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
 - [ ] original document routes: references/search.md#Finding An Original section exists
 - [ ] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
+- [ ] free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint
+- [ ] free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event
+- [ ] free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
+- [ ] Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill
+- [ ] Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes
+- [ ] Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried
 - [ ] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask

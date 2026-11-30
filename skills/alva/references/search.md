@@ -36,9 +36,11 @@ When the user wants a specific original (an investor letter, report, deck, memo,
 filing or transcript) rather than coverage of it, search where it is likely to
 be published or shared. Independent routes may share a tool round.
 
-- **Already in Alva:** SEC filings and earnings call transcripts come from
-  [Data Skills](data-skills.md); interview, podcast and video transcripts from
-  [Worldline](#worldline).
+- **Already in Alva:** SEC filings and corporate event transcripts (earnings
+  calls, analyst and shareholder meetings, conference presentations, guidance
+  calls) come from [Data Skills](data-skills.md); interview, podcast and video
+  transcripts from [Worldline](#worldline), then [YouTube](#youtube) for a
+  video Worldline lacks.
 - **Published by its owner:** the issuer's site and regulatory filings, then
   open-web search with the exact title and a file-type or domain scope.
 - **Shared rather than published** (fund letters, sell-side or industry PDFs,
@@ -54,7 +56,8 @@ be published or shared. Independent routes may share a tool round.
 
 A blocked route is a reason to try the next one, as above. A copy anyone can
 open is fair to read, wherever it is hosted; do not defeat a login, paywall or
-access control to reach one.
+access control to reach one. For a paywalled wire story, see the free source
+page under [News](#news).
 
 Confirm a candidate is the requested document before relying on it: title,
 issuer, period or date, and that it is the full document rather than an excerpt
@@ -285,6 +288,7 @@ the original before citing its contents.
 
 - **Search**: `getSerperSearch` with `type:"news"` or `searchBrave` with a `freshness` filter; add the other when coverage is insufficient
 - **Enrich**: Optional — `scrapeUrl` for full article text
+- **Free source page**: for a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint that gives the publisher's own page or another free page reporting the same event. A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
 - **Signals**: Freshness (time-based), source authority (domain)
 - **Gotcha**: Serper `date` is index/observed time, NOT publish time — do not use as published_at. Brave `description` may contain `<strong>` HTML tags — strip before display. Brave `age` field (e.g. "18 hours ago") is more reliable for recency.
 - **Fields (Serper)**: `title`, `link`, `snippet`, `date` (ms, index time), `imageUrl`
@@ -305,6 +309,7 @@ the original before citing its contents.
 - **Signals**: `views`, `likes`
 - **URL filter**: Only accept `/watch?v=`, `/shorts/`, `youtu.be/{id}`. Drop channel pages, playlists.
 - **Worldline**: look the video up in [Worldline](#worldline) first; its item carries the timed transcript, so no `yt-dlp` is needed, and featuring it by its item starts at the cited turn.
+- **Arrays**: if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill's YouTube video endpoint, per its contract. It covers channels Arrays follows and returns captions, an audio transcript and speakers; an unknown id means it is not covered.
 - **Video ID extraction**: `url.match(/(?:v=|shorts\/)([\w-]{11})/)`
 - **Transcript / "what's this video about"**: to read a video's spoken content, use the bundled `yt-dlp` CLI from **Bash** (a local sandbox binary, not a Cloud SDK module). It fetches captions without downloading the video:
 
@@ -313,7 +318,7 @@ the original before citing its contents.
     --sub-langs "en.*,en" --sub-format json3 -o "/tmp/yt.%(ext)s" "<VIDEO_URL>"
   ```
 
-  Then read `/tmp/yt.*.json3` and concatenate every `events[].segs[].utf8` into the transcript text (prefer the human `.en.json3` over the auto `.en-orig.json3` when both exist). For a long transcript, summarize first and offer to expand a section/time range. **Bot-block caveat**: if `yt-dlp` errors with `Sign in to confirm you're not a bot`, the sandbox IP is blocked by YouTube — tell the user the transcript is unavailable; do NOT fabricate one. `--write-auto-subs` only yields text when the video has captions; there is no audio-transcription fallback in the sandbox.
+  Then read `/tmp/yt.*.json3` and concatenate every `events[].segs[].utf8` into the transcript text (prefer the human `.en.json3` over the auto `.en-orig.json3` when both exist). For a long transcript, summarize first and offer to expand a section/time range. **Bot-block caveat**: if `yt-dlp` errors with `Sign in to confirm you're not a bot`, the sandbox IP is blocked by YouTube. Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes, as in [Finding An Original](#finding-an-original). If none has it, say you could not read the transcript and name the routes tried; do NOT fabricate one. `--write-auto-subs` only yields text when the video has captions; the sandbox has no audio transcription of its own.
 
 ### Podcasts
 

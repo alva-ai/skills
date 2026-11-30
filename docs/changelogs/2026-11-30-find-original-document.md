@@ -39,6 +39,17 @@
   Fallback; neither counts as a blocked route.
 - B7 — B3 and route switching apply to every search, not only to originals,
   and the agent reaches `search.md` from the Ask route.
+- B8 — Corporate event transcripts beyond earnings calls (analyst and
+  shareholder meetings, conference presentations, guidance calls) count as
+  already in Alva, through Data Skills.
+- B9 — For a wire story from the Arrays news Data Skill, the agent finds a free
+  publisher or substitute page through its catalog's source-links endpoint and
+  cites a substitute as a different article, not a copy.
+- B10 — For a YouTube video Worldline lacks, the agent reads it by id from the
+  Arrays YouTube video endpoint; a `yt-dlp` bot block leads to Worldline,
+  Arrays, the same episode as a podcast and a transcript the show publishes
+  before the agent says it could not read the transcript, naming the routes
+  tried.
 - Unchanged: X routes still come from the social-feeds Data Skill catalog per
   its current contract; no endpoint, query operator or field name is inlined.
   The link-narrowing and expanded-link wording relies on arrays-skills v1.1.23
@@ -70,6 +81,20 @@
   read as a required second search after X. All four were applied: longer
   needles, three more mutations, the 401 pointer, the unread-original wording,
   and Reddit as the next route when X does not turn the document up.
+- D8 — arrays-skills v1.1.23 (live 2026-11-30) added `news/source-links` and
+  `youtube/videos/{video_id}`, and `event-transcripts` already covered six
+  corporate event types. B8-B10 point at them by Data Skill id and catalog
+  description; file names and parameters stay in the Arrays docs, per the
+  Discovery Pipeline rule. Each was called live through an Alva sandbox on
+  2026-11-30: a followed-channel video returned captions and turns,
+  `source-links` returned provider, substitute, none and pending links, and
+  `event-transcripts` listed earnings and conference rows for NVDA.
+- D9 — A multi-agent review of B8-B10 (three lenses: contract fidelity,
+  prompt behavior, eval guards; two refuters per finding) kept three of
+  twelve findings: the bot-block caveat stopped after two routes and called
+  the transcript unavailable, against the blocked-route rule; the news needle
+  left "read the story text from the wire feed" unguarded; and no needle named
+  the news Data Skill. All three were applied, with two more mutations.
 - D3 — One Search Quality bullet covers the general case: change the route
   when queries on one index keep returning the same secondary coverage.
 - D4 — Patch release v1.38.2 with its eval assertion.
@@ -79,7 +104,7 @@
 - Docs: `skills/alva/references/search.md`, `request-routing.md`,
   `data-skills.md`, `skills/alva/SKILL.md` (pointer and version).
 - Evals: new case `issue710.find-original-document` (it also excludes
-  `filter:links`), eleven mutations in `mutation-smoke.mjs`, the version check,
+  `filter:links`), sixteen mutations in `mutation-smoke.mjs`, the version check,
   both reports.
 
 ### Serial Implementation Checklist
@@ -91,21 +116,25 @@
 - [x] Apply the review findings (B6, B7, D5, D6) and regenerate.
 - [x] Apply the second review's findings (B5, B6, D7) and regenerate.
 - [x] Read X links from the expanded link once arrays-skills v1.1.23 is live (B1).
+- [x] Event transcripts, news source pages and the Arrays YouTube route (B8-B10, D8).
 
 ## 5. Verification and E2E Design
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
-  139/139 cases, 1803/1803 checks.
+  139/139 cases, 1813/1813 checks.
 - Baseline (`--treeish origin/main`): 137/139; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  139/139 mutations fail as expected, including the eleven new ones (asking the
+  144/144 mutations fail as expected, including the sixteen new ones (asking the
   user first; asking before trying the routes; reading a blocked route as
   absence; treating an Arrays 401 as a blocked route; dropping the X route;
   allowing result-page scraping; defeating a paywall; putting public copies of
   paywalled material out of scope; summarizing an unread original from
   coverage; resolving short links instead of reading the expanded link;
-  dropping the pointer from `request-routing.md`).
+  narrowing transcripts back to earnings calls; calling a news substitute a
+  copy; reading the story text from the substitute; dropping the news Data
+  Skill name; giving up on a YouTube bot block; dropping the pointer from
+  `request-routing.md`).
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
 - E2E Required: no; documentation and eval change. The issue's scenario was
   not replayed against a live agent.
@@ -119,7 +148,7 @@
 
 ## 7. Outcome and Evidence
 
-- B1-B7 and D1-D7 done as designed. Evidence is section 5.
+- B1-B10 and D1-D9 done as designed. Evidence is section 5.
 
 ## 8. Remaining Work
 

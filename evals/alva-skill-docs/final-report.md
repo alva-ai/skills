@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 144/144
 
-Checks: 1901/1901 (100.00%)
+Checks: 1910/1910 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -2183,7 +2183,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-1/1 cases, 29/29 checks
+1/1 cases, 38/38 checks
 
 ### PASS issue710.find-original-document
 
@@ -2203,7 +2203,10 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)
 - [x] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
 - [x] original document routes: references/search.md#Finding An Original includes be published or shared
-- [x] original document routes: references/search.md#Finding An Original includes SEC filings and earnings call transcripts come from
+- [x] original document routes: references/search.md#Finding An Original includes SEC filings and corporate event transcripts
+- [x] original document routes: references/search.md#Finding An Original includes analyst and shareholder meetings, conference presentations, guidance
+- [x] original document routes: references/search.md#Finding An Original includes then [YouTube](#youtube) for a
+- [x] original document routes: references/search.md#Finding An Original includes For a paywalled wire story, see the free source
 - [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
 - [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
 - [x] original document routes: references/search.md#Finding An Original includes narrowed to posts carrying links as its contract describes
@@ -2217,6 +2220,12 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked
 - [x] original document routes: references/search.md#Finding An Original includes say what was actually inspected and limit claims to it
 - [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
+- [x] free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint
+- [x] free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event
+- [x] free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
+- [x] Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill
+- [x] Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes
+- [x] Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried
 - [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask
