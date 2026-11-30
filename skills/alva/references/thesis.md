@@ -222,11 +222,10 @@ in a list. Go over only to keep an author's claim, never to add your own.
 
 The summary is the Thesis's name: one line shown on its card next to the
 author. Alva generates it automatically after publishing, and no one can set
-or change it. Pass no `--summary` on create or update, and never offer to
-write, propose or rename it; when the author asks to rename a Thesis, say that
-Alva generates the name. Right after publishing, and after a body change, it
-may be briefly empty while Alva generates it; that is not a failure. Thesis
-reads such as `alva thesis get` return it.
+or change it; when the author asks to rename a Thesis, say that Alva generates
+the name. Right after publishing, and after a body change, it may be briefly
+empty while Alva generates it; that is not a failure. Thesis reads such as
+`alva thesis get` return it.
 
 ## Thesis discussion
 
@@ -731,10 +730,8 @@ into the body.
   report the limitation; never drop directions to make an update succeed.
   Verify returned directions. An omitted `--entity-ids`, `--medias` or
   `--visibility` carries over unchanged; send one only to change it, and never
-  default an existing private Thesis to public. The [summary](#summary) is not
-  a field you send. Report a
-  published Update with the preview block from
-  [Created Thesis preview](#created-thesis-preview).
+  default an existing private Thesis to public. Report a published Update with
+  the preview block from [Created Thesis preview](#created-thesis-preview).
 
 ### What the author asks for
 
