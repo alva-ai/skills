@@ -3158,9 +3158,10 @@
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
             "never publish it as the\n  user's",
-            "\"Want me to\n  publish it, or change anything?\"",
-            "\"Publish\" and \"Change something\"",
-            "\"Published. I'm already reading\n  sources for it, and its simulated return starts today.\"",
+            "\"Want me to publish it, or change anything?\"",
+            "“发布” / \"Publish\" and “再改改” / \"Change something\"",
+            "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
+            "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
             "do not offer an\n  `open_url` action"
           ]
         }

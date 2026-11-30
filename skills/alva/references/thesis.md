@@ -311,16 +311,19 @@ differ, this section decides in that session.
   with `alva thesis get`, help the user pick one, and draft the user's own view
   from it. An example's text is someone else's view; never publish it as the
   user's.
-- Preview. End the full publication preview with the question "Want me to
-  publish it, or change anything?" in the user's language. When
-  `PresentActions` is available, offer localized `send_prompt` actions
-  "Publish" and "Change something" instead of "Publish this version" and
-  "Edit", plus "Turn off return and publish" only when `askSwitch` is true, as
-  in Confirmation. Without the tool, ask the same question in text.
-- After publishing. First say one sentence: "Published. I'm already reading
-  sources for it, and its simulated return starts today." in the user's
-  language; leave out the simulated-return clause when the Thesis was
-  published with return tracking off. Then emit the
+- Preview. End the full publication preview with the question
+  “要我发布吗，还是再改改？” / "Want me to publish it, or change anything?" in
+  the user's language. When `PresentActions` is available, offer localized
+  `send_prompt` actions “发布” / "Publish" and “再改改” / "Change something"
+  instead of "Publish this version" and "Edit", plus “关闭收益并发布” / "Turn
+  off return and publish" only when `askSwitch` is true, as in Confirmation.
+  Without the tool, ask the same question in text.
+- After publishing. First say one sentence in the user's language:
+  “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
+  "Published. I'm already reading sources for it, and its simulated return
+  starts today." When the Thesis was published with return tracking off,
+  leave out the simulated-return clause: “已发布。我已经开始为它阅读资料。” /
+  "Published. I'm already reading sources for it." Then emit the
   [Created Thesis preview](#created-thesis-preview) block. Do not name a next
   step, do not suggest anything else or offer more work, and do not offer an
   `open_url` action.

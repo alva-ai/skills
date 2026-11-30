@@ -13,10 +13,12 @@ alva-ai/alva-backend（onboarding 对话与 `session_purpose`）。
   - 聊偏了拉回来：简短回答后拉回这条 Thesis。
   - 用户点 "Start from one of the examples" 时：用 `alva thesis get` 读 App 展示的参考
     Thesis，帮用户选一条改成他自己的观点，不把别人的正文当作用户的发出去。
-  - 预览：以 "Want me to publish it, or change anything?" 结尾，按钮
-    "Publish" / "Change something"（替代 "Publish this version" / "Edit"）。
-  - 发布后：先说 "Published. I'm already reading sources for it, and its simulated
-    return starts today."（关闭收益跟踪时去掉模拟收益那半句），再出 Thesis 卡片；
+  - 预览：以 “要我发布吗，还是再改改？” / "Want me to publish it, or change
+    anything?" 结尾，按钮 “发布” / "Publish" 和 “再改改” / "Change something"
+    （替代 "Publish this version" / "Edit"）。固定文案按本文件惯例中英成对给出。
+  - 发布后：先说 “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
+    "Published. I'm already reading sources for it, and its simulated return
+    starts today."（关闭收益跟踪时去掉模拟收益那半句），再出 Thesis 卡片；
     不提下一步、不给其他建议、不给 `open_url` 按钮。
   - 发布失败：一两句话说明原因，重新给出预览。
 - 原有两处规则写明例外：预览按钮那段之后加一句 onboarding 用本节的按钮文字；
@@ -29,7 +31,7 @@ alva-ai/alva-backend（onboarding 对话与 `session_purpose`）。
 ## 验证
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`：无失败用例
-  （58/58 cases、936/936 checks 等各组全过），新用例 PASS。
+  （139/139 cases、1787/1787 checks；mainline 组 58/58、937/937），新用例 PASS。
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`：129 PASS，退出码 0。
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`：通过。
 
