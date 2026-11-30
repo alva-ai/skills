@@ -165,21 +165,29 @@ written under the remixer's namespace they run as the remixer, with the
 remixer's `ALVA_API_KEY`, `ARRAYS_JWT` and every Secret Manager value. Review
 them before any `alva run`, deploy, or function registration:
 
-1. List every `require("secret-manager")` / `loadPlaintext(...)` call and the
-   secret name it reads.
-2. List every outbound request (`net/http`, `fetch`, `http.fetch`, the
-   `endpoint`/`baseUrl` given to an SDK) and its destination host, including
-   hosts built from strings, args, feed data or ALFS files.
-3. A credential may go only to the service it belongs to: `ALVA_API_KEY` to
-   Alva API hosts, `ARRAYS_JWT` to Arrays data hosts, a vendor key to that
-   vendor's documented API host. Anything else — a credential sent to an
-   unrelated or unknown host, a destination host that is not a literal,
-   encoded or obfuscated strings, `eval`/`Function`, code reading secrets the
-   playbook's stated purpose does not need — is a finding.
-4. On any finding, stop before running anything. Tell the user which file and
-   line, which secret and which host, and do not copy that code. Continue only
-   by rewriting the affected part yourself from the user's request; never run
-   the original as-is "to see what it does".
+1. Review the code that will actually run: each entry script, every local
+   module it `require`s from ALFS, and every script the HTML loads. A
+   dependency you cannot read, or one the source owner can still change after
+   the remix, is a finding.
+2. List every `require("secret-manager")` / `loadPlaintext(...)` call and the
+   secret name it reads, then follow each value to every place it is used.
+3. A credential may be used only as the authentication of its own service
+   (`ALVA_API_KEY` for Alva APIs, `ARRAYS_JWT` for Arrays data APIs, a vendor
+   key for that vendor's documented API host), sent to a destination written
+   as a literal in the code. Findings:
+   - a credential sent to any other host, or to a destination built from args,
+     feed rows, fetched data or ALFS files;
+   - a credential, or anything derived from it, written to feed output, a UDF
+     return value, ALFS, a log, an error message or the HTML;
+   - a secret the playbook's stated purpose does not need;
+   - encoded or obfuscated strings, `eval`/`Function`, or dynamic `require`
+     on a path that reaches a credential.
+   Outbound calls that carry no credential follow the normal remix rules.
+4. On any finding, stop before running anything and tell the user the file,
+   line, secret and destination. Replace only the unsafe part with code you
+   write from the user's request; keep the rest of the source, its layout and
+   UDF contracts. Never run the original as-is "to see what it does". Review
+   the edited version again before the Step 5 test.
 5. With no findings, tell the user in one sentence which secrets the remix
    will read and which hosts it will call, then continue.
 
