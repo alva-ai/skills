@@ -8,8 +8,9 @@ unavailable, or a plain Feed/Automation script needs search, use the SDKs below.
 Do not invent a tool or call the managed search transport directly.
 
 The routes in this file are complementary, not a fixed order. Choose by where
-the material is likely to live, and move to another route (X posts, Reddit,
-Worldline, another search SDK, the issuer's own pages) when one keeps returning
+the material is likely to live, and move to another route ([X posts](#twitterx),
+[Reddit](#reddit), [Worldline](#worldline), [another search SDK](#sdk-modules),
+the issuer's own pages) when one keeps returning
 the same secondary coverage or is blocked. An anti-bot or rate-limit block (a
 403 from a host refusing automated fetches, a 429, a captcha or an empty script
 shell) means that route is blocked, not that the material is unavailable. Do
