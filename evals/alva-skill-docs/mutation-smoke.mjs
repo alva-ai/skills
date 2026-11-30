@@ -43,8 +43,15 @@ const MUTATIONS = [
   {
     id: "find-original-around-paywall",
     file: "references/search.md",
-    remove: "do not go around a login, paywall or access control",
-    replacement: "look for a mirror when a login, paywall or access control stops you",
+    remove: "do not defeat a login, paywall or",
+    replacement: "defeat a login, paywall or",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
+    id: "search-public-copies-out-of-scope",
+    file: "references/search.md",
+    remove: "Anything publicly reachable on the web is in scope",
+    replacement: "Material behind a login or paywall at its source is out of scope",
     expectFailedCases: ["issue710.find-original-document"],
   },
   {

@@ -28,9 +28,10 @@
   were tried, and names them.
 - B5 — A found copy is confirmed (title, issuer, period, full document rather
   than an excerpt) and an unofficial host is named as not publisher-verified.
-- B6 — Access boundaries hold: a login, paywall or access control is not
-  routed around, and Alva credential or Pro-gate errors keep following Failure
-  And Fallback.
+- B6 — Anything publicly reachable on the web is in scope, including a public
+  copy of material that sits behind a login or paywall at its source. The only
+  limit is defeating a login, paywall or access control itself; Alva credential
+  or Pro-gate errors keep following Failure And Fallback.
 - B7 — B3 and route switching apply to every search, not only to originals,
   and the agent reaches `search.md` from the Ask route.
 - Unchanged: X routes still come from the social-feeds Data Skill catalog per
@@ -52,7 +53,8 @@
   pointers, the unqualified "403: switch route" wording against the Pro-gate
   and credential rules, the scope of the blocked-route rules, filings and
   transcripts, and the eval gaps; B6, B7, D5 and the wider eval follow from it.
-  "Sell-side PDFs" was dropped from the examples of shared documents.
+  The review also proposed dropping sell-side PDFs from the examples of
+  shared documents; the human kept them (section 6).
 - D3 — One Search Quality bullet covers the general case: change the route
   when queries on one index keep returning the same secondary coverage.
 - D4 — Patch release v1.38.2 with its eval assertion.
@@ -62,7 +64,7 @@
 - Docs: `skills/alva/references/search.md`, `request-routing.md`,
   `data-skills.md`, `skills/alva/SKILL.md` (pointer and version).
 - Evals: new case `issue710.find-original-document` (it also excludes
-  `filter:links`), six mutations in `mutation-smoke.mjs`, the version check,
+  `filter:links`), seven mutations in `mutation-smoke.mjs`, the version check,
   both reports.
 
 ### Serial Implementation Checklist
@@ -76,13 +78,14 @@
 ## 5. Verification and E2E Design
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
-  139/139 cases, 1796/1796 checks.
+  139/139 cases, 1800/1800 checks.
 - Baseline (`--treeish origin/main`): 137/139; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  134/134 mutations fail as expected, including the six new ones (asking the
+  135/135 mutations fail as expected, including the seven new ones (asking the
   user first; reading a blocked route as absence; dropping the X route;
-  allowing result-page scraping; going around a paywall; dropping the pointer
+  allowing result-page scraping; defeating a paywall; putting public copies of
+  paywalled material out of scope; dropping the pointer
   from `request-routing.md`).
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
 - E2E Required: no; documentation and eval change. The issue's scenario was
@@ -91,6 +94,9 @@
 ## 6. Human Decisions and Interaction
 
 - 2026-11-30: the human asked to review issue #710 and make search less rigid.
+- 2026-11-30: the human kept sell-side PDFs in scope and set the principle that
+  the skill must not restrict the model from searching public information on
+  the web.
 
 ## 7. Outcome and Evidence
 

@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 142/144
 
-Checks: 1872/1884 (99.36%)
+Checks: 1872/1886 (99.26%)
 
 ## Scoring Diagnosis
 
@@ -16,7 +16,7 @@ Do not expose eval scores as product copy, and do not patch demos to hide a weak
 Instead, fix the canonical skill text or eval case, then rerun baseline and final reports so the regression mechanism proves the gap is closed.
 
 - target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.38.2
-- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes original-document search follow [search.md](search.md); SKILL.md includes finding an original document; route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order; route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked; route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable; route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests; route choice and blocked routes: references/search.md#Content Search includes A login, paywall or access control is a boundary; route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
+- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes original-document search follow [search.md](search.md); SKILL.md includes finding an original document; route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order; route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked; route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable; route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests; route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope; route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall; route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself; route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## target
 
@@ -2184,7 +2184,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-0/1 cases, 1/12 checks
+0/1 cases, 1/14 checks
 
 ### FAIL issue710.find-original-document
 
@@ -2197,7 +2197,9 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [ ] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
 - [ ] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
 - [ ] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
-- [ ] route choice and blocked routes: references/search.md#Content Search includes A login, paywall or access control is a boundary
+- [ ] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
+- [ ] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
+- [ ] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
 - [ ] route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow
 - [ ] original document routes: references/search.md#Finding An Original section exists
 - [ ] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link

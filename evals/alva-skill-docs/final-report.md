@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 144/144
 
-Checks: 1893/1893 (100.00%)
+Checks: 1897/1897 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -2183,7 +2183,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-1/1 cases, 21/21 checks
+1/1 cases, 25/25 checks
 
 ### PASS issue710.find-original-document
 
@@ -2196,7 +2196,9 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
 - [x] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
 - [x] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
-- [x] route choice and blocked routes: references/search.md#Content Search includes A login, paywall or access control is a boundary
+- [x] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
+- [x] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
+- [x] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
 - [x] route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow
 - [x] original document routes: references/search.md#Finding An Original includes be published or shared
 - [x] original document routes: references/search.md#Finding An Original includes SEC filings and earnings call transcripts come from
@@ -2204,7 +2206,9 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
 - [x] original document routes: references/search.md#Finding An Original includes resolve shortened links and open their targets
 - [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
-- [x] original document routes: references/search.md#Finding An Original includes do not go around a login, paywall or access control
+- [x] original document routes: references/search.md#Finding An Original includes sell-side or industry PDFs
+- [x] original document routes: references/search.md#Finding An Original includes A copy anyone can open is fair to read, wherever it is hosted
+- [x] original document routes: references/search.md#Finding An Original includes do not defeat a login, paywall or access control
 - [x] original document routes: references/search.md#Finding An Original includes the full document rather than an excerpt
 - [x] original document routes: references/search.md#Finding An Original includes not publisher-verified
 - [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it
