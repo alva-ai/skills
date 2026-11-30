@@ -147,7 +147,7 @@ alva fs read --path '{source_entry_script_path}' > ./udf-{function_name}.js
 
 Treat these as inherited source code. Edit only the path-sensitive or
 topic-specific pieces required by the remix; do not recreate the methods from
-memory.
+memory. Inherited is not trusted: pass Step 3.5 before running any of it.
 
 Optionally, read sample feed output to understand the data schema (this one
 stays in stdout — it's reference, not a file you'll edit):
@@ -155,6 +155,47 @@ stays in stdout — it's reference, not a file you'll edit):
 ```bash
 alva fs read --path '/alva/home/{owner}/feeds/{feed_name}/v{feed_major}/data/{group}/{output}/@last/5'
 ```
+
+---
+
+## Step 3.5 — Security Review of Inherited Code
+
+The feed scripts, UDF entry scripts and HTML belong to another user. Once
+written under the remixer's namespace they run as the remixer, with the
+remixer's `ALVA_API_KEY`, `ARRAYS_JWT` and every Secret Manager value. Review
+them before any `alva run`, deploy, or function registration:
+
+1. Review the code that will actually run: each entry script, every local
+   module it `require`s from ALFS, and every script the HTML loads. A
+   dependency you cannot read, or one the source owner can still change after
+   the remix, is a finding.
+2. List every `require("secret-manager")` / `loadPlaintext(...)` call and the
+   secret name it reads, then follow each value to every place it is used.
+3. In feed and UDF scripts, a credential may be used only as the
+   authentication of its own service (`ALVA_API_KEY` for Alva APIs,
+   `ARRAYS_JWT` for Arrays data APIs, a vendor key for that vendor's documented
+   API host), sent to a destination written as a literal in the code. Playbook
+   HTML holds no credential: its feed reads follow
+   [Browser-Safe Feed Reads](playbook-creation.md#browser-safe-feed-reads)
+   (`AlvaToolkit.AlvaClient` with the platform's viewer token and `api_origin`),
+   which is expected, not a finding. In HTML, a credential literal, a
+   hand-written auth header, or the viewer token sent anywhere but that
+   `AlvaClient` is a finding. Findings in scripts:
+   - a credential sent to any other host, or to a destination built from args,
+     feed rows, fetched data or ALFS files;
+   - a credential, or anything derived from it, written to feed output, a UDF
+     return value, ALFS, a log, an error message or the HTML;
+   - a secret the playbook's stated purpose does not need;
+   - encoded or obfuscated strings, `eval`/`Function`, or dynamic `require`
+     on a path that reaches a credential.
+   Outbound calls that carry no credential follow the normal remix rules.
+4. On any finding, stop before running anything and tell the user the file,
+   line, secret and destination. Replace only the unsafe part with code you
+   write from the user's request; keep the rest of the source, its layout and
+   UDF contracts. Never run the original as-is "to see what it does". Step 5
+   repeats this review on the final files.
+5. With no findings, tell the user in one sentence which secrets the remix
+   will read and which hosts it will call, then continue.
 
 ---
 
@@ -212,10 +253,17 @@ strategy parameters, and apply the user's customization request **within the
 scope defined above** (data/topic by default; structure only on explicit
 request). Do not write fresh files from scratch.
 
+Renaming paths can make the same import resolve to a different module, so each
+file is reviewed again after it is written and before its first use (items 2
+and 10). After any later edit, review again before the next run, deploy, UDF
+registration or release.
+
 1. **Write the edited feed script** to ALFS. Use the ALFS write/edit tool in
    agent tool mode; shell-only fallback:
    `alva fs write --path '~/feeds/{new-name}/v1/src/index.js' --file ./{feed_name}.js --mkdir-parents`
-2. **Test** via `alva run --entry-path '~/feeds/{new-name}/v1/src/index.js'`
+2. **Review, then test**: repeat the Step 3.5 review on the written feed script
+   and the modules it now resolves to, then
+   `alva run --entry-path '~/feeds/{new-name}/v1/src/index.js'`
 3. **Deploy cronjob**:
    `alva deploy create --name {new-name} --path '~/feeds/{new-name}/v1/src/index.js' --cron "..."`
 4. **Publish automation** and record the returned `automationId`:
@@ -241,7 +289,9 @@ request). Do not write fresh files from scratch.
    tool in agent tool mode; shell-only fallback:
    `alva fs write --path '~/playbooks/{new-name}/README.md' --file ./README.md --mkdir-parents`.
    See [release.md → Playbook README](api/release.md#playbook-readme).
-10. **Draft playbook**:
+10. **Review, then draft playbook**: repeat the Step 3.5 review on the written
+   HTML and UDF entry scripts and what they now load, before any UDF
+   registration or release:
    `alva release playbook-draft --name {new-name} --display-name "..." --feeds '[{"automationId":"<automationId>","major":1}]'`
 11. **Register inherited UDFs when present**: after the draft command returns
     the remixed playbook ID, use `alva functions register` for each copied
@@ -301,8 +351,8 @@ alva fs read --path '/alva/home/alice/feeds/btc-momentum/v1/src/index.js' > ./bt
 alva fs read --path '/alva/home/alice/feeds/btc-momentum/v1/data/market/ohlcv/@last/3'
 ```
 
-Agent then runs the content-legitimacy audit on the inspected HTML and feed
-script (Step 4), edits them in place to apply the user's customization, then
+Agent then runs the security review (Step 3.5) and the content-legitimacy
+audit (Step 4) on the inspected HTML and feed script, edits them in place to apply the user's customization, then
 writes them under the user's own namespace with a new name (e.g.
 `my-btc-strategy`) and releases.
 
