@@ -32,13 +32,9 @@ Read all of these; do not stop once you have a few items:
 
 Read every message the user wrote in that window and judge each one yourself.
 No keyword or pattern filters, and no skipping long messages: in a long one,
-set aside pasted text, logs and tool output and read what the user wrote.
-Old conversations can hold API keys, tokens and passwords, so do not read the
-raw files: first run a script that keeps only the user's own messages (by who
-wrote them, never by what they say), drops tool calls and tool results, and
-replaces credential-looking strings (`alva_…`, `sk-…`, `ghp_…`, JWTs, long
-hex/base64 tokens, `KEY=`/`TOKEN=`/`SECRET=` values) with `<REDACTED>`. Read
-only its output. Go from newest to oldest; when the window is more than one run can
+set aside pasted text, logs and tool output and read what the user wrote. A
+script may pull out the user's own messages (by who wrote them, never by what
+they say). Go from newest to oldest; when the window is more than one run can
 read, say how far back you got. The user names a project or an older period →
 read back that far and date what you find.
 

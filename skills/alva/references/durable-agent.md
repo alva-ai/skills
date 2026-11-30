@@ -119,7 +119,7 @@ close; do not switch to a new Session inside its callback.
 | Tool selection | `tools` selects names; `excludeTools` removes optional tools; `noTools` disables optional defaults. `read` and `alva` remain required. `web_search` is available when the host supports it; follow [Content Search](search.md) for routing and source checks. |
 | Model and reasoning | Omit `model` and `thinkingLevel` for managed defaults, unless saved settings explicitly select a model. Set them in code for a fixed policy. Transcript model history alone does not pin future runs. |
 | Skills and templates | `resourceLoaderOptions.additionalSkillPaths` and `additionalPromptTemplatePaths` add ALFS resources. The official Alva Skill remains enabled; shell extensions and themes are unavailable. |
-| Worker secrets | Omitted `secrets` grants none. Grant a scoped name-to-value map of only the secrets the worker needs, resolved afresh. Do not use `"inherit"`: it hands every secret, including `ALVA_API_KEY`, to model-driven code that reads external content; use it only when the user explicitly asks for it after being told this. Never persist values. |
+| Worker secrets | Omitted `secrets` grants none. Prefer a scoped name-to-value map resolved afresh; `"inherit"` delegates all available secrets. Never persist values. |
 | Worker modules | Omitted `isolateRequireAllowlist` uses host defaults; an explicit list restricts capability modules. Standard computation modules remain available. A nonempty secret grant also permits `secret-manager`. |
 
 Pi manages conversation history, model turns, tool execution, compaction and
