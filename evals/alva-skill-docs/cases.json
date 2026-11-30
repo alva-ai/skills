@@ -2909,6 +2909,51 @@
       ]
     },
     {
+      "id": "target.thesis-summary",
+      "group": "target",
+      "target": "corpus",
+      "description": "The summary is a Thesis's one-line name and the skill names no title: Alva generates it after publishing and no one can set it, so the Agent passes no --summary on create or update (it is not a field an Update sends or carries over), never offers to write or rename it, says Alva generates the name when asked to rename, and treats a briefly empty summary as normal.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "### Summary\n\nThe summary is the Thesis's name: one line shown on its card next to the\nauthor.",
+            "Alva generates it automatically after publishing, and no one can set\nor change it.",
+            "Pass no `--summary` on create or update, and never offer to\nwrite, propose or rename it;",
+            "when the author asks to rename a Thesis, say that\nAlva generates the name.",
+            "Right after publishing, and after a body change, it\nmay be briefly empty while Alva generates it; that is not a failure.",
+            "Thesis\nreads such as `alva thesis get` return it.",
+            "default an existing private Thesis to public. The [summary](#summary) is not\n  a field you send.",
+            "One sentence is valid. Tickers and entity IDs are optional."
+          ]
+        }
+      ],
+      "excludes": [
+        "`--summary`,",
+        "--summary '",
+        "--summary \"",
+        "--summary <",
+        "passed as `--summary`",
+        "send `--summary`",
+        "resend the current summary",
+        "resend the summary",
+        "except [`--summary`]",
+        "except `--summary`",
+        "propose a summary",
+        "propose a [summary]",
+        "optional summary",
+        "optional [summary]",
+        "- **Summary**",
+        "Summary, tickers, and entity IDs are optional",
+        "You\n  may propose a title.",
+        "generate a\ntitle",
+        "title to 500 bytes",
+        "- **Title**, when present",
+        "--title",
+        "legacy field"
+      ]
+    },
+    {
       "id": "target.thesis-author-intent",
       "group": "target",
       "target": "corpus",

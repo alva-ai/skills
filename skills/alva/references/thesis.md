@@ -153,8 +153,7 @@ division: guided drafting, revision requests, `thesis rewrite`, and `update`.
   not a reason to edit the claim. A request to revise, polish, or tighten the
   text asks for editing, not for a different view.
 - Edit freely for expression: wording, order, structure, grammar, formatting,
-  and asset naming such as `1211 HK` to `BYD Company Limited (1211.HK)`. You
-  may propose a title.
+  and asset naming such as `1211 HK` to `BYD Company Limited (1211.HK)`.
 - Body claims come from the author: what they wrote, or what they explicitly
   agreed to in this conversation. A general "ok" or silence is not agreement
   to a specific addition. Suggest your own additions in Notes when they would
@@ -219,6 +218,16 @@ Keep it short: about 50 words (about 100 Chinese characters) when the
 author gave one or two reasons. With more reasons, give each one short line
 in a list. Go over only to keep an author's claim, never to add your own.
 
+### Summary
+
+The summary is the Thesis's name: one line shown on its card next to the
+author. Alva generates it automatically after publishing, and no one can set
+or change it. Pass no `--summary` on create or update, and never offer to
+write, propose or rename it; when the author asks to rename a Thesis, say that
+Alva generates the name. Right after publishing, and after a body change, it
+may be briefly empty while Alva generates it; that is not a failure. Thesis
+reads such as `alva thesis get` return it.
+
 ## Thesis discussion
 
 Follow the user's line of thought and respond to their specific point in a few
@@ -241,8 +250,8 @@ one of their own, not just asked for yours: a direction on an asset or theme
 with a reason in their words is enough, and it need not be final. Use one
 low-pressure sentence with a short version in their words attached, once per
 view. When they lean a direction without giving a reason, ask what drives it
-first. A finished draft the user writes or pastes, such as a titled view with
-a direction and its reasoning, is ready as written: after responding to it,
+first. A finished draft the user writes or pastes, such as a view with a
+heading, a direction and its reasoning, is ready as written: after responding to it,
 offer to publish it as their Thesis. Discussion
 alone does not authorize creating or modifying a Thesis. Memory writes follow
 [memory.md](memory.md).
@@ -281,8 +290,8 @@ Otherwise, guide the request to one candidate before confirmation:
    Never invent evidence, numbers, citations, entities, or causal claims.
 4. Draft one candidate that carries the author's claims as described in
    [Authorship](#authorship). An open-ended create request permits drafting a
-   candidate and optional title; it does not permit publication. Do not call
-   `thesis rewrite` merely to make the first draft.
+   candidate; it does not permit publication. Do not call `thesis rewrite`
+   merely to make the first draft.
 
 Do not add Alva company-page links to candidate or published bodies. Preserve
 the author's links and legitimate supporting citations.
@@ -469,8 +478,8 @@ give every long and short a weight, or none, and preview again; a total above
 1 fails as invalid: fix the shares and preview again.
 
 Preserve the selected body exactly, including wording, language, whitespace and
-line breaks. Do not summarize, rewrite, translate, correct, expand, generate a
-title, or add assets absent from that body or the user's request.
+line breaks. Do not summarize, rewrite, translate, correct, expand, or add
+assets absent from that body or the user's request.
 Still read the body once as its editor: briefly flag material internal
 inconsistencies or unfinished passages in Notes before calling `alva thesis create`,
 keeping the body unchanged.
@@ -483,7 +492,7 @@ Present the preview in the user's language:
   filename). A body already shown in full in this conversation, or typed by the
   user and asked to publish unchanged, may be referenced instead: use one short
   preview line without repeating the body.
-- **Title**, when present, and **visibility** (public by default).
+- **Visibility** (public by default).
 - **Assets:** name each company or ticker with its confirmed direction.
   Use localized direction labels: “看多 / 看空 / 无方向” in Chinese, “Bullish / Bearish / No direction” in English
   (`NONE` is no direction). Use the same labels everywhere you name a
@@ -529,7 +538,7 @@ considered, that confirmation is their decision to publish despite them.
 Previously discussed Notes and ordinary editorial suggestions need no new
 approval. Research or rewriting alone never authorizes publication.
 
-Any change to the body, title, visibility, assets, stances, or Signals voids
+Any change to the body, visibility, assets, stances, or Signals voids
 the confirmation: show the new preview. Recheck asset identities and directions
 when they change; a wording-only edit reuses unchanged verified IDs and does
 not require extraction.
@@ -562,7 +571,7 @@ An old button does not authorize a changed candidate, and repeated approval of
 an already completed creation must not create another Thesis; verify its
 existing ID.
 
-One sentence is valid. Title, tickers, and entity IDs are optional. Visibility
+One sentence is valid. Tickers and entity IDs are optional. Visibility
 defaults to public in the preview; always pass the confirmed one as
 `--visibility`, which create requires. Generate one nonzero UUID per creation intent and keep it
 with the exact payload as `--request-id`; a changed intent requires a new UUID.
@@ -577,7 +586,7 @@ alva thesis get --id '<returned id>'
 The terminal accepts exactly one of `--body`, `--body-file`, or
 `--body-stdin`. The embedded Agent accepts literal `--body`; read selected
 files first. Quote input without changing it. Body is limited to 65536 UTF-8
-bytes and title to 500 bytes; reject invalid, empty, or oversized input without
+bytes; reject invalid, empty, or oversized input without
 truncation. Treat every returned ID as an opaque string: copy it exactly, and
 never parse, build or convert it.
 Send `--entity-stances` as JSON with the confirmed `assetId` strings and the
@@ -652,7 +661,7 @@ updated Thesis must be reported with it:
   its own instead, with no query parameters.
   Keep each link in its own Markdown paragraph, with a blank line before
   and after each link, including between successive links. A single newline
-  after the summary is not enough.
+  after the reporting sentence is not enough.
 - Never report a created or updated Thesis only as a link inside a sentence:
   the App leaves such a link as text and shows no card.
 
@@ -720,9 +729,10 @@ into the body.
   `--body`. For a body-only edit, send `--entity-stances` with the retained
   assets from `returnPreview.stances`. If the tool rejects that flag, stop and
   report the limitation; never drop directions to make an update succeed.
-  Verify returned directions. An omitted `--title`, `--entity-ids`,
-  `--medias` or `--visibility` carries over unchanged; send one only to change
-  it, and never default an existing private Thesis to public. Report a
+  Verify returned directions. An omitted `--entity-ids`, `--medias` or
+  `--visibility` carries over unchanged; send one only to change it, and never
+  default an existing private Thesis to public. The [summary](#summary) is not
+  a field you send. Report a
   published Update with the preview block from
   [Created Thesis preview](#created-thesis-preview).
 
