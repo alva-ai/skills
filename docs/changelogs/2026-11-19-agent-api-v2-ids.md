@@ -249,3 +249,43 @@ Conflicts, each resolved by keeping both changes:
 - Verification: `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir
   skills/alva` passes every case. `mutation-smoke.mjs` reports 108/108
   mutations failed as expected.
+
+## Merge with main (2026-11-30)
+
+main moved from v1.33.1 to v1.37.1: Signal preferences, positions and weights,
+bootstrap v2, confirmed previews before a Thesis write, the screenshot
+retirement, and watchpoint conditions, trade mode and rebalance proposals.
+Every one is kept in the Toolkit 1.0 shapes this PR teaches.
+
+- **`references/thesis.md`.**
+  - main's rule stands: a card selection asks for a draft Update and does not
+    confirm it; the draft is published only after the reader confirms the
+    full preview. The card's Thesis number is read back as its ID, as 1.0
+    needs.
+  - `create` now requires `--visibility` and takes the Signal flags, with
+    1.0 stances (`assetId`, `BEARISH`).
+  - Text edits omit `--medias`, because 1.0 carries `currentVersion.media`
+    over.
+  - The weighted return paths are `return.value`, `return.updates[]` and
+    `return.allocation` (`holdings`, `cash`).
+  - Waiting proposals are `state: WAITING`.
+- **`references/agent-routine.md`.** main's UNKNOWN handling now reads
+  `returnPreview.stances`, and the stances are written with `assetId` and
+  `BULLISH`, along with the visibility the user confirmed.
+- **`references/content-legitimacy.md`.** main's "saw it rendered" (the
+  screenshot is retired), and the returned 1.0 IDs to copy.
+- **`references/push-notifications.md`.** main's `--channel-id` with
+  `--automation <owner>/<feed>` or `--automation-ids`; Toolkit 1.0 accepts
+  both forms.
+- **Evals.**
+  - main's 0.x assertions (`returnPreview.directions`, `allocation`) and the
+    matching mutation target are moved to the 1.0 text.
+  - The background-task assertion that main's docs dropped is gone.
+  - `version: v1.38.0`.
+- **Verification.**
+  - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
+    142/142 cases, 1,858/1,858 checks. The baseline on `origin/main` is
+    121/142.
+  - `mutation-smoke.mjs`: 141/141 mutations fail as expected.
+  - `durable-agent.test.mjs`: 5/5.
+  - Both reports are regenerated.
