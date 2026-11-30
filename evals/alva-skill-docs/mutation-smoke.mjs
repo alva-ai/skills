@@ -259,6 +259,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-create-preview-card", "target.useful-next-step-actions"],
   },
   {
+    id: "thesis-onboarding-offers-open-url",
+    file: "references/thesis.md",
+    remove: "do not offer an\n  `open_url` action.",
+    replacement: "offer the Thesis link as an `open_url` action.",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "playbook-share-action-timing",
     file: "references/playbook-creation.md",
     remove: "also offer that link as an `open_url` action.",

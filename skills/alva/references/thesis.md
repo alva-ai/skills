@@ -291,6 +291,42 @@ When the user selects text to publish, follow Create below. A candidate already
 shown as a full publication preview is confirmed by that explicit selection; it
 need not be confirmed again.
 
+## Onboarding first Thesis
+
+This section applies only in the first-Thesis onboarding session: the session
+profile has a "Session Purpose: First Thesis" section. There the user is
+writing their first Thesis as a step of App onboarding, and the App moves on
+with its own Continue button once a Thesis is published. Everywhere else,
+ignore this section. The rest of this reference still applies; where they
+differ, this section decides in that session.
+
+- Draft fast. Draft from the user's own words. Do not start research or
+  evidence work unless the user asks for it; record unverified premises in
+  Notes instead of checking them. Ask at most one question, as in Guided
+  creation.
+- Stay on the Thesis. When the user raises something else, answer it briefly,
+  then bring the conversation back to this Thesis.
+- Examples. A message that names example Theses (for example "Start from one
+  of the examples") refers to the Theses the App showed the user. Read them
+  with `alva thesis get`, help the user pick one, and draft the user's own view
+  from it. An example's text is someone else's view; never publish it as the
+  user's.
+- Preview. End the full publication preview with the question "Want me to
+  publish it, or change anything?" in the user's language. When
+  `PresentActions` is available, offer localized `send_prompt` actions
+  "Publish" and "Change something" instead of "Publish this version" and
+  "Edit", plus "Turn off return and publish" only when `askSwitch` is true, as
+  in Confirmation. Without the tool, ask the same question in text.
+- After publishing. First say one sentence: "Published. I'm already reading
+  sources for it, and its simulated return starts today." in the user's
+  language; leave out the simulated-return clause when the Thesis was
+  published with return tracking off. Then emit the
+  [Created Thesis preview](#created-thesis-preview) block. Do not name a next
+  step, do not suggest anything else or offer more work, and do not offer an
+  `open_url` action.
+- If creation fails, explain why in one or two sentences and show the
+  corrected preview again.
+
 ## Create
 
 Every creation shows one publication preview and obtains one confirmation of it.
@@ -490,7 +526,9 @@ Stop if declined.
 When `PresentActions` is available, always end the preview with localized
 `send_prompt` actions: “发布这一版” / "Publish this version" and “修改” / "Edit",
 plus “关闭收益并发布” / "Turn off return and publish" only when `askSwitch` is
-true. Do not repeat them in prose. Name the displayed candidate in the publish
+true. In the first-Thesis onboarding session, use the labels in
+[Onboarding first Thesis](#onboarding-first-thesis) instead. Do not repeat them
+in prose. Name the displayed candidate in the publish
 prompt so it is tied to that candidate and its settings, including the
 turn-off choice; a click has the same meaning as the equivalent typed reply. Without the tool, ask in text, for
 example “回复「发布」、「关闭收益并发布」或「修改」。” / "Reply “Publish”, “Turn
@@ -583,8 +621,8 @@ malformed field is failure. On incomplete GET data, report the created ID and
 only verified fields in plain text; do not emit partial XML. The preview is a
 completion card, not another confirmation gate. If an authoritative HTTPS Thesis
 URL is available and `PresentActions` is supported, also offer it as an
-`open_url` action; otherwise use the existing preview card without inventing a
-URL.
+`open_url` action, except in the first-Thesis onboarding session; otherwise use
+the existing preview card without inventing a URL.
 
 A published Update ends the same way: after `update` succeeds, read it with
 `thesis get` and emit this block for the new `author_version_id`.
