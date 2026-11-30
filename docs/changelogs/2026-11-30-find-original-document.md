@@ -121,11 +121,11 @@
 ## 5. Verification and E2E Design
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
-  139/139 cases, 1813/1813 checks.
-- Baseline (`--treeish origin/main`): 137/139; the two failures are this
+  144/144 cases, 1910/1910 checks.
+- Baseline (`--treeish origin/main`): 142/144; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  144/144 mutations fail as expected, including the sixteen new ones (asking the
+  160/160 mutations fail as expected, including the sixteen new ones (asking the
   user first; asking before trying the routes; reading a blocked route as
   absence; treating an Arrays 401 as a blocked route; dropping the X route;
   allowing result-page scraping; defeating a paywall; putting public copies of
@@ -145,6 +145,8 @@
 - 2026-11-30: the human kept sell-side PDFs in scope and set the principle that
   the skill must not restrict the model from searching public information on
   the web.
+- 2026-11-30: after main reached v1.38.1 (#711, #693, #712), the human asked to
+  rebase onto it; the release became v1.38.2.
 
 ## 7. Outcome and Evidence
 
@@ -154,5 +156,5 @@
 
 - Replay the issue's prompt on a build with this skill to confirm the agent
   reaches the X route unprompted.
-- #709 (v1.38.0) also edits `references/search.md`; whichever merges second
-  rebases and re-pins the version.
+- #709 also edits `references/search.md`; whichever merges second rebases and
+  re-pins the version.
