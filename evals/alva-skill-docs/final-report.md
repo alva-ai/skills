@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 144/144
 
-Checks: 1897/1897 (100.00%)
+Checks: 1900/1900 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -2183,7 +2183,7 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-1/1 cases, 25/25 checks
+1/1 cases, 28/28 checks
 
 ### PASS issue710.find-original-document
 
@@ -2199,7 +2199,9 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
 - [x] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
 - [x] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
-- [x] route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow
+- [x] route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)
+- [x] route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)
+- [x] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
 - [x] original document routes: references/search.md#Finding An Original includes be published or shared
 - [x] original document routes: references/search.md#Finding An Original includes SEC filings and earnings call transcripts come from
 - [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
@@ -2211,7 +2213,8 @@ Search routes are chosen by where material lives; a specific original is looked 
 - [x] original document routes: references/search.md#Finding An Original includes do not defeat a login, paywall or access control
 - [x] original document routes: references/search.md#Finding An Original includes the full document rather than an excerpt
 - [x] original document routes: references/search.md#Finding An Original includes not publisher-verified
-- [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it
+- [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked
+- [x] original document routes: references/search.md#Finding An Original includes say what was actually inspected and limit claims to it
 - [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
 - [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 

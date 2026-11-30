@@ -55,6 +55,27 @@ const MUTATIONS = [
     expectFailedCases: ["issue710.find-original-document"],
   },
   {
+    id: "find-original-ask-before-trying",
+    file: "references/search.md",
+    remove: "have been tried, and name the routes checked",
+    replacement: "have been identified; ask before trying them",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
+    id: "search-401-treated-as-blocked",
+    file: "references/search.md",
+    remove: "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays),",
+    replacement: "An Arrays 401 means the route is blocked; switch route as above,",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
+    id: "find-original-overclaims-unread",
+    file: "references/search.md",
+    remove: "say what was actually inspected and limit claims to it",
+    replacement: "summarize it from the coverage found",
+    expectFailedCases: ["issue710.find-original-document"],
+  },
+  {
     id: "search-route-pointer-dropped",
     file: "references/request-routing.md",
     remove: " Web, X, Worldline and original-document search follow [search.md](search.md).",

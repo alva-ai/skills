@@ -28,10 +28,13 @@
   were tried, and names them.
 - B5 — A found copy is confirmed (title, issuer, period, full document rather
   than an excerpt) and an unofficial host is named as not publisher-verified.
+  If the full original could not be read, the agent says what it inspected and
+  limits claims to that.
 - B6 — Anything publicly reachable on the web is in scope, including a public
   copy of material that sits behind a login or paywall at its source. The only
-  limit is defeating a login, paywall or access control itself; Alva credential
-  or Pro-gate errors keep following Failure And Fallback.
+  limit is defeating a login, paywall or access control itself. An Arrays 401
+  follows Calling Arrays and a Pro or subscription gate follows Failure And
+  Fallback; neither counts as a blocked route.
 - B7 — B3 and route switching apply to every search, not only to originals,
   and the agent reaches `search.md` from the Ask route.
 - Unchanged: X routes still come from the social-feeds Data Skill catalog per
@@ -55,6 +58,14 @@
   transcripts, and the eval gaps; B6, B7, D5 and the wider eval follow from it.
   The review also proposed dropping sell-side PDFs from the examples of
   shared documents; the human kept them (section 6).
+- D7 — A second independent review (GPT-6.2 Astra, 2026-11-30) found no
+  blocker. It showed the eval still passed when the ask-the-user rule or the
+  credential pointer was rewritten past its needle, that the credential pointer
+  sent Arrays 401s to a section that does not cover them, that "secondary
+  sources" misdescribes an issuer excerpt or an empty search, and that Reddit
+  read as a required second search after X. All four were applied: longer
+  needles, three more mutations, the 401 pointer, the unread-original wording,
+  and Reddit as the next route when X does not turn the document up.
 - D3 — One Search Quality bullet covers the general case: change the route
   when queries on one index keep returning the same secondary coverage.
 - D4 — Patch release v1.38.2 with its eval assertion.
@@ -64,7 +75,7 @@
 - Docs: `skills/alva/references/search.md`, `request-routing.md`,
   `data-skills.md`, `skills/alva/SKILL.md` (pointer and version).
 - Evals: new case `issue710.find-original-document` (it also excludes
-  `filter:links`), seven mutations in `mutation-smoke.mjs`, the version check,
+  `filter:links`), ten mutations in `mutation-smoke.mjs`, the version check,
   both reports.
 
 ### Serial Implementation Checklist
@@ -74,19 +85,21 @@
 - [x] Eval case, mutations and version bump (D4).
 - [x] Regenerate the reports.
 - [x] Apply the review findings (B6, B7, D5, D6) and regenerate.
+- [x] Apply the second review's findings (B5, B6, D7) and regenerate.
 
 ## 5. Verification and E2E Design
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
-  139/139 cases, 1800/1800 checks.
+  139/139 cases, 1803/1803 checks.
 - Baseline (`--treeish origin/main`): 137/139; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  135/135 mutations fail as expected, including the seven new ones (asking the
-  user first; reading a blocked route as absence; dropping the X route;
+  138/138 mutations fail as expected, including the ten new ones (asking the
+  user first; asking before trying the routes; reading a blocked route as
+  absence; treating an Arrays 401 as a blocked route; dropping the X route;
   allowing result-page scraping; defeating a paywall; putting public copies of
-  paywalled material out of scope; dropping the pointer
-  from `request-routing.md`).
+  paywalled material out of scope; summarizing an unread original from
+  coverage; dropping the pointer from `request-routing.md`).
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
 - E2E Required: no; documentation and eval change. The issue's scenario was
   not replayed against a live agent.
@@ -100,7 +113,7 @@
 
 ## 7. Outcome and Evidence
 
-- B1-B7 and D1-D6 done as designed. Evidence is section 5.
+- B1-B7 and D1-D7 done as designed. Evidence is section 5.
 
 ## 8. Remaining Work
 

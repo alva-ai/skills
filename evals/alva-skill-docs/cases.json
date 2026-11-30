@@ -3395,7 +3395,9 @@
             "Anything publicly reachable on the web is in scope",
             "including a public copy of material that sits behind a login or paywall",
             "the only limit is defeating a login, paywall or access control itself",
-            "Alva credential or Pro-gate errors follow"
+            "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)",
+            "Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)",
+            "neither is a blocked route"
           ]
         },
         {
@@ -3414,7 +3416,8 @@
             "do not defeat a login, paywall or access control",
             "the full document rather than an excerpt",
             "not publisher-verified",
-            "Ask the user for the file only after the routes that could plausibly hold it"
+            "Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked",
+            "say what was actually inspected and limit claims to it"
           ]
         },
         {
