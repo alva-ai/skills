@@ -321,8 +321,9 @@ differ, this section decides in that session.
 - After publishing. First say one sentence in the user's language:
   “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
   "Published. I'm already reading sources for it, and its simulated return
-  starts today." When the Thesis was published with return tracking off,
-  leave out the simulated-return clause: “已发布。我已经开始为它阅读资料。” /
+  starts today." Keep the simulated-return clause only when the published
+  Thesis's return `tracking` is `ON`; when it is `OFF`, or `UNSET` because no
+  ticker has a long or short, say instead “已发布。我已经开始为它阅读资料。” /
   "Published. I'm already reading sources for it." Then emit the
   [Created Thesis preview](#created-thesis-preview) block. Do not name a next
   step, do not suggest anything else or offer more work, and do not offer an

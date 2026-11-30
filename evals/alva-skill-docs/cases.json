@@ -3162,6 +3162,7 @@
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
             "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
             "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
+            "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`",
             "do not offer an\n  `open_url` action"
           ]
         }

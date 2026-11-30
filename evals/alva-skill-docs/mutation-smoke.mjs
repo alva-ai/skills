@@ -259,6 +259,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-create-preview-card", "target.useful-next-step-actions"],
   },
   {
+    id: "thesis-onboarding-return-clause-unless-off",
+    file: "references/thesis.md",
+    remove: "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`;",
+    replacement: "Keep the simulated-return clause unless the published Thesis's return `tracking` is `OFF`;",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "thesis-onboarding-offers-open-url",
     file: "references/thesis.md",
     remove: "do not offer an\n  `open_url` action.",

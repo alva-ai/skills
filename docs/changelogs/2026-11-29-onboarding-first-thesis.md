@@ -18,7 +18,8 @@ alva-ai/alva-backend（onboarding 对话与 `session_purpose`）。
     （替代 "Publish this version" / "Edit"）。固定文案按本文件惯例中英成对给出。
   - 发布后：先说 “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
     "Published. I'm already reading sources for it, and its simulated return
-    starts today."（关闭收益跟踪时去掉模拟收益那半句），再出 Thesis 卡片；
+    starts today."（只有收益跟踪为 `ON` 时才说模拟收益那半句；`OFF`，或没有多空标的
+    的 `UNSET`，都去掉），再出 Thesis 卡片；
     不提下一步、不给其他建议、不给 `open_url` 按钮。
   - 发布失败：一两句话说明原因，重新给出预览。
 - 原有两处规则写明例外：预览按钮那段之后加一句 onboarding 用本节的按钮文字；
@@ -26,13 +27,15 @@ alva-ai/alva-backend（onboarding 对话与 `session_purpose`）。
   变异用例 `thesis-actions-scoped-to-preview` 不用改。
 - 版本 v1.37.1 → v1.38.0（`SKILL.md` 与 `cases.json` 的 mainline 版本断言一起改）。
 - 评测：新增用例 `target.thesis-onboarding-first-thesis`；新增变异
-  `thesis-onboarding-offers-open-url`（onboarding 规则改成给 `open_url` 时，新用例应失败）。
+  `thesis-onboarding-offers-open-url`（onboarding 规则改成给 `open_url` 时，新用例应失败）
+  和 `thesis-onboarding-return-clause-unless-off`（模拟收益那半句改成“只要不是 `OFF`
+  就说”时，新用例应失败）。
 
 ## 验证
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`：无失败用例
-  （139/139 cases、1787/1787 checks；mainline 组 58/58、937/937），新用例 PASS。
-- `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`：129 PASS，退出码 0。
+  （139/139 cases、1788/1788 checks），新用例 PASS。
+- `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`：130 PASS，退出码 0。
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`：通过。
 
 ## 上线
