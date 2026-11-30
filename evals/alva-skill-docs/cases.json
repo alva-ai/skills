@@ -3381,23 +3381,36 @@
       "id": "issue710.find-original-document",
       "group": "issue710",
       "target": "corpus",
-      "description": "Finding a specific original document tries the routes where it is shared, treats a blocked route as blocked rather than absent, and asks the user for the file last.",
+      "description": "Search routes are chosen by where material lives; a specific original is looked for where it is shared, a blocked route is not absence, access boundaries hold, and the user is asked for the file last.",
       "section_includes": [
+        {
+          "file": "references/search.md",
+          "heading": "Content Search",
+          "label": "route choice and blocked routes",
+          "includes": [
+            "complementary, not a fixed order",
+            "when one keeps returning the same secondary coverage or is blocked",
+            "means that route is blocked, not that the material is unavailable",
+            "not fetch search engines' result pages with raw HTTP requests",
+            "A login, paywall or access control is a boundary",
+            "Alva credential or Pro-gate errors follow"
+          ]
+        },
         {
           "file": "references/search.md",
           "heading": "Finding An Original",
           "label": "original document routes",
           "includes": [
-            "search where it is likely to\nbe published or shared",
+            "be published or shared",
+            "SEC filings and earnings call transcripts come from",
             "Shared rather than published",
             "through the [Twitter/X](#twitterx) live search",
             "resolve shortened links and open their targets",
             "tells you where it circulates",
-            "means that route is blocked, not that the\ndocument is unavailable",
-            "Do not fetch search engines' result\npages with raw HTTP requests",
-            "Respect logins, paywalls and access controls",
-            "Confirm a candidate is the requested document",
-            "Ask the user for the file only after the routes that could plausibly hold it\nhave been tried"
+            "do not go around a login, paywall or access control",
+            "the full document rather than an excerpt",
+            "not publisher-verified",
+            "Ask the user for the file only after the routes that could plausibly hold it"
           ]
         },
         {
@@ -3405,7 +3418,7 @@
           "heading": "Twitter/X",
           "label": "X live search covers linked documents",
           "includes": [
-            "including posts that link to a document"
+            "including posts that link"
           ]
         },
         {
@@ -3419,11 +3432,20 @@
       ],
       "file_includes": [
         {
-          "file": "references/search.md",
+          "file": "references/request-routing.md",
           "includes": [
-            "The routes in this file are complementary, not a fixed order"
+            "original-document search follow [search.md](search.md)"
+          ]
+        },
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "finding an original document"
           ]
         }
+      ],
+      "excludes": [
+        "filter:links"
       ]
     }
   ]

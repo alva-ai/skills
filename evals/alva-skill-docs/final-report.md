@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 144/144
 
-Checks: 1885/1885 (100.00%)
+Checks: 1893/1893 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -2183,28 +2183,32 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-1/1 cases, 13/13 checks
+1/1 cases, 21/21 checks
 
 ### PASS issue710.find-original-document
 
-Finding a specific original document tries the routes where it is shared, treats a blocked route as blocked rather than absent, and asks the user for the file last.
+Search routes are chosen by where material lives; a specific original is looked for where it is shared, a blocked route is not absence, access boundaries hold, and the user is asked for the file last.
 
-- [x] references/search.md includes The routes in this file are complementary, not a fixed order
-- [x] original document routes: references/search.md#Finding An Original includes search where it is likely to
-be published or shared
+- [x] excludes filter:links
+- [x] references/request-routing.md includes original-document search follow [search.md](search.md)
+- [x] SKILL.md includes finding an original document
+- [x] route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order
+- [x] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
+- [x] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
+- [x] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
+- [x] route choice and blocked routes: references/search.md#Content Search includes A login, paywall or access control is a boundary
+- [x] route choice and blocked routes: references/search.md#Content Search includes Alva credential or Pro-gate errors follow
+- [x] original document routes: references/search.md#Finding An Original includes be published or shared
+- [x] original document routes: references/search.md#Finding An Original includes SEC filings and earnings call transcripts come from
 - [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
 - [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
 - [x] original document routes: references/search.md#Finding An Original includes resolve shortened links and open their targets
 - [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
-- [x] original document routes: references/search.md#Finding An Original includes means that route is blocked, not that the
-document is unavailable
-- [x] original document routes: references/search.md#Finding An Original includes Do not fetch search engines' result
-pages with raw HTTP requests
-- [x] original document routes: references/search.md#Finding An Original includes Respect logins, paywalls and access controls
-- [x] original document routes: references/search.md#Finding An Original includes Confirm a candidate is the requested document
+- [x] original document routes: references/search.md#Finding An Original includes do not go around a login, paywall or access control
+- [x] original document routes: references/search.md#Finding An Original includes the full document rather than an excerpt
+- [x] original document routes: references/search.md#Finding An Original includes not publisher-verified
 - [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it
-have been tried
-- [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link to a document
+- [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
 - [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask

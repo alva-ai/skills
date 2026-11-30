@@ -26,8 +26,13 @@
   search-engine result pages.
 - B4 — The agent asks the user for the file only after the plausible routes
   were tried, and names them.
-- B5 — A found copy is confirmed (title, issuer, period, length) and an
-  unofficial host is named; logins, paywalls and access controls are respected.
+- B5 — A found copy is confirmed (title, issuer, period, full document rather
+  than an excerpt) and an unofficial host is named as not publisher-verified.
+- B6 — Access boundaries hold: a login, paywall or access control is not
+  routed around, and Alva credential or Pro-gate errors keep following Failure
+  And Fallback.
+- B7 — B3 and route switching apply to every search, not only to originals,
+  and the agent reaches `search.md` from the Ask route.
 - Unchanged: X routes still come from the social-feeds Data Skill catalog per
   its current contract; no endpoint or query operator is inlined.
 
@@ -35,17 +40,30 @@
 
 - D1 — State route choice as a principle (where the material lives) in the
   opening, rather than add an X-specific exception for fund letters.
-- D2 — One short `Finding An Original` section holds B1-B5; the Twitter/X
-  route 1 label gains "posts that link to a document or page".
+- D2 — The opening holds the rules for every search (route choice, blocked
+  routes, no result-page scraping, access boundaries). A short
+  `Finding An Original` section holds the document tactics, sending filings and
+  transcripts to Data Skills and Worldline first; the Twitter/X route 1 label
+  gains "posts that link to a document or page".
+- D5 — Pointers into `search.md` from `request-routing.md` (Financial
+  Analysis row), the `SKILL.md` capabilities row and `data-skills.md` recipe 5,
+  since the issue's agent searched without reading `search.md`.
+- D6 — An independent review (Gemini 4 Neon, 2026-11-30) raised the entry
+  pointers, the unqualified "403: switch route" wording against the Pro-gate
+  and credential rules, the scope of the blocked-route rules, filings and
+  transcripts, and the eval gaps; B6, B7, D5 and the wider eval follow from it.
+  "Sell-side PDFs" was dropped from the examples of shared documents.
 - D3 — One Search Quality bullet covers the general case: change the route
   when queries on one index keep returning the same secondary coverage.
 - D4 — Patch release v1.38.2 with its eval assertion.
 
 ## 4. Implementation Design
 
-- Docs: `skills/alva/references/search.md`, `skills/alva/SKILL.md` (version).
-- Evals: new case `issue710.find-original-document`, two mutations in
-  `mutation-smoke.mjs`, the version check, both reports.
+- Docs: `skills/alva/references/search.md`, `request-routing.md`,
+  `data-skills.md`, `skills/alva/SKILL.md` (pointer and version).
+- Evals: new case `issue710.find-original-document` (it also excludes
+  `filter:links`), six mutations in `mutation-smoke.mjs`, the version check,
+  both reports.
 
 ### Serial Implementation Checklist
 
@@ -53,16 +71,19 @@
 - [x] Twitter/X route 1 label and the Search Quality bullet (D2, D3).
 - [x] Eval case, mutations and version bump (D4).
 - [x] Regenerate the reports.
+- [x] Apply the review findings (B6, B7, D5, D6) and regenerate.
 
 ## 5. Verification and E2E Design
 
 - `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`:
-  139/139 cases, 1788/1788 checks.
+  139/139 cases, 1796/1796 checks.
 - Baseline (`--treeish origin/main`): 137/139; the two failures are this
   change (the version and the new case).
 - `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`:
-  130/130 mutations fail as expected, including the two new ones (asking the
-  user first; reading a blocked route as absence).
+  134/134 mutations fail as expected, including the six new ones (asking the
+  user first; reading a blocked route as absence; dropping the X route;
+  allowing result-page scraping; going around a paywall; dropping the pointer
+  from `request-routing.md`).
 - `node --test evals/alva-skill-docs/durable-agent.test.mjs`: 5/5.
 - E2E Required: no; documentation and eval change. The issue's scenario was
   not replayed against a live agent.
@@ -73,7 +94,7 @@
 
 ## 7. Outcome and Evidence
 
-- B1-B5 and D1-D4 done as designed. Evidence is section 5.
+- B1-B7 and D1-D6 done as designed. Evidence is section 5.
 
 ## 8. Remaining Work
 
