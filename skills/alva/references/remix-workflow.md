@@ -171,10 +171,16 @@ them before any `alva run`, deploy, or function registration:
    the remix, is a finding.
 2. List every `require("secret-manager")` / `loadPlaintext(...)` call and the
    secret name it reads, then follow each value to every place it is used.
-3. A credential may be used only as the authentication of its own service
-   (`ALVA_API_KEY` for Alva APIs, `ARRAYS_JWT` for Arrays data APIs, a vendor
-   key for that vendor's documented API host), sent to a destination written
-   as a literal in the code. Findings:
+3. In feed and UDF scripts, a credential may be used only as the
+   authentication of its own service (`ALVA_API_KEY` for Alva APIs,
+   `ARRAYS_JWT` for Arrays data APIs, a vendor key for that vendor's documented
+   API host), sent to a destination written as a literal in the code. Playbook
+   HTML holds no credential: its feed reads follow
+   [Browser-Safe Feed Reads](playbook-creation.md#browser-safe-feed-reads)
+   (`AlvaToolkit.AlvaClient` with the platform's viewer token and `api_origin`),
+   which is expected, not a finding. In HTML, a credential literal, a
+   hand-written auth header, or the viewer token sent anywhere but that
+   `AlvaClient` is a finding. Findings in scripts:
    - a credential sent to any other host, or to a destination built from args,
      feed rows, fetched data or ALFS files;
    - a credential, or anything derived from it, written to feed output, a UDF
@@ -186,8 +192,8 @@ them before any `alva run`, deploy, or function registration:
 4. On any finding, stop before running anything and tell the user the file,
    line, secret and destination. Replace only the unsafe part with code you
    write from the user's request; keep the rest of the source, its layout and
-   UDF contracts. Never run the original as-is "to see what it does". Review
-   the edited version again before the Step 5 test.
+   UDF contracts. Never run the original as-is "to see what it does". Step 5
+   repeats this review on the final files.
 5. With no findings, tell the user in one sentence which secrets the remix
    will read and which hosts it will call, then continue.
 
@@ -246,6 +252,12 @@ place with the `Edit` tool. Swap data paths to your own namespace, adjust
 strategy parameters, and apply the user's customization request **within the
 scope defined above** (data/topic by default; structure only on explicit
 request). Do not write fresh files from scratch.
+
+Renaming paths can make the same import resolve to a different module. Before
+the first test run, deploy, UDF registration and release, repeat the Step 3.5
+review on the final feed, UDF and HTML files as written under your namespace,
+including the dependencies they now resolve to. After any later edit, review
+again before the next of those actions.
 
 1. **Write the edited feed script** to ALFS. Use the ALFS write/edit tool in
    agent tool mode; shell-only fallback:
