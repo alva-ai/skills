@@ -253,16 +253,17 @@ strategy parameters, and apply the user's customization request **within the
 scope defined above** (data/topic by default; structure only on explicit
 request). Do not write fresh files from scratch.
 
-Renaming paths can make the same import resolve to a different module. Before
-the first test run, deploy, UDF registration and release, repeat the Step 3.5
-review on the final feed, UDF and HTML files as written under your namespace,
-including the dependencies they now resolve to. After any later edit, review
-again before the next of those actions.
+Renaming paths can make the same import resolve to a different module, so each
+file is reviewed again after it is written and before its first use (items 2
+and 10). After any later edit, review again before the next run, deploy, UDF
+registration or release.
 
 1. **Write the edited feed script** to ALFS. Use the ALFS write/edit tool in
    agent tool mode; shell-only fallback:
    `alva fs write --path '~/feeds/{new-name}/v1/src/index.js' --file ./{feed_name}.js --mkdir-parents`
-2. **Test** via `alva run --entry-path '~/feeds/{new-name}/v1/src/index.js'`
+2. **Review, then test**: repeat the Step 3.5 review on the written feed script
+   and the modules it now resolves to, then
+   `alva run --entry-path '~/feeds/{new-name}/v1/src/index.js'`
 3. **Deploy cronjob**:
    `alva deploy create --name {new-name} --path '~/feeds/{new-name}/v1/src/index.js' --cron "..."`
 4. **Publish automation** and record the returned `feed_id`:
@@ -288,7 +289,9 @@ again before the next of those actions.
    tool in agent tool mode; shell-only fallback:
    `alva fs write --path '~/playbooks/{new-name}/README.md' --file ./README.md --mkdir-parents`.
    See [release.md → Playbook README](api/release.md#playbook-readme).
-10. **Draft playbook**:
+10. **Review, then draft playbook**: repeat the Step 3.5 review on the written
+   HTML and UDF entry scripts and what they now load, before any UDF
+   registration or release:
    `alva release playbook-draft --name {new-name} --display-name "..." --feeds '[{"feed_id":ID}]'`
 11. **Register inherited UDFs when present**: after the draft command returns
     the remixed playbook ID, use `alva functions register` for each copied
