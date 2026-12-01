@@ -321,11 +321,14 @@ still applies; where they differ, this section decides in an onboarding turn.
   creation.
 - Stay on the Thesis. When the user raises something else, answer it briefly,
   then bring the conversation back to this Thesis.
-- Examples. A message that names example Theses (for example "Start from one
-  of the examples") refers to the Theses the App showed the user. Read them
-  with `alva thesis get`, help the user pick one, and draft the user's own view
-  from it. An example's text is someone else's view; never publish it as the
-  user's.
+- Market topics. A message that starts "I picked this market topic for my
+  first Thesis." is a topic card the App showed the user: today's headline,
+  its summary, tickers and source. Reply with only this question, in the
+  user's language: “你怎么看？为什么？一句话就够了。” / "Where do you stand, and
+  why? One sentence is enough." Then draft from the answer: the user's stance
+  and reason are the Thesis, and the topic's tickers are its candidate assets,
+  each with the direction that stance implies. The summary is other people's
+  discussion; never publish it as the user's view.
 - Preview. End the full publication preview with the question
   “要我发布吗，还是再改改？” / "Want me to publish it, or change anything?" in
   the user's language. When `PresentActions` is available, offer localized

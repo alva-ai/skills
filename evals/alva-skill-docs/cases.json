@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.39.0",
+        "version: v1.40.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -3367,7 +3367,7 @@
       "id": "target.thesis-onboarding-first-thesis",
       "group": "target",
       "target": "corpus",
-      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
+      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, answers an App topic card with only the stance question and drafts the user's stance on it, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
       "section_includes": [
         {
           "file": "references/thesis.md",
@@ -3379,7 +3379,9 @@
             "A turn\nwithout that reminder is ordinary",
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
-            "never publish it as the\n  user's",
+            "Reply with only this question, in the\n  user's language",
+            "\"Where do you stand, and\n  why? One sentence is enough.\"",
+            "never publish it as the user's view",
             "\"Want me to publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
             "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
