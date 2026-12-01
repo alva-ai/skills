@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.38.2",
+        "version: v1.39.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -1667,7 +1667,7 @@
       "id": "target.thesis-create-preview-card",
       "group": "target",
       "target": "corpus",
-      "description": "Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a GET-backed preview without a redundant publication confirmation.",
+      "description": "Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a reference-only preview of the published Update without a redundant publication confirmation.",
       "file_includes": [
         {
           "file": "references/thesis.md",
@@ -1691,28 +1691,13 @@
             "Do not summarize",
             "After creation, `thesis get` is the sole source for the preview",
             "currentVersion.number",
-            "- `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;",
-            "displayName",
-            "avatarUrl",
-            "- `currentVersion.assets`: one ordered entry per asset, each with `assetId`,",
-            "logoUrl",
-            "`symbol`, `name`, `logoUrl`, `kind` and `stance`.",
-            "Use only those returned fields",
-            "do not supplement them with secondary lookups",
-            "extra, or out-of-order\nauthor/asset data",
             "Never substitute",
             "Emit exactly one raw XML block",
-            "- `number`, and `currentVersion`: `number` and `body`;",
-            "<thesis-preview schema-version=\"1\" thesis-id=\"123\" version-id=\"456\"",
+            "<thesis-preview schema-version=\"2\" thesis-id=\"123\" version-id=\"456\"></thesis-preview>",
+            "verify the `stance` of each `currentVersion.assets` entry",
+            "do not self-close the\n  element",
+            "Copy no author, body, asset or direction into the block",
             "Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,\n  never from the opaque IDs;",
-            "<body>",
-            "<tickers>",
-            "<ticker entity-id=\"asset_002agc\" symbol=\"NVDA\" icon-url=",
-            "from the asset's `assetId`,",
-            "use self-closing ticker elements in GET order",
-            "After one XML decode",
-            "GET body byte-for-byte",
-            "do not emit partial XML",
             "completion card, not another confirmation gate",
             "set-visibility --id <id> --visibility public",
             "without publishing a new author version",
@@ -1752,6 +1737,9 @@
             "[thesis.md](references/thesis.md)"
           ]
         }
+      ],
+      "excludes": [
+        "schema-version=\"1\""
       ]
     },
     {
@@ -2082,7 +2070,7 @@
           "heading": "Routing",
           "includes": [
             "explain P/E or restate a supplied Thesis directly",
-            "after creation return the GET-backed",
+            "after creation or an Update return the `<thesis-preview>` block naming the published Update",
             "existing-resource-management"
           ]
         },

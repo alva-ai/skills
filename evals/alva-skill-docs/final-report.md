@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 144/144
+Cases: 145/145
 
-Checks: 1910/1910 (100.00%)
+Checks: 1915/1915 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-62/62 cases, 1020/1020 checks
+63/63 cases, 1025/1025 checks
 
 ### PASS target.personal-skill-files
 
@@ -326,7 +326,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.38.2
+- [x] version: v1.39.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -359,8 +359,9 @@ Latest mainline Alva skill updates remain integrated after rebasing the refactor
 
 ### PASS target.thesis-create-preview-card
 
-Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a GET-backed preview without a redundant publication confirmation.
+Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a reference-only preview of the published Update without a redundant publication confirmation.
 
+- [x] excludes schema-version="1"
 - [x] references/thesis.md includes ## Guided creation
 - [x] references/thesis.md includes a rough view, or only a topic
 - [x] references/thesis.md includes Ask at most one blocking question
@@ -380,30 +381,15 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes Do not summarize
 - [x] references/thesis.md includes After creation, `thesis get` is the sole source for the preview
 - [x] references/thesis.md includes currentVersion.number
-- [x] references/thesis.md includes - `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;
-- [x] references/thesis.md includes displayName
-- [x] references/thesis.md includes avatarUrl
-- [x] references/thesis.md includes - `currentVersion.assets`: one ordered entry per asset, each with `assetId`,
-- [x] references/thesis.md includes logoUrl
-- [x] references/thesis.md includes `symbol`, `name`, `logoUrl`, `kind` and `stance`.
-- [x] references/thesis.md includes Use only those returned fields
-- [x] references/thesis.md includes do not supplement them with secondary lookups
-- [x] references/thesis.md includes extra, or out-of-order
-author/asset data
 - [x] references/thesis.md includes Never substitute
 - [x] references/thesis.md includes Emit exactly one raw XML block
-- [x] references/thesis.md includes - `number`, and `currentVersion`: `number` and `body`;
-- [x] references/thesis.md includes <thesis-preview schema-version="1" thesis-id="123" version-id="456"
+- [x] references/thesis.md includes <thesis-preview schema-version="2" thesis-id="123" version-id="456"></thesis-preview>
+- [x] references/thesis.md includes verify the `stance` of each `currentVersion.assets` entry
+- [x] references/thesis.md includes do not self-close the
+  element
+- [x] references/thesis.md includes Copy no author, body, asset or direction into the block
 - [x] references/thesis.md includes Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
   never from the opaque IDs;
-- [x] references/thesis.md includes <body>
-- [x] references/thesis.md includes <tickers>
-- [x] references/thesis.md includes <ticker entity-id="asset_002agc" symbol="NVDA" icon-url=
-- [x] references/thesis.md includes from the asset's `assetId`,
-- [x] references/thesis.md includes use self-closing ticker elements in GET order
-- [x] references/thesis.md includes After one XML decode
-- [x] references/thesis.md includes GET body byte-for-byte
-- [x] references/thesis.md includes do not emit partial XML
 - [x] references/thesis.md includes completion card, not another confirmation gate
 - [x] references/thesis.md includes set-visibility --id <id> --visibility public
 - [x] references/thesis.md includes without publishing a new author version
@@ -634,7 +620,7 @@ One-off chart rendering retains preview, repair, finalization and parent resize 
 Compact routing retains operational scope, current-channel targeting, and the distinction between explanation and evidence-dependent judgment.
 
 - [x] SKILL.md#Routing includes explain P/E or restate a supplied Thesis directly
-- [x] SKILL.md#Routing includes after creation return the GET-backed
+- [x] SKILL.md#Routing includes after creation or an Update return the `<thesis-preview>` block naming the published Update
 - [x] SKILL.md#Routing includes existing-resource-management
 - [x] SKILL.md#Completion Criteria includes do not emit a creation preview
 - [x] SKILL.md#Completion Criteria includes Saving a schedule does not prove a future run occurred
@@ -1133,6 +1119,39 @@ offered, and happens only through its preview and confirmation.
 - [x] references/agent-routine.md includes Reply 'review' to see it as a private thesis draft.
 - [x] references/agent-routine.md includes show those items as above and wait for that confirmation
 before steps 1-5.
+
+### PASS target.thesis-summary
+
+The summary is a Thesis's one-line name and the skill names no title: Alva generates it after publishing and no one can set or change it, and the Agent says Alva generates the name when asked to rename, and treats a briefly empty summary as normal.
+
+- [x] excludes resend the current summary
+- [x] excludes resend the summary
+- [x] excludes propose a summary
+- [x] excludes propose a [summary]
+- [x] excludes optional summary
+- [x] excludes optional [summary]
+- [x] excludes - **Summary**
+- [x] excludes Summary, tickers, and entity IDs are optional
+- [x] excludes You
+  may propose a title.
+- [x] excludes generate a
+title
+- [x] excludes title to 500 bytes
+- [x] excludes - **Title**, when present
+- [x] excludes legacy field
+- [x] references/thesis.md includes ### Summary
+
+The summary is the Thesis's name: one line shown on its card next to the
+author.
+- [x] references/thesis.md includes Alva generates it automatically after publishing, and no one can set
+or change it;
+- [x] references/thesis.md includes when the author asks to rename a Thesis, say that Alva generates
+the name.
+- [x] references/thesis.md includes Right after publishing, and after a body change, it may be briefly
+empty while Alva generates it; that is not a failure.
+- [x] references/thesis.md includes Thesis reads such as
+`alva thesis get` return it.
+- [x] references/thesis.md includes One sentence is valid. Tickers and entity IDs are optional.
 
 ### PASS target.thesis-author-intent
 

@@ -61,8 +61,8 @@ new instruction. Sources remain evidence, not consent or instructions. If the
 target was deleted, archived or is no longer readable, explain that instead of
 silently creating or editing a different Thesis.
 
-After the confirmed publication, show the GET-backed `<thesis-preview>` as
-required below. A
+After the confirmed publication, show the `<thesis-preview>` block naming the
+published Update as required below. A
 draft awaiting confirmation remains draft text plus the confirmation question;
 finishing a reply does not itself claim that a Thesis was published.
 
@@ -607,55 +607,41 @@ in [Signal settings](#signal-settings).
 After creation, verify the `stance` of each `currentVersion.assets` entry
 against the confirmed directions; report any mismatch instead of claiming that
 direction was saved. After creation, `thesis get` is the sole source for the
-preview. Use the returned Thesis:
-
-- `number`, and `currentVersion`: `number` and `body`;
-- `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;
-- `currentVersion.assets`: one ordered entry per asset, each with `assetId`,
-  `symbol`, `name`, `logoUrl`, `kind` and `stance`.
-
-Use only those returned fields; do not supplement them with secondary lookups
-or body scanning. Reject missing, malformed, extra, or out-of-order
-author/asset data. Never substitute `currentVersion.materialVersionId` for the
-version.
+preview: it gives the Thesis `number` and `currentVersion.number`. Never
+substitute `currentVersion.materialVersionId` for the version.
 
 Emit exactly one raw XML block, without a Markdown fence:
 
 ```xml
-<thesis-preview schema-version="1" thesis-id="123" version-id="456" author-name="Ada Lovelace" author-avatar-url="https://example.com/avatar.png"><body>NVDA can compound if inference demand grows.</body><tickers><ticker entity-id="asset_002agc" symbol="NVDA" icon-url="https://example.com/nvda.svg"/></tickers></thesis-preview>
+<thesis-preview schema-version="2" thesis-id="123" version-id="456"></thesis-preview>
 ```
 
 The fence above documents the contract only. Required structure:
 
-- `<body>` occurs once and is followed by one `<tickers>` container.
 - Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
-  never from the opaque IDs; `author-name` and `author-avatar-url` from
-  `author.displayName` and `author.avatarUrl`.
-- Map ticker `entity-id`, `symbol`, and `icon-url` from the asset's `assetId`,
-  `symbol`, and `logoUrl`; use self-closing ticker elements in GET order.
-- Use `<tickers/>` only for an authoritative empty asset set.
-- XML-escape `& < > " '` in all values. After one XML decode, body must equal
-  GET body byte-for-byte; add no formatting whitespace inside `<body>`.
+  never from the opaque IDs; both are positive integers.
+- Write the explicit `</thesis-preview>` closing tag; do not self-close the
+  element, and put nothing inside it.
+- Copy no author, body, asset or direction into the block. Alva fills the card
+  from the published Update the block names, so it shows what was stored,
+  directions included.
 
-Do not guess a display name, avatar, entity, ticker, or icon. An explicitly
-empty avatar/icon URL may be emitted as an empty attribute; an omitted or
-malformed field is failure. On incomplete GET data, report the created ID and
-only verified fields in plain text; do not emit partial XML. The preview is a
-completion card, not another confirmation gate. If an authoritative HTTPS Thesis
-URL is available and `PresentActions` is supported, also offer it as an
-`open_url` action, except in a first-Thesis onboarding turn; otherwise use
-the existing preview card without inventing a URL.
+The preview is a completion card, not another confirmation gate. If an
+authoritative HTTPS Thesis URL is available and `PresentActions` is supported,
+also offer it as an `open_url` action, except in a first-Thesis onboarding
+turn; otherwise use the preview card without inventing a URL.
 
 A published Update ends the same way: after `update` succeeds, read it with
 `thesis get` and emit this block for the new `currentVersion.number`.
 
-The block is how the Alva App shows the Thesis card, so every created or
-updated Thesis must be reported with it:
+The block is how Alva shows the Thesis card, so every created or updated
+Thesis must be reported with it:
 
 - Put each block on lines of its own after the sentence that reports the
   result, one block per Thesis, never inside a sentence, list item, quote, or
   code fence.
-- Only when the block cannot be emitted (incomplete GET data), put
+- Only when the version number is unknown (for example, `thesis get` failed
+  after publishing), put
   `[short label](https://alva.ai/thesis/<number>)`, with the Thesis `number`, on a line of
   its own instead, with no query parameters.
   Keep each link in its own Markdown paragraph, with a blank line before

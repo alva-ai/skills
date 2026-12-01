@@ -4,9 +4,9 @@ Source: `origin/main`
 
 SKILL.md lines: 240
 
-Cases: 142/144
+Cases: 142/145
 
-Checks: 1872/1894 (98.84%)
+Checks: 1909/1915 (99.69%)
 
 ## Scoring Diagnosis
 
@@ -15,12 +15,14 @@ Classify the gap before editing: missing capability summary, missing routing poi
 Do not expose eval scores as product copy, and do not patch demos to hide a weak result.
 Instead, fix the canonical skill text or eval case, then rerun baseline and final reports so the regression mechanism proves the gap is closed.
 
-- target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.38.2
-- issue710.find-original-document: inspect for a skill gap before editing. Missing checks: references/request-routing.md includes original-document search follow [search.md](search.md); SKILL.md includes finding an original document; route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order; route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked; route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable; route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests; route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope; route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall; route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself; route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays); route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback); route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route; original document routes: references/search.md#Finding An Original section exists; X live search covers linked documents: references/search.md#Twitter/X includes including posts that link; free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint; free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event; free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed; Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill; Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes; Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried; switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
+- target.mainline-updates: inspect for a skill gap before editing. Missing checks: version: v1.39.0
+- target.thesis-create-preview-card: inspect for a skill gap before editing. Missing checks: excludes schema-version="1"; references/thesis.md includes <thesis-preview schema-version="2" thesis-id="123" version-id="456"></thesis-preview>; references/thesis.md includes do not self-close the
+  element; references/thesis.md includes Copy no author, body, asset or direction into the block
+- target.slim-integration-route-boundaries: inspect for a skill gap before editing. Missing checks: SKILL.md#Routing includes after creation or an Update return the `<thesis-preview>` block naming the published Update
 
 ## target
 
-61/62 cases, 1019/1020 checks
+60/63 cases, 1019/1025 checks
 
 ### PASS target.personal-skill-files
 
@@ -327,7 +329,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [ ] version: v1.38.2
+- [ ] version: v1.39.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -358,10 +360,11 @@ Latest mainline Alva skill updates remain integrated after rebasing the refactor
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes [feedback flow](references/api/feedback.md)
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes submit only after user confirmation
 
-### PASS target.thesis-create-preview-card
+### FAIL target.thesis-create-preview-card
 
-Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a GET-backed preview without a redundant publication confirmation.
+Preserve exact selected Thesis text, require selection for new drafts, resolve assets, and emit a reference-only preview of the published Update without a redundant publication confirmation.
 
+- [ ] excludes schema-version="1"
 - [x] references/thesis.md includes ## Guided creation
 - [x] references/thesis.md includes a rough view, or only a topic
 - [x] references/thesis.md includes Ask at most one blocking question
@@ -381,30 +384,15 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes Do not summarize
 - [x] references/thesis.md includes After creation, `thesis get` is the sole source for the preview
 - [x] references/thesis.md includes currentVersion.number
-- [x] references/thesis.md includes - `author`: `id`, `kind`, `displayName`, `avatarUrl`, `handle`;
-- [x] references/thesis.md includes displayName
-- [x] references/thesis.md includes avatarUrl
-- [x] references/thesis.md includes - `currentVersion.assets`: one ordered entry per asset, each with `assetId`,
-- [x] references/thesis.md includes logoUrl
-- [x] references/thesis.md includes `symbol`, `name`, `logoUrl`, `kind` and `stance`.
-- [x] references/thesis.md includes Use only those returned fields
-- [x] references/thesis.md includes do not supplement them with secondary lookups
-- [x] references/thesis.md includes extra, or out-of-order
-author/asset data
 - [x] references/thesis.md includes Never substitute
 - [x] references/thesis.md includes Emit exactly one raw XML block
-- [x] references/thesis.md includes - `number`, and `currentVersion`: `number` and `body`;
-- [x] references/thesis.md includes <thesis-preview schema-version="1" thesis-id="123" version-id="456"
+- [ ] references/thesis.md includes <thesis-preview schema-version="2" thesis-id="123" version-id="456"></thesis-preview>
+- [x] references/thesis.md includes verify the `stance` of each `currentVersion.assets` entry
+- [ ] references/thesis.md includes do not self-close the
+  element
+- [ ] references/thesis.md includes Copy no author, body, asset or direction into the block
 - [x] references/thesis.md includes Map `thesis-id` and `version-id` from `number` and `currentVersion.number`,
   never from the opaque IDs;
-- [x] references/thesis.md includes <body>
-- [x] references/thesis.md includes <tickers>
-- [x] references/thesis.md includes <ticker entity-id="asset_002agc" symbol="NVDA" icon-url=
-- [x] references/thesis.md includes from the asset's `assetId`,
-- [x] references/thesis.md includes use self-closing ticker elements in GET order
-- [x] references/thesis.md includes After one XML decode
-- [x] references/thesis.md includes GET body byte-for-byte
-- [x] references/thesis.md includes do not emit partial XML
 - [x] references/thesis.md includes completion card, not another confirmation gate
 - [x] references/thesis.md includes set-visibility --id <id> --visibility public
 - [x] references/thesis.md includes without publishing a new author version
@@ -630,12 +618,12 @@ One-off chart rendering retains preview, repair, finalization and parent resize 
 - [x] One-Off Chat Chart Artifacts: references/design.md#One-Off Chat Chart Artifacts includes chart.on('finished', reportAlvaChartHeight)
 - [x] One-Off Chat Chart Artifacts: references/design.md#One-Off Chat Chart Artifacts includes Do not call `UploadFile` again
 
-### PASS target.slim-integration-route-boundaries
+### FAIL target.slim-integration-route-boundaries
 
 Compact routing retains operational scope, current-channel targeting, and the distinction between explanation and evidence-dependent judgment.
 
 - [x] SKILL.md#Routing includes explain P/E or restate a supplied Thesis directly
-- [x] SKILL.md#Routing includes after creation return the GET-backed
+- [ ] SKILL.md#Routing includes after creation or an Update return the `<thesis-preview>` block naming the published Update
 - [x] SKILL.md#Routing includes existing-resource-management
 - [x] SKILL.md#Completion Criteria includes do not emit a creation preview
 - [x] SKILL.md#Completion Criteria includes Saving a schedule does not prove a future run occurred
@@ -1134,6 +1122,39 @@ offered, and happens only through its preview and confirmation.
 - [x] references/agent-routine.md includes Reply 'review' to see it as a private thesis draft.
 - [x] references/agent-routine.md includes show those items as above and wait for that confirmation
 before steps 1-5.
+
+### PASS target.thesis-summary
+
+The summary is a Thesis's one-line name and the skill names no title: Alva generates it after publishing and no one can set or change it, and the Agent says Alva generates the name when asked to rename, and treats a briefly empty summary as normal.
+
+- [x] excludes resend the current summary
+- [x] excludes resend the summary
+- [x] excludes propose a summary
+- [x] excludes propose a [summary]
+- [x] excludes optional summary
+- [x] excludes optional [summary]
+- [x] excludes - **Summary**
+- [x] excludes Summary, tickers, and entity IDs are optional
+- [x] excludes You
+  may propose a title.
+- [x] excludes generate a
+title
+- [x] excludes title to 500 bytes
+- [x] excludes - **Title**, when present
+- [x] excludes legacy field
+- [x] references/thesis.md includes ### Summary
+
+The summary is the Thesis's name: one line shown on its card next to the
+author.
+- [x] references/thesis.md includes Alva generates it automatically after publishing, and no one can set
+or change it;
+- [x] references/thesis.md includes when the author asks to rename a Thesis, say that Alva generates
+the name.
+- [x] references/thesis.md includes Right after publishing, and after a body change, it may be briefly
+empty while Alva generates it; that is not a failure.
+- [x] references/thesis.md includes Thesis reads such as
+`alva thesis get` return it.
+- [x] references/thesis.md includes One sentence is valid. Tickers and entity IDs are optional.
 
 ### PASS target.thesis-author-intent
 
@@ -2184,34 +2205,50 @@ Post-deployment and multi-step updates report only new outcome evidence and unre
 
 ## issue710
 
-0/1 cases, 1/22 checks
+1/1 cases, 38/38 checks
 
-### FAIL issue710.find-original-document
+### PASS issue710.find-original-document
 
 Search routes are chosen by where material lives; a specific original is looked for where it is shared, a blocked route is not absence, access boundaries hold, and the user is asked for the file last.
 
 - [x] excludes filter:links
-- [ ] references/request-routing.md includes original-document search follow [search.md](search.md)
-- [ ] SKILL.md includes finding an original document
-- [ ] route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order
-- [ ] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
-- [ ] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
-- [ ] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
-- [ ] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
-- [ ] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
-- [ ] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
-- [ ] route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)
-- [ ] route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)
-- [ ] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
-- [ ] original document routes: references/search.md#Finding An Original section exists
-- [ ] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
-- [ ] free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint
-- [ ] free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event
-- [ ] free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
-- [ ] Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill
-- [ ] Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes
-- [ ] Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried
-- [ ] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
+- [x] references/request-routing.md includes original-document search follow [search.md](search.md)
+- [x] SKILL.md includes finding an original document
+- [x] route choice and blocked routes: references/search.md#Content Search includes complementary, not a fixed order
+- [x] route choice and blocked routes: references/search.md#Content Search includes when one keeps returning the same secondary coverage or is blocked
+- [x] route choice and blocked routes: references/search.md#Content Search includes means that route is blocked, not that the material is unavailable
+- [x] route choice and blocked routes: references/search.md#Content Search includes not fetch search engines' result pages with raw HTTP requests
+- [x] route choice and blocked routes: references/search.md#Content Search includes Anything publicly reachable on the web is in scope
+- [x] route choice and blocked routes: references/search.md#Content Search includes including a public copy of material that sits behind a login or paywall
+- [x] route choice and blocked routes: references/search.md#Content Search includes the only limit is defeating a login, paywall or access control itself
+- [x] route choice and blocked routes: references/search.md#Content Search includes An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)
+- [x] route choice and blocked routes: references/search.md#Content Search includes Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback)
+- [x] route choice and blocked routes: references/search.md#Content Search includes neither is a blocked route
+- [x] original document routes: references/search.md#Finding An Original includes be published or shared
+- [x] original document routes: references/search.md#Finding An Original includes SEC filings and corporate event transcripts
+- [x] original document routes: references/search.md#Finding An Original includes analyst and shareholder meetings, conference presentations, guidance
+- [x] original document routes: references/search.md#Finding An Original includes then [YouTube](#youtube) for a
+- [x] original document routes: references/search.md#Finding An Original includes For a paywalled wire story, see the free source
+- [x] original document routes: references/search.md#Finding An Original includes Shared rather than published
+- [x] original document routes: references/search.md#Finding An Original includes through the [Twitter/X](#twitterx) live search
+- [x] original document routes: references/search.md#Finding An Original includes narrowed to posts carrying links as its contract describes
+- [x] original document routes: references/search.md#Finding An Original includes Open each target from the expanded link and preview title the X results carry
+- [x] original document routes: references/search.md#Finding An Original includes tells you where it circulates
+- [x] original document routes: references/search.md#Finding An Original includes sell-side or industry PDFs
+- [x] original document routes: references/search.md#Finding An Original includes A copy anyone can open is fair to read, wherever it is hosted
+- [x] original document routes: references/search.md#Finding An Original includes do not defeat a login, paywall or access control
+- [x] original document routes: references/search.md#Finding An Original includes the full document rather than an excerpt
+- [x] original document routes: references/search.md#Finding An Original includes not publisher-verified
+- [x] original document routes: references/search.md#Finding An Original includes Ask the user for the file only after the routes that could plausibly hold it have been tried, and name the routes checked
+- [x] original document routes: references/search.md#Finding An Original includes say what was actually inspected and limit claims to it
+- [x] X live search covers linked documents: references/search.md#Twitter/X includes including posts that link
+- [x] free source page for a wire story: references/search.md#News includes a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint
+- [x] free source page for a wire story: references/search.md#News includes the publisher's own page or another free page reporting the same event
+- [x] free source page for a wire story: references/search.md#News includes A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
+- [x] Arrays video route before giving up: references/search.md#YouTube includes if Worldline lacks it, read the video by its id from the `arrays-data-api-podcast-transcripts` Data Skill
+- [x] Arrays video route before giving up: references/search.md#YouTube includes Try Worldline and the Arrays video endpoint above if not yet tried, then the same episode as a podcast and a transcript the channel or show publishes
+- [x] Arrays video route before giving up: references/search.md#YouTube includes say you could not read the transcript and name the routes tried
+- [x] switch route: references/search.md#Search Quality Patterns includes Change the route, not only the query
 
 ## scenarios.ask
 
