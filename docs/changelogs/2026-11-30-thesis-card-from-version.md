@@ -80,6 +80,25 @@ See the primary record, sections 4-6 (skills: checklist item 8).
 **Merge gate.** Merge only when primary D6 holds. Skills main is read by
 external Agents as soon as it merges.
 
-## 7-8.
+## 7. Outcome and Evidence
 
-Pending (review).
+- **Behavior.** After a create or an Update the Agent emits the two-number
+  block and copies no author, body or assets (B1, B2). The post-publish
+  stance check stays (B3). The plain link applies only when the version
+  number is unknown (B4).
+- **Evals.**
+  - `skill-doc-eval`: 145/145 cases, 1915/1915 checks.
+  - `mutation-smoke`: 164/164.
+  - The baseline report (origin/main) fails three of the new assertions,
+    which shows they detect the change.
+- Full reconciliation: primary record, section 7.
+
+## 8. Remaining Work
+
+- Merge only when primary D6 holds:
+  - App versions with the v2 parse carry at least 95% of App requests over
+    7 days;
+  - the web serves the v2 parse.
+
+  Then release v1.39.0 per the skills release process, and check on STG
+  that a Create with Alva publish shows the skeleton, then the filled card.
