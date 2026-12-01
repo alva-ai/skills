@@ -760,6 +760,8 @@ discussion until they ask for the Thesis to change.
   false`; `true` resumes them. The return is unaffected.
 - **Show only some kinds of Signals** ("no technicals", "only major"):
   follow [Signal settings](#signal-settings); research continues.
+- **Have research also read accounts they follow or name** ("use my X
+  follows", "add these accounts"): follow [My sources](#my-sources).
 - **Not have a return**: possible only while `tracking` is `UNSET`, through
   the turn-off action in a preview; otherwise say the setting is permanent.
 - **Bring back an archived Thesis**: an Update with `--archived false`, per
@@ -795,6 +797,35 @@ hidden Signals are still found and come back when the setting widens.
 If the read is refused because the user is not the author, say that only the
 author decides which Signals that Thesis shows; in the app, Not interested on
 a Signal hides it for the user alone.
+
+## My sources
+
+The user has one pool of X accounts: their synced X follows plus accounts
+they add. Alva screens and reviews each account once; only selected ones are
+read. Each Thesis has its own "my sources" switch, off until its author turns
+it on; then its research also reads the author's selected accounts, for posts
+from that moment on (no backfill). An account Alva does not already collect
+may yield no posts even when selected; never promise coverage.
+
+1. Read the state: `alva x sources summary`, and for a Thesis
+   `alva thesis my-sources get --id '<thesis id>'`.
+2. For "add these accounts", run `alva x sources search --query '<handle,
+   x.com link or name>'` for each and show the matches with their status in
+   plain words. Only `NEW` and `SELECTED_ELSEWHERE` (already read; adding
+   selects it at once) can be added; `IN_MY_POOL_*` are already in the pool
+   and `NOT_ACCEPTED` was reviewed and is not reviewed again.
+3. Say the plan and wait for confirmation, for example “我会同步你的 X 关注；
+   新账号要先经过筛选和人工审核，通过后这条 thesis 才会读它们的新帖。”
+4. Then write only what was confirmed: `alva x sources sync` for their follows
+   (if it asks to reconnect X, ask the user to reconnect X in Alva),
+   `alva x sources add --x-account-id '<id>'` (or `--handle`) for each
+   confirmed account (at most 20 added accounts may wait for review; synced
+   follows do not count), and
+   `alva thesis my-sources set --id '<thesis id>' --enabled true`.
+
+`--enabled false` turns it off. Accounts cannot be removed from the pool;
+`alva x sources list` shows it, with a reason on each added account that was
+not accepted. Only the Thesis's author can turn it on or off.
 
 ## Conditions and rebalances
 
