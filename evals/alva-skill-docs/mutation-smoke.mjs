@@ -462,6 +462,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-onboarding-topic-skips-the-question",
+    file: "references/thesis.md",
+    remove: "Reply with only this question, in the\n  user's language",
+    replacement: "Draft at once from the topic, in the\n  user's language",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "thesis-onboarding-offers-open-url",
     file: "references/thesis.md",
     remove: "do not offer an\n  `open_url` action.",
