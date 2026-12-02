@@ -9,21 +9,8 @@
       "target": "corpus",
       "description": "Personal methods use the owner ALFS directory and stay out of shared conversations.",
       "file_includes": [
-        {
-          "file": "SKILL.md",
-          "includes": [
-            "(references/personal-skills.md)"
-          ]
-        },
-        {
-          "file": "references/personal-skills.md",
-          "includes": [
-            "~/skills/<slug>/SKILL.md",
-            "enabled: false",
-            "explicitly asks",
-            "group or shared conversation"
-          ]
-        }
+        { "file": "SKILL.md", "includes": ["(references/personal-skills.md)"] },
+        { "file": "references/personal-skills.md", "includes": ["~/skills/<slug>/SKILL.md", "enabled: false", "explicitly asks", "group or shared conversation"] }
       ]
     },
     {
