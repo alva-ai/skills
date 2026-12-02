@@ -811,14 +811,16 @@ may yield no posts even when selected; never promise coverage.
    `alva thesis my-sources get --id '<thesis id>'`.
 2. For "add these accounts", run `alva x sources search --query '<handle,
    x.com link or name>'` for each and show the matches with their status in
-   plain words. Only `NEW` and `SELECTED_ELSEWHERE` (already read; adding
+   plain words; a handle or link finds an account only when the user has X
+   connected. Only `NEW` and `SELECTED_ELSEWHERE` (already read; adding
    selects it at once) can be added; `IN_MY_POOL_*` are already in the pool
    and `NOT_ACCEPTED` was reviewed and is not reviewed again.
 3. Say the plan and wait for confirmation, for example “我会同步你的 X 关注；
    新账号要先经过筛选和人工审核，通过后这条 thesis 才会读它们的新帖。”
 4. Then write only what was confirmed: `alva x sources sync` for their follows
    (if it asks to reconnect X, ask the user to reconnect X in Alva),
-   `alva x sources add --x-account-id '<id>'` (or `--handle`) for each
+   `alva x sources add --x-account-id '<id>'` (or `--handle`, which needs X
+   connected; if refused, ask the user to connect X in Alva) for each
    confirmed account (at most 20 added accounts may wait for review; synced
    follows do not count), and
    `alva thesis my-sources set --id '<thesis id>' --enabled true`.
