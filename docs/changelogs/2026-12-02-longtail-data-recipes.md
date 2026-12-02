@@ -32,10 +32,14 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     `alva run` POST to `endpoint-docs` instead of `list` → `summary` →
     `endpoint`. `MATCH` documents are the endpoint contract (no further
     catalog reads); `NEEDS_CLARIFICATION` restates the query or asks the
-    user; `NO_MATCH`/`UNSUPPORTED` are confirmed with `list` before saying
-    Arrays lacks the data; 401 reruns `alva arrays token ensure`; any other
-    error falls back to the catalog, which stays documented. The query names
-    the data needed, not the user's whole message.
+    user; `NO_MATCH`/`UNSUPPORTED` are confirmed by reading the `summary` of
+    each skill whose domain could hold the data before saying Arrays lacks
+    it; 401 reruns `alva arrays token ensure` and retries once, and a second
+    401 is reported as an authentication failure; any other error falls back
+    to the catalog, which stays documented. The script validates the
+    response, so an unparseable or empty 200 is an error, not a `MATCH`.
+    `query` and optional `context` are the agent's own wording with only
+    retrieval details, never the user's message or quotes from it.
   - The fixed `stocks-kline` endpoint read for prices outside recipe 1 is
     gone: recipe 1 now states the whole contract, and anything else goes
     through discovery.
@@ -44,25 +48,31 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     a recipe's contract stale. Independent recipe paths go in one run with
     `queries`.
   - Shared recipe script: `{"queries":[...]}` (1–8 paths fetched
-    concurrently, per-entry `data` or `error`), `next_days` (1–60, forward
+    concurrently; each entry returns its own `data` or `error`, including
+    bad parameters and network failures, so one failure does not drop the
+    others), `next_days` (1–60, forward
     windows), `time_keys` (endpoints whose bounds are not
     `start_time`/`end_time`); returns the requested `path` for paging.
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
-    ETH, `include_partial=true`, one symbol per call, non-US kline), so
-    other parameters no longer need the endpoint doc.
+    ETH, `include_partial=true`, one symbol per call, non-US kline with its
+    own interval subset and no `session`), so other parameters no longer
+    need the endpoint doc.
   - New recipes, all contracts checked and every example executed against
     PRD Arrays on 2026-12-02:
     - 11 Company and market news (`market-news`, `tv-news`)
     - 12 Index, commodity and FX levels
     - 13 Earnings dates (check `date` before calling a report upcoming)
-    - 14 X post search (`x/live-search`, `since`/`until`, cursor paging;
-      `top` pages can carry promoted posts)
-    - 15 US Treasury yield curve
+    - 14 X post search (`x/live-search`, `since`/`until`, cursor paging that
+      replaces the cursor and stops on `pagination.has_more`; `top` pages can
+      carry promoted posts)
+    - 15 US Treasury yield curve (dated or full daily curve; the current
+      10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
 - `references/search.md`: Twitter/X points to recipes 10 and 14 and picks
   other X routes through endpoint discovery or the catalog; news about a
   company, ticker or market topic starts with recipe 11.
 - `references/request-routing.md`: capability verification asks endpoint
-  discovery first and confirms a `NO_MATCH` in the catalog.
+  discovery first and confirms a `NO_MATCH` or `UNSUPPORTED` by reading the
+  summaries of related skills (a skill name need not contain the topic).
 
 ## Evals
 
@@ -71,6 +81,13 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   `capability-before-refusal` mutation follows the new wording.
 - New case `target.longtail-recipes` and five mutations (partial coverage,
   multi-query, earnings date check, X cursor, news routing).
+- Seven more mutations from review: second 401 stops, `UNSUPPORTED`
+  dropped, bad 200 treated as `MATCH`, batch failing together, non-US
+  `session`, appended X cursor, Treasury curve for a live quote.
+- New `recipe-scripts.test.mjs` (run in CI) executes both scripts from
+  `data-skills.md` against a mock runtime: a MATCH keeps endpoint and skill
+  documents, bad 200 responses are rejected, a mixed batch keeps its
+  successful entries, and a single query still throws.
 - `target.common-recipes` needles follow the new script.
 - `retained.search-routing` no longer excludes `x/live-search`: the endpoint
   has been published in the social-feeds catalog since arrays-skills

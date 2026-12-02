@@ -1097,7 +1097,7 @@
           "label": "before refusal",
           "includes": [
             "Before saying Alva lacks a capability",
-            "alva data-skills list | grep -i <topic>",
+            "read the `summary` of each\none whose domain could hold the data",
             "Decompose compound asks",
             "Never reject the whole as one unit from memory"
           ]
@@ -2506,6 +2506,11 @@
             "fix the parameter it names instead of retrying unchanged",
             "include_partial=true",
             "/api/v1/stocks/non-us/kline",
+            "but only the\nintervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no\n`session`",
+            "one failure does not fail the\nothers",
+            "return { path, error: String((e && e.message) || e) };",
+            "for the current\n10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)",
+            "replacing any earlier\ncursor; continue while `pagination.has_more` is true",
             "### 11. Company and market news",
             "### 12. Index, commodity and FX levels",
             "### 13. Earnings dates",
@@ -2543,9 +2548,13 @@
             "### Endpoint discovery",
             "https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs",
             "method: \"POST\"",
-            "meta.result_type || \"MATCH\"",
+            "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
+            "throw new Error(\"Unexpected endpoint-docs result\")",
             "it uses no Alva credits",
-            "Do not paste the user's whole\nmessage or other private conversation content.",
+            "Write both in your own words with only those retrieval details.",
+            "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",
+            "rerun `alva arrays token ensure`, then retry once; a second 401 is an\n  authentication failure to report, not missing data",
+            "`NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`",
             "do not also read `list`, `summary`\nor that endpoint's doc",
             "`NEEDS_CLARIFICATION`: restate the query with the instrument, measure and\n  window",
             "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
@@ -2556,7 +2565,7 @@
         {
           "file": "references/request-routing.md",
           "includes": [
-            "ask [endpoint\ndiscovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` in the\ncatalog"
+            "ask [endpoint\ndiscovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or\n`UNSUPPORTED` in the catalog"
           ]
         },
         {

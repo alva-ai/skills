@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 1997/1997 (100.00%)
+Checks: 2006/2006 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1107/1107 checks
+66/66 cases, 1116/1116 checks
 
 ### PASS target.personal-skill-files
 
@@ -852,6 +852,16 @@ Recipes 11-15 cover news, index/commodity/FX levels, earnings dates, X post sear
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
 - [x] references/data-skills.md includes /api/v1/stocks/non-us/kline
+- [x] references/data-skills.md includes but only the
+intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
+`session`
+- [x] references/data-skills.md includes one failure does not fail the
+others
+- [x] references/data-skills.md includes return { path, error: String((e && e.message) || e) };
+- [x] references/data-skills.md includes for the current
+10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)
+- [x] references/data-skills.md includes replacing any earlier
+cursor; continue while `pagination.has_more` is true
 - [x] references/data-skills.md includes ### 11. Company and market news
 - [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
 - [x] references/data-skills.md includes ### 13. Earnings dates
@@ -877,10 +887,16 @@ Data outside the recipes is found with one Arrays endpoint-docs call (model-sele
 - [x] references/data-skills.md includes ### Endpoint discovery
 - [x] references/data-skills.md includes https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs
 - [x] references/data-skills.md includes method: "POST"
-- [x] references/data-skills.md includes meta.result_type || "MATCH"
+- [x] references/data-skills.md includes meta.result_type || (docs.length > 0 ? "MATCH" : "")
+- [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
 - [x] references/data-skills.md includes it uses no Alva credits
-- [x] references/data-skills.md includes Do not paste the user's whole
-message or other private conversation content.
+- [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
+- [x] references/data-skills.md includes Do not paste
+the user's whole message, quote it, or include other private conversation
+content.
+- [x] references/data-skills.md includes rerun `alva arrays token ensure`, then retry once; a second 401 is an
+  authentication failure to report, not missing data
+- [x] references/data-skills.md includes `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`
 - [x] references/data-skills.md includes do not also read `list`, `summary`
 or that endpoint's doc
 - [x] references/data-skills.md includes `NEEDS_CLARIFICATION`: restate the query with the instrument, measure and
@@ -891,8 +907,8 @@ or that endpoint's doc
   documents that do not fit the need: use the catalog below.
 - [x] references/data-skills.md includes Catalog fallback.
 - [x] references/request-routing.md includes ask [endpoint
-discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` in the
-catalog
+discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
+`UNSUPPORTED` in the catalog
 - [x] references/search.md includes [endpoint discovery](data-skills.md#endpoint-discovery)
 
 ### PASS target.thesis-reuse-verified-assets
@@ -2131,7 +2147,8 @@ Financial Analysis / Ask Question remains a small answer route with fresh eviden
 Capability gaps are verified against live Alva surfaces and reduced-scope/BYOD fallbacks before the agent refuses.
 
 - [x] before refusal: references/request-routing.md#Capability Verification includes Before saying Alva lacks a capability
-- [x] before refusal: references/request-routing.md#Capability Verification includes alva data-skills list | grep -i <topic>
+- [x] before refusal: references/request-routing.md#Capability Verification includes read the `summary` of each
+one whose domain could hold the data
 - [x] before refusal: references/request-routing.md#Capability Verification includes Decompose compound asks
 - [x] before refusal: references/request-routing.md#Capability Verification includes Never reject the whole as one unit from memory
 - [x] fallback behavior: references/data-skills.md#Failure And Fallback includes same-domain Alva endpoints cannot answer the task
@@ -2457,7 +2474,8 @@ Prompt: `Does Alva have darkpool L2 realtime data?`
 - [x] custom data source URL / BYOD source
 - [x] expected route: references/request-routing.md#Routes includes Capability Verification
 - [x] before refusal: references/request-routing.md#Capability Verification includes Before saying Alva lacks a capability
-- [x] before refusal: references/request-routing.md#Capability Verification includes alva data-skills list | grep -i <topic>
+- [x] before refusal: references/request-routing.md#Capability Verification includes read the `summary` of each
+one whose domain could hold the data
 - [x] before refusal: references/request-routing.md#Capability Verification includes Decompose compound asks
 - [x] before refusal: references/request-routing.md#Capability Verification includes Never reject the whole as one unit from memory
 

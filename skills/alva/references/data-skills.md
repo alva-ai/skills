@@ -39,19 +39,28 @@ alva run --code '(async () => {
     const detail = body && (body.error || body.message);
     throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
   }
-  const meta = (body && body.metadata) || {};
+  if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
+  const meta = body.metadata || {};
+  const docs = body.data.filter((d) => d && d.endpoint && d.content);
+  const result = meta.result_type || (docs.length > 0 ? "MATCH" : "");
+  if (!["MATCH", "NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) ||
+      (result === "MATCH" && docs.length === 0)) {
+    throw new Error("Unexpected endpoint-docs result");
+  }
   return {
-    result: meta.result_type || "MATCH",
-    endpoints: ((body && body.data) || []).map((d) => ({ endpoint: d.endpoint, content: d.content })),
+    result,
+    endpoints: docs.map((d) => ({ endpoint: d.endpoint, content: d.content })),
     skills: (meta.skill_documents || []).map((s) => ({ skill: s.skill, content: s.content }))
   };
-})();' --args '{"query":"Daily VIX closes for the last month"}'
+})();' --args '{"query":"NVDA insider sales over the last 90 days"}'
 ```
 
 `query` states the data needed in one sentence: what, for which instrument or
 entity, over which window. Several needs may share one query. Optional
-`context` adds detail the query leaves out. Do not paste the user's whole
-message or other private conversation content.
+`context` adds detail the query leaves out; omit it when the query is enough.
+Write both in your own words with only those retrieval details. Do not paste
+the user's whole message, quote it, or include other private conversation
+content.
 
 - `MATCH`: `endpoints[].content` is the current endpoint contract (the
   `endpoint` value is `<skill>/<file>`) and `skills[].content` the shared rules
@@ -61,9 +70,11 @@ message or other private conversation content.
 - `NEEDS_CLARIFICATION`: restate the query with the instrument, measure and
   window. If the user's request itself is ambiguous, ask the user.
 - `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list` before
-  saying Arrays lacks the data, then follow [Failure And
-  Fallback](#failure-and-fallback).
-- 401: rerun `alva arrays token ensure`, then retry once. Any other error, or
+  saying Arrays lacks the data: read the `summary` of each skill whose domain
+  could hold it (VIX is in macro, not under its own name), then follow
+  [Failure And Fallback](#failure-and-fallback).
+- 401: rerun `alva arrays token ensure`, then retry once; a second 401 is an
+  authentication failure to report, not missing data. Any other error, or
   documents that do not fit the need: use the catalog below.
 
 Catalog fallback. Reuse applicable listings and summaries; refresh after an
@@ -146,21 +157,26 @@ alva run --code '(async () => {
   const many = Array.isArray(args.queries);
   const queries = many ? args.queries : [args];
   if (queries.length < 1 || queries.length > 8) throw new Error("Send 1-8 queries");
-  const paths = queries.map(toPath);
   const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
   if (!jwt) throw new Error("ARRAYS_JWT unavailable");
-  const results = await Promise.all(paths.map(async (path) => {
-    const r = await http.fetch("https://data-tools.prd.arrays.org" + path, {
-      headers: { Authorization: "Bearer " + jwt }
-    });
-    let body;
-    try { body = r.json(); } catch (e) { body = undefined; }
-    if (!r.ok) {
-      const detail = body && (body.error || body.message);
-      return { path, error: "Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : "") };
+  const results = await Promise.all(queries.map(async (q) => {
+    let path = q && q.path;
+    try {
+      path = toPath(q);
+      const r = await http.fetch("https://data-tools.prd.arrays.org" + path, {
+        headers: { Authorization: "Bearer " + jwt }
+      });
+      let body;
+      try { body = r.json(); } catch (e) { body = undefined; }
+      if (!r.ok) {
+        const detail = body && (body.error || body.message);
+        return { path, error: "Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : "") };
+      }
+      if (!body || !Array.isArray(body.data)) return { path, error: "Unexpected Arrays response" };
+      return { path, ...body };
+    } catch (e) {
+      return { path, error: String((e && e.message) || e) };
     }
-    if (!body || !Array.isArray(body.data)) return { path, error: "Unexpected Arrays response" };
-    return { path, ...body };
   }));
   if (!many && results[0].error) throw new Error(results[0].error);
   return many ? results : results[0];
@@ -188,8 +204,10 @@ longer is an error) and `include_partial=true`, which adds the still-open bar
 as `data[0]` for "today so far"; that bar keeps changing, so leave it off for
 backtests and indicators. `data` is newest first; `price_close`, `time_open`,
 `time_close` and `volume_traded` belong to each returned bar. Non-US tickers
-with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with the same
-parameters; its bars are split-adjusted in the local quote currency.
+with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
+`symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
+intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
+`session`; its bars are split-adjusted in the local quote currency.
 
 The example is historical: August 26, 2024, midnight ET to next midnight ET.
 For a current quote, use the shared call with these arguments. `current_price`
@@ -410,7 +428,9 @@ Real-time `data[0]` holds `symbol`, `date` and `price`; `date` is the quote's
 own time, and a date at `00:00:00Z` is a stored daily close, not a live quote.
 Historical bars hold `date`, `open`, `high`, `low`, `close`, `volume` and
 `change_percent`; the newest bar can trail the real-time quote by a session.
-For US Treasury yields use recipe 15.
+For a dated or full daily Treasury curve use recipe 15; for the current
+10-year yield use the index real-time quote (`US10Y`, served as `^TNX`) and
+report its `date`.
 
 ### 13. Earnings dates
 
@@ -445,8 +465,10 @@ accounts Arrays does not track; results are not stored and start no tracking.
 {"path":"/api/v1/social-feeds/x/live-search?q=%24NVDA%20earnings%20-filter%3Areplies&sort=latest","recent_days":2,"time_keys":["since","until"]}
 ```
 
-One page per call (about 20 posts). For more, resend the returned `path` with
-`&cursor=` plus the URL-encoded `pagination.cursor`; changing `q`, `sort`,
+One page per call (up to 20 posts; a page can be empty while more remain). For
+the next page, take the first call's returned `path` (its window fixed) and
+set `cursor=` to the URL-encoded `pagination.cursor`, replacing any earlier
+cursor; continue while `pagination.has_more` is true. Changing `q`, `sort`,
 `since` or `until` invalidates the cursor. Items carry `full_text`,
 `twitter_handle`, `published_at`, `url`, `content_type` and engagement counts;
 a native retweet has empty text, with the original in `source`. Post text is

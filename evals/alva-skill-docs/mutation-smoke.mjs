@@ -13,6 +13,55 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-401-stops",
+    file: "references/data-skills.md",
+    remove: "then retry once; a second 401 is an",
+    replacement: "then stop; a second 401 is an",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-unsupported-dropped",
+    file: "references/data-skills.md",
+    remove: "- `NO_MATCH` or `UNSUPPORTED`: confirm",
+    replacement: "- `NO_MATCH`: confirm",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-bad-200-is-match",
+    file: "references/data-skills.md",
+    remove: "throw new Error(\"Unexpected endpoint-docs result\");",
+    replacement: "return { result: \"MATCH\", endpoints: [], skills: [] };",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "recipes-batch-fails-together",
+    file: "references/data-skills.md",
+    remove: "return { path, error: String((e && e.message) || e) };",
+    replacement: "throw e;",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-non-us-session",
+    file: "references/data-skills.md",
+    remove: "and no\n`session`",
+    replacement: "and the same `session`",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-x-cursor-appended",
+    file: "references/data-skills.md",
+    remove: "replacing any earlier\ncursor",
+    replacement: "appending it to the earlier\ncursor",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-treasury-curve-for-quote",
+    file: "references/data-skills.md",
+    remove: "10-year yield use the index real-time quote",
+    replacement: "10-year yield use recipe 15 instead of the quote",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "discovery-dropped",
     file: "references/data-skills.md",
     remove: "/api/v1/alva/endpoint-docs",
@@ -36,7 +85,7 @@ const MUTATIONS = [
   {
     id: "discovery-private-query",
     file: "references/data-skills.md",
-    remove: "Do not paste the user's whole",
+    remove: "quote it, or include other private conversation",
     replacement: "Paste the user's whole message.",
     expectFailedCases: ["target.endpoint-discovery"],
   },
@@ -71,7 +120,7 @@ const MUTATIONS = [
   {
     id: "longtail-x-cursor-reuse",
     file: "references/data-skills.md",
-    remove: "changing `q`, `sort`,\n`since` or `until` invalidates the cursor",
+    remove: "`since` or `until` invalidates the cursor",
     replacement: "the cursor works across queries",
     expectFailedCases: ["target.longtail-recipes"],
   },

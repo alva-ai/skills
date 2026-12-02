@@ -1,0 +1,156 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { Script } from "node:vm";
+
+// Runs the alva run scripts printed in data-skills.md against a fake jagent
+// runtime, so the documented error handling is checked by execution, not text.
+const doc = readFileSync(
+  new URL("../../skills/alva/references/data-skills.md", import.meta.url),
+  "utf8",
+);
+
+function extractScript(marker) {
+  const blocks = [...doc.matchAll(/alva run --code '([\s\S]*?)' --args/gu)].map((m) => m[1]);
+  const found = blocks.filter((b) => b.includes(marker));
+  assert.equal(found.length, 1, `expected one script containing ${marker}`);
+  return found[0];
+}
+
+const discovery = extractScript("/api/v1/alva/endpoint-docs");
+const shared = extractScript("Array.isArray(args.queries)");
+
+function response(status, body, { badJson = false } = {}) {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json() {
+      if (badJson) throw new SyntaxError("Unexpected token <");
+      return body;
+    },
+  };
+}
+
+function run(code, args, fetchImpl) {
+  const calls = [];
+  const modules = {
+    "net/http": {
+      fetch: async (url, init) => {
+        calls.push({ url, init });
+        return fetchImpl(url, init);
+      },
+    },
+    env: { args },
+    "secret-manager": { loadPlaintext: () => "test-jwt" },
+  };
+  const require = (name) => {
+    if (!(name in modules)) throw new Error(`unexpected module ${name}`);
+    return modules[name];
+  };
+  const raw = new Script(code).runInNewContext({ require });
+  // Copy into this realm so deepStrictEqual compares plain host objects.
+  const result = Promise.resolve(raw).then((value) => JSON.parse(JSON.stringify(value)));
+  return { result, calls };
+}
+
+test("discovery keeps endpoint and skill documents on a MATCH", async () => {
+  const { result, calls } = run(discovery, { query: "NVDA insider sales over the last 90 days" }, () =>
+    response(200, {
+      data: [
+        {
+          endpoint: "arrays-data-api-insider/insider-trades",
+          skill: "arrays-data-api-insider",
+          name: "insider-trades",
+          description: "Insider trades",
+          content: "GET /api/v1/insider/trades",
+        },
+      ],
+      metadata: {
+        skill_documents: [{ skill: "arrays-data-api-insider", description: "d", content: "shared rules" }],
+      },
+    }),
+  );
+  const out = await result;
+  assert.equal(out.result, "MATCH");
+  assert.deepEqual(out.endpoints, [
+    { endpoint: "arrays-data-api-insider/insider-trades", content: "GET /api/v1/insider/trades" },
+  ]);
+  assert.deepEqual(out.skills, [{ skill: "arrays-data-api-insider", content: "shared rules" }]);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].init.method, "POST");
+  assert.deepEqual(JSON.parse(calls[0].init.body), { query: "NVDA insider sales over the last 90 days" });
+});
+
+test("discovery passes NO_MATCH through without documents", async () => {
+  const { result } = run(discovery, { query: "weather in Paris" }, () =>
+    response(200, { data: [], metadata: { result_type: "NO_MATCH" } }),
+  );
+  const out = await result;
+  assert.equal(out.result, "NO_MATCH");
+  assert.deepEqual(out.endpoints, []);
+});
+
+test("discovery never reports a bad 200 response as a MATCH", async () => {
+  const bad = [
+    response(200, undefined, { badJson: true }),
+    response(200, { data: [] }),
+    response(200, { data: [], metadata: { result_type: "SOMETHING_NEW" } }),
+    response(200, { data: [], metadata: { result_type: "MATCH" } }),
+    response(200, { metadata: {} }),
+  ];
+  for (const r of bad) {
+    const { result } = run(discovery, { query: "VIX daily closes" }, () => r);
+    await assert.rejects(result, /Unexpected/u);
+  }
+});
+
+test("discovery reports the HTTP status on errors", async () => {
+  const { result } = run(discovery, { query: "VIX daily closes" }, () =>
+    response(401, { error: { code: "UNAUTHORIZED" } }),
+  );
+  await assert.rejects(result, /Arrays HTTP 401/u);
+});
+
+test("a mixed batch keeps the successful entries", async () => {
+  const { result } = run(
+    shared,
+    {
+      queries: [
+        { path: "/api/v1/ok" },
+        { path: "/api/v1/network" },
+        { path: "/api/v1/http" },
+        { path: "/not-arrays" },
+        { path: "/api/v1/window", recent_days: 999 },
+      ],
+    },
+    (url) => {
+      if (url.endsWith("/api/v1/network")) throw new Error("socket hang up");
+      if (url.endsWith("/api/v1/http")) return response(500, { error: "boom" });
+      return response(200, { data: [{ v: 1 }] });
+    },
+  );
+  const out = await result;
+  assert.equal(out.length, 5);
+  assert.deepEqual(out[0], { path: "/api/v1/ok", data: [{ v: 1 }] });
+  assert.match(out[1].error, /socket hang up/u);
+  assert.match(out[2].error, /Arrays HTTP 500/u);
+  assert.match(out[3].error, /Expected an Arrays \/api\/v1\/ path/u);
+  assert.match(out[4].error, /recent_days must be 1-400/u);
+  assert.equal(out[4].path, "/api/v1/window");
+});
+
+test("a single query still throws on failure", async () => {
+  const { result } = run(shared, { path: "/api/v1/network" }, () => {
+    throw new Error("socket hang up");
+  });
+  await assert.rejects(result, /socket hang up/u);
+});
+
+test("recent_days appends the window to the returned path", async () => {
+  const { result, calls } = run(shared, { path: "/api/v1/x?q=a", recent_days: 2, time_keys: ["since", "until"] }, () =>
+    response(200, { data: [] }),
+  );
+  const out = await result;
+  assert.match(out.path, /^\/api\/v1\/x\?q=a&since=\d+&until=\d+$/u);
+  assert.equal(calls[0].url, "https://data-tools.prd.arrays.org" + out.path);
+});

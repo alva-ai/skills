@@ -171,3 +171,6 @@ jobs:
 
       - name: Verify durable Agent teaching and examples
         run: node --test evals/alva-skill-docs/durable-agent.test.mjs
+
+      - name: Run documented data recipe scripts against a mock runtime
+        run: node --test evals/alva-skill-docs/recipe-scripts.test.mjs
