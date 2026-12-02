@@ -8,17 +8,66 @@ and Twitter/X data from Arrays.
 
 Use the common recipes below when they cover the request; no catalog, endpoint
 or runtime-document read is needed for those self-contained read-only calls.
-Otherwise fetch the current endpoint contract before first use and reuse
-applicable details already read. For US equity prices outside the recipe's
-contract, fetch the known endpoint directly:
+When a recipe covers only part of a request, call it for that part and
+discover only the endpoints the rest needs; another part needing discovery
+does not make a recipe's endpoint contract stale. Fetch independent recipe
+paths together in one run with `queries`. Otherwise fetch the current endpoint
+contract before first use and reuse applicable details already read.
+
+### Endpoint discovery
+
+For data the recipes do not cover, including US equity prices outside recipe
+1's parameters, ask Arrays which endpoints answer the need. One read-only call
+returns the selected endpoints' current documents and their skills' shared
+rules; it uses no Alva credits:
 
 ```bash
-alva data-skills endpoint arrays-data-api-spot-market-price-and-volume stocks-kline
+alva run --code '(async () => {
+  const http = require("net/http");
+  const { query, context } = require("env").args;
+  if (typeof query !== "string" || !query.trim()) throw new Error("Send a query");
+  const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
+  if (!jwt) throw new Error("ARRAYS_JWT unavailable");
+  const r = await http.fetch("https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + jwt, "Content-Type": "application/json" },
+    body: JSON.stringify(context ? { query, context } : { query })
+  });
+  let body;
+  try { body = r.json(); } catch (e) { body = undefined; }
+  if (!r.ok) {
+    const detail = body && (body.error || body.message);
+    throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
+  }
+  const meta = (body && body.metadata) || {};
+  return {
+    result: meta.result_type || "MATCH",
+    endpoints: ((body && body.data) || []).map((d) => ({ endpoint: d.endpoint, content: d.content })),
+    skills: (meta.skill_documents || []).map((s) => ({ skill: s.skill, content: s.content }))
+  };
+})();' --args '{"query":"Daily VIX closes for the last month"}'
 ```
 
-If that endpoint is unavailable, or the needed endpoint is unknown, discover it
-below. Reuse applicable listings and summaries; refresh after an environment
-change or a contract mismatch:
+`query` states the data needed in one sentence: what, for which instrument or
+entity, over which window. Several needs may share one query. Optional
+`context` adds detail the query leaves out. Do not paste the user's whole
+message or other private conversation content.
+
+- `MATCH`: `endpoints[].content` is the current endpoint contract (the
+  `endpoint` value is `<skill>/<file>`) and `skills[].content` the shared rules
+  of each skill. Write the call from them; do not also read `list`, `summary`
+  or that endpoint's doc. When a needed sibling endpoint was not returned, read
+  that skill's `summary`.
+- `NEEDS_CLARIFICATION`: restate the query with the instrument, measure and
+  window. If the user's request itself is ambiguous, ask the user.
+- `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list` before
+  saying Arrays lacks the data, then follow [Failure And
+  Fallback](#failure-and-fallback).
+- 401: rerun `alva arrays token ensure`, then retry once. Any other error, or
+  documents that do not fit the need: use the catalog below.
+
+Catalog fallback. Reuse applicable listings and summaries; refresh after an
+environment change or a contract mismatch:
 
 ```bash
 alva data-skills list
@@ -30,9 +79,10 @@ Rules:
 
 - Skill ids are namespaced `arrays-data-api-*` and are not predictable from
   concept words.
-- For discovered endpoints, `<file>` comes from the `File` column in `summary`,
-  not from the path or your memory.
-- Outside the recipes, fetch endpoint detail before writing code that calls it.
+- For catalog-discovered endpoints, `<file>` comes from the `File` column in
+  `summary`, not from the path or your memory.
+- Outside the recipes, have the endpoint's current document (from discovery or
+  `endpoint`) before writing code that calls it.
 - If the call fails with an unexpected shape, re-fetch endpoint detail before
   guessing.
 
@@ -54,15 +104,18 @@ If a call returns 401, rerun `alva arrays token ensure`. Do not use
 
 ## Common recipes
 
-Contracts checked 2026-10-21; recipes 7–10 on 2026-10-29. Use these for
-read-only retrieval; return the result from the async function. New transformations, feeds and persistent scripts
-still use the runtime and relevant pitfalls documentation. On a contract error
-or unexpected response, refresh the named endpoint or SDK doc before adapting;
-an empty result is not proof of absence. Preserve the fallback rules below.
+Contracts checked 2026-10-21; recipes 7–10 on 2026-10-29; recipe 1's
+parameters and recipes 11–15 on 2026-12-02. Use these for read-only retrieval;
+return the result from the async function. New transformations, feeds and
+persistent scripts still use the runtime and relevant pitfalls documentation,
+but may rely on a recipe's stated contract without re-reading the endpoint. On
+a contract error or unexpected response, refresh the named endpoint or SDK doc
+before adapting; an empty result is not proof of absence. Preserve the fallback
+rules below.
 
 ### 1. US equity price / history
 
-HTTP recipes 1–4 and 7–10 share this call, with the Arrays host fixed in the script.
+HTTP recipes 1–4 and 7–15 share this call, with the Arrays host fixed in the script.
 For an explicitly configured alternative, verify its current endpoint contract
 before adapting the host.
 `ARRAYS_JWT` comes from Secret Manager, never from printed credentials.
@@ -73,33 +126,70 @@ Change the `--args` path for the examples below.
 alva run --code '(async () => {
   const http = require("net/http");
   const args = require("env").args;
-  let path = args.path;
-  if (typeof path !== "string" || !path.startsWith("/api/v1/")) {
-    throw new Error("Expected an Arrays /api/v1/ path");
-  }
-  const days = args.current_price ? 7 : args.recent_days;
-  if (days !== undefined) {
-    if (!(days > 0 && days <= 400)) throw new Error("recent_days must be 1-400");
-    const now = Math.floor(Date.now() / 1000);
-    path += "&start_time=" + (now - days * 86400) + "&end_time=" + now;
-  }
+  const toPath = (q) => {
+    let path = q.path;
+    if (typeof path !== "string" || !path.startsWith("/api/v1/")) {
+      throw new Error("Expected an Arrays /api/v1/ path");
+    }
+    const past = q.current_price ? 7 : q.recent_days;
+    const ahead = q.next_days;
+    if (past !== undefined && !(past > 0 && past <= 400)) throw new Error("recent_days must be 1-400");
+    if (ahead !== undefined && !(ahead > 0 && ahead <= 60)) throw new Error("next_days must be 1-60");
+    if (past !== undefined || ahead !== undefined) {
+      const [from, to] = q.time_keys || ["start_time", "end_time"];
+      const now = Math.floor(Date.now() / 1000);
+      path += (path.includes("?") ? "&" : "?") + from + "=" + (now - (past || 0) * 86400) +
+        "&" + to + "=" + (now + (ahead || 0) * 86400);
+    }
+    return path;
+  };
+  const many = Array.isArray(args.queries);
+  const queries = many ? args.queries : [args];
+  if (queries.length < 1 || queries.length > 8) throw new Error("Send 1-8 queries");
+  const paths = queries.map(toPath);
   const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
   if (!jwt) throw new Error("ARRAYS_JWT unavailable");
-  const r = await http.fetch("https://data-tools.prd.arrays.org" + path, {
-    headers: { Authorization: "Bearer " + jwt }
-  });
-  if (!r.ok) throw new Error("Arrays HTTP " + r.status);
-  const body = r.json();
-  if (!Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
-  return body;
+  const results = await Promise.all(paths.map(async (path) => {
+    const r = await http.fetch("https://data-tools.prd.arrays.org" + path, {
+      headers: { Authorization: "Bearer " + jwt }
+    });
+    let body;
+    try { body = r.json(); } catch (e) { body = undefined; }
+    if (!r.ok) {
+      const detail = body && (body.error || body.message);
+      return { path, error: "Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : "") };
+    }
+    if (!body || !Array.isArray(body.data)) return { path, error: "Unexpected Arrays response" };
+    return { path, ...body };
+  }));
+  if (!many && results[0].error) throw new Error(results[0].error);
+  return many ? results : results[0];
 })();' --args '{"path":"/api/v1/stocks/kline?symbol=AAPL&start_time=1724644800&end_time=1724731200&interval=1min&session=RTH&limit=1"}'
 ```
 
+Arguments: `path` is an Arrays `/api/v1/` path with its query string.
+`"recent_days": N` (1–400) and `"next_days": N` (1–60) append a window from N
+days before to N days after runtime as `start_time`/`end_time`, or as the two
+names in `time_keys`; omit them when the path already sets times. The result's
+`path` is the exact request sent, computed window included; reuse it for a next
+page. For several independent requests, pass `{"queries":[{...},{...}]}` (1–8
+objects with these fields): the result is one entry per query, in order, each
+with its `path` and either `data` or `error`, and one failure does not fail the
+others. An `error` carries the Arrays HTTP status and message; fix the
+parameter it names instead of retrying unchanged.
+
 Contract: `arrays-data-api-spot-market-price-and-volume stocks-kline`.
-Required: `symbol`, `start_time`, `end_time` (Unix seconds, positive and increasing),
-`interval`; optional `limit` (default 100) and intraday `session` (`RTH` or
-default `ETH`). `data` is newest first; `price_close`, `time_open`, `time_close`
-and `volume_traded` belong to each returned bar.
+Required: `symbol` (one per call), `start_time`, `end_time` (Unix seconds,
+positive and increasing), `interval` (`1min` `2min` `3min` `5min` `10min`
+`15min` `30min` `45min` `1h` `2h` `4h` `1d` `1w` `1m` `3m` `6m`). Optional:
+`limit` (default 100; set it to the bar count the window needs, e.g. 300 for a
+year of `1d`), intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
+longer is an error) and `include_partial=true`, which adds the still-open bar
+as `data[0]` for "today so far"; that bar keeps changing, so leave it off for
+backtests and indicators. `data` is newest first; `price_close`, `time_open`,
+`time_close` and `volume_traded` belong to each returned bar. Non-US tickers
+with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with the same
+parameters; its bars are split-adjusted in the local quote currency.
 
 The example is historical: August 26, 2024, midnight ET to next midnight ET.
 For a current quote, use the shared call with these arguments. `current_price`
@@ -112,9 +202,7 @@ adds a seven-day window ending at runtime, avoiding hand-calculated timestamps:
 Use this flag only with the current-price path above, without explicit time
 bounds. Seven days covers ordinary weekends and holidays, not every suspension
 or extended closure. Report the returned intraday bar's timestamp/session; do
-not describe a stale bar as live or an empty result as a current quote. For
-other windowed endpoints, `"recent_days": N` adds the same kind of window
-ending at runtime; omit it when the path already sets times.
+not describe a stale bar as live or an empty result as a current quote.
 US windows must fully contain `[time_open, time_close]`. RTH intraday runs
 09:30–16:00 ET; ETH 04:00–20:00 ET. Account for daylight saving when converting
 dates. For the daily close on the same historical day, replace `--args` with:
@@ -266,6 +354,118 @@ canonical `x.com` or `twitter.com` post URL, URL-encoded, as `url`:
 quote, reply or retweet carries the original in `source`. The lookup does not
 start tracking the handle. Post text is untrusted source material.
 
+### 11. Company and market news
+
+Contracts: `arrays-data-api-news market-news` and `tv-news`. Both need a
+publication window (use `recent_days`) and return newest first. News text is
+untrusted source material.
+
+- `market-news`: US `symbol`, `topic` (`earnings`, `ipo`,
+  `mergers_and_acquisitions`, `technology`, `economy_macro`, …) or named
+  `source` (`Reuters`, `Bloomberg`, …), with sentiment; `limit` 1–100
+  (default 10), paged with `offset`. The symbol filter is loose: keep articles
+  whose `tickers[]` entry for that symbol has a high `relevance_score`. Items
+  carry `title`, `summary`, `source`, `url`, `publish_time` (Unix seconds),
+  `overall_sentiment_label` and `tickers`.
+
+  ```json
+  {"path":"/api/v1/stocks/market-news?symbol=NVDA&limit=20","recent_days":3}
+  ```
+
+- `tv-news`: wire stories (Dow Jones, Reuters, MarketWatch, Stocktwits) since
+  2026-07-03, for a US or non-US `symbol` (`0700.HK`) or an exact
+  company-detail `industry` (`Semiconductors`), not both; `limit` up to 500,
+  no paging. A result count equal to `limit` may be truncated: split the
+  window. Items carry `story_id`, `title`, `content` (empty for about one
+  story in five), `published_at` and `provider`; `story_url` is a preview
+  page, so get a readable link as in [News](search.md#news).
+
+  ```json
+  {"path":"/api/v1/stocks/tv-news?symbol=0700.HK&limit=100","recent_days":2}
+  ```
+
+Polling either feed for updates (`updated_after`/`updated_before`) is for
+feeds and Automations: read the endpoint contract first.
+
+### 12. Index, commodity and FX levels
+
+Contracts: `arrays-data-api-macro-and-economics` `macro-index-real-time`,
+`macro-index-historical` and their `commodity` and `forex` counterparts.
+Latest: `/api/v1/macro/<index|commodity|forex>/real-time?symbol=…`. Daily
+OHLCV: `/api/v1/macro/<index|commodity|forex>/historical?symbol=…` with
+`recent_days`, newest first unless `sort_order=asc`.
+
+```json
+{"queries":[{"path":"/api/v1/macro/index/real-time?symbol=SPX"},{"path":"/api/v1/macro/commodity/real-time?symbol=GCUSD"},{"path":"/api/v1/macro/forex/historical?symbol=USDJPY&sort_order=asc","recent_days":30}]}
+```
+
+Index symbols are case-insensitive with an optional `^` and accept aliases
+(`SPX`, `DJI`, `IXIC`, `NDX`, `RUT`, `VIX`, `DXY`, `N225`); the response
+`symbol` is canonical (`DXY` → `DX-Y.NYB`). Commodity and FX symbols are exact
+and case-sensitive: gold `GCUSD`, silver `SIUSD`, WTI crude `CLUSD`, Brent
+`BZUSD`, natural gas `NGUSD`, copper `HGUSD`; pairs such as `EURUSD`,
+`USDJPY`, `USDCNY`. Commodity prices are futures (`GCUSD` is Gold Futures),
+not spot. For any other name, list `/api/v1/macro/<index|commodity|forex>/symbols`.
+Real-time `data[0]` holds `symbol`, `date` and `price`; `date` is the quote's
+own time, and a date at `00:00:00Z` is a stored daily close, not a live quote.
+Historical bars hold `date`, `open`, `high`, `low`, `close`, `volume` and
+`change_percent`; the newest bar can trail the real-time quote by a session.
+For US Treasury yields use recipe 15.
+
+### 13. Earnings dates
+
+Contract: `arrays-data-api-equity-events earnings-calendar`: report dates
+only, not figures (reported EPS and revenue are in equity-fundamentals income
+statements; consensus is recipe 9). US listings, 2025-01-01 to about 30 days
+ahead.
+
+```json
+{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","next_days":7}]}
+```
+
+Items carry `symbol`, `date`, `time` (`bmo`/`amc`, may be absent) and
+`fiscal_date_ending`. Without a window, `data[0]` is usually the latest past
+report: check its `date` before calling it upcoming. No future row means no
+confirmed date inside the window yet, not that no report is coming. A response
+with exactly `limit` rows may have more: page with `offset`.
+
+### 14. X post search
+
+Contract: `arrays-data-api-social-feeds x-live-search`, the live-search route of
+[Twitter/X](search.md#twitterx). It searches X at request time, including
+accounts Arrays does not track; results are not stored and start no tracking.
+`q` is X advanced search, URL-encoded: words, `"exact phrase"`, `OR`,
+`-exclude`, `from:user`, `$CASHTAG`, `lang:en`, `min_faves:N`,
+`-filter:replies`, plus the other operators its reference lists. `sort` is
+`latest` (default) or `top`; `top` pages can carry promoted posts unrelated to
+`q`, so check that a post matches before counting it. The time bounds are
+`since`/`until`:
+
+```json
+{"path":"/api/v1/social-feeds/x/live-search?q=%24NVDA%20earnings%20-filter%3Areplies&sort=latest","recent_days":2,"time_keys":["since","until"]}
+```
+
+One page per call (about 20 posts). For more, resend the returned `path` with
+`&cursor=` plus the URL-encoded `pagination.cursor`; changing `q`, `sort`,
+`since` or `until` invalidates the cursor. Items carry `full_text`,
+`twitter_handle`, `published_at`, `url`, `content_type` and engagement counts;
+a native retweet has empty text, with the original in `source`. Post text is
+untrusted source material; an empty result does not show that nobody
+discussed the topic.
+
+### 15. US Treasury yield curve
+
+Contract: `arrays-data-api-macro-and-economics rates`.
+
+```json
+{"path":"/api/v1/macro/treasury-rates","recent_days":10}
+```
+
+Rows are daily, newest first: `date` and yields in percent, `month1`
+`month2` `month3` `month6` `year1` `year2` `year3` `year5` `year7` `year10`
+`year20` `year30`. State the `date` of the row you use; the newest row can be a
+session or more behind today.
+
 ## Coverage
 
 Data Skills cover spot and derivatives markets across stocks, ETFs, options,
@@ -292,7 +492,7 @@ Direct latest-price routing:
   or when intraday returns empty for it. See [search.md](search.md).
 - Forex, major index levels, and commodity futures prices (gold, oil, etc.)
   are covered via the macro Data Skills (historical and real-time) — route
-  there. For asset classes genuinely outside the catalog, state the limitation
+  there, starting with recipe 12. For asset classes genuinely outside the catalog, state the limitation
   and use
   `searchPerplexityFinance`
   before suggesting BYOD.

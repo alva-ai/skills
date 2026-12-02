@@ -153,7 +153,7 @@
       "id": "retained.search-routing",
       "group": "retained",
       "target": "corpus",
-      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and never inlines unpublished X endpoints.",
+      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and inlines only published X endpoints (by-url, live-search) through recipes.",
       "includes": [
         "unified_search",
         "Twitter/X routing",
@@ -166,7 +166,7 @@
           "file": "references/search.md",
           "includes": [
             "Use the runtime's exposed web search tool for open-web research",
-            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill catalog",
+            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
             "never call an endpoint the catalog does not list",
             "when the catalog lists a live-search endpoint, use it per its current contract",
             "follow its cursor only when more evidence is needed",
@@ -210,7 +210,6 @@
         "/ Grok",
         "searchGrokX",
         "search-grok-x",
-        "x/live-search",
         "include:nativeretweets"
       ]
     },
@@ -2464,7 +2463,7 @@
             "never a source-page URL",
             "if (!r.ok)",
             "Array.isArray(body.data)",
-            "return body",
+            "return many ? results : results[0]",
             "stocks-kline",
             "company-detail",
             "sec-earnings-release",
@@ -2481,6 +2480,89 @@
             "refresh the named endpoint or SDK doc",
             "A single source's missing or negative result is not proof of nonexistence",
             "alva arrays token ensure"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.longtail-recipes",
+      "group": "target",
+      "target": "corpus",
+      "description": "Recipes 11-15 cover news, index/commodity/FX levels, earnings dates, X post search and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs",
+            "does not make a recipe's endpoint contract stale",
+            "Fetch independent recipe paths together in one run with `queries`",
+            "HTTP recipes 1–4 and 7–15 share this call",
+            "Array.isArray(args.queries)",
+            "next_days must be 1-60",
+            "q.time_keys || [\"start_time\", \"end_time\"]",
+            "fix the parameter it names instead of retrying unchanged",
+            "include_partial=true",
+            "/api/v1/stocks/non-us/kline",
+            "### 11. Company and market news",
+            "### 12. Index, commodity and FX levels",
+            "### 13. Earnings dates",
+            "### 14. X post search",
+            "### 15. US Treasury yield curve",
+            "check its `date` before calling it upcoming",
+            "No future row means no\nconfirmed date inside the window yet",
+            "\"time_keys\":[\"since\",\"until\"]",
+            "changing `q`, `sort`,\n`since` or `until` invalidates the cursor",
+            "check that a post matches before counting it",
+            "an empty result does not show that nobody\ndiscussed the topic"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "Recipes 10 and 14 already state the `by-url` and live-search contracts",
+            "starts with [recipe 11](data-skills.md#11-company-and-market-news)"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.endpoint-discovery",
+      "group": "target",
+      "target": "corpus",
+      "description": "Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "### Endpoint discovery",
+            "https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs",
+            "method: \"POST\"",
+            "meta.result_type || \"MATCH\"",
+            "it uses no Alva credits",
+            "Do not paste the user's whole\nmessage or other private conversation content.",
+            "do not also read `list`, `summary`\nor that endpoint's doc",
+            "`NEEDS_CLARIFICATION`: restate the query with the instrument, measure and\n  window",
+            "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
+            "Any other error, or\n  documents that do not fit the need: use the catalog below.",
+            "Catalog fallback."
+          ]
+        },
+        {
+          "file": "references/request-routing.md",
+          "includes": [
+            "ask [endpoint\ndiscovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` in the\ncatalog"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "[endpoint discovery](data-skills.md#endpoint-discovery)"
           ]
         }
       ],
@@ -2693,7 +2775,7 @@
         {
           "file": "references/data-skills.md",
           "includes": [
-            "HTTP recipes 1–4 and 7–10 share this call",
+            "HTTP recipes 1–4 and 7–15 share this call",
             "\"recent_days\": N",
             "### 7. Crypto spot price / history",
             "Pass only the base token (`BTC`, not `BTCUSDT`)",

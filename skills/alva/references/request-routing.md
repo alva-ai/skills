@@ -350,7 +350,9 @@ authorization prevents completing the requested result.
 
 ## Capability Verification
 
-Before saying Alva lacks a capability or recommending BYOD, verify the catalog:
+Before saying Alva lacks a capability or recommending BYOD, ask [endpoint
+discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` in the
+catalog:
 
 ```bash
 alva data-skills list | grep -i <topic>

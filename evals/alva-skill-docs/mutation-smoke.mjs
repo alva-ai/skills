@@ -13,6 +13,76 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-dropped",
+    file: "references/data-skills.md",
+    remove: "/api/v1/alva/endpoint-docs",
+    replacement: "/api/v1/skills",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-also-reads-catalog",
+    file: "references/data-skills.md",
+    remove: "do not also read `list`, `summary`",
+    replacement: "also read `summary` and that endpoint's doc",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-no-match-is-absence",
+    file: "references/data-skills.md",
+    remove: "confirm with `alva data-skills list` before",
+    replacement: "say Arrays lacks the data",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-private-query",
+    file: "references/data-skills.md",
+    remove: "Do not paste the user's whole",
+    replacement: "Paste the user's whole message.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-error-no-fallback",
+    file: "references/data-skills.md",
+    remove: "Any other error, or",
+    replacement: "Any other error: stop.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "longtail-partial-coverage-rediscovers",
+    file: "references/data-skills.md",
+    remove: "another part needing discovery\ndoes not make a recipe's endpoint contract stale",
+    replacement: "another part needing discovery means re-reading the recipe's endpoint",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "longtail-no-multi-query",
+    file: "references/data-skills.md",
+    remove: "Fetch independent recipe\npaths together in one run with `queries`. ",
+    replacement: "",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "longtail-earnings-past-as-upcoming",
+    file: "references/data-skills.md",
+    remove: "check its `date` before calling it upcoming",
+    replacement: "treat it as the upcoming report",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "longtail-x-cursor-reuse",
+    file: "references/data-skills.md",
+    remove: "changing `q`, `sort`,\n`since` or `until` invalidates the cursor",
+    replacement: "the cursor works across queries",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "longtail-news-skips-arrays",
+    file: "references/search.md",
+    remove: "starts with [recipe 11](data-skills.md#11-company-and-market-news)",
+    replacement: "starts with general web search",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "find-original-ask-user-first",
     file: "references/search.md",
     remove: "Ask the user for the file only after the routes that could plausibly hold it",
@@ -820,7 +890,7 @@ const MUTATIONS = [
   {
     id: "capability-before-refusal",
     file: "references/request-routing.md",
-    remove: "Before saying Alva lacks a capability or recommending BYOD, verify the catalog:",
+    remove: "Before saying Alva lacks a capability or recommending BYOD, ask [endpoint",
     expectFailedCases: [
       "issue592.capability-verification-before-refusal",
       "scenario.capability-gap-before-refusal",
