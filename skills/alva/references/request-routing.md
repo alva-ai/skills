@@ -10,9 +10,10 @@ For new evidence about an existing Thesis, use
 [Thesis tracking](thesis.md#thesis-tracking). For a selected version, including a
 `<reply_to context-type="thesis" thesis-id="…" author-version-id="…">` quote,
 first read [Quoted Thesis context](thesis.md#quoted-thesis-context): read the
-exact version and its attached images by default, and resolve its evidence
-before supplementing with broader market research. This does not enter the
-Thesis publication route; explicit changes still follow that route.
+exact version and its context (author, attached images, and recent updates when
+present) by default, and resolve its evidence before supplementing with broader
+market research. This does not enter the Thesis publication route; explicit
+changes still follow that route.
 
 ## Routes
 
