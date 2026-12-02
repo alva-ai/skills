@@ -41,20 +41,6 @@ const MUTATIONS = [
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
-    id: "recipes-x-pages-until-exhausted",
-    file: "references/data-skills.md",
-    remove: "Fetch a next page only while more evidence is still needed and",
-    replacement: "Keep fetching pages while",
-    expectFailedCases: ["target.longtail-recipes"],
-  },
-  {
-    id: "recipes-x-retweets-always",
-    file: "references/data-skills.md",
-    remove: "retweets are left out unless `q` adds `include:nativeretweets`",
-    replacement: "retweets are always included",
-    expectFailedCases: ["target.longtail-recipes"],
-  },
-  {
     id: "discovery-401-stops",
     file: "references/data-skills.md",
     remove: "then retry once; a second 401 is an",
@@ -90,17 +76,10 @@ const MUTATIONS = [
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
-    id: "recipes-x-cursor-appended",
-    file: "references/data-skills.md",
-    remove: "replacing any earlier\ncursor",
-    replacement: "appending it to the earlier\ncursor",
-    expectFailedCases: ["target.longtail-recipes"],
-  },
-  {
     id: "recipes-treasury-curve-for-quote",
     file: "references/data-skills.md",
     remove: "10-year yield use the index real-time quote",
-    replacement: "10-year yield use recipe 15 instead of the quote",
+    replacement: "10-year yield use recipe 14 instead of the quote",
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
@@ -157,13 +136,6 @@ const MUTATIONS = [
     file: "references/data-skills.md",
     remove: "check its `date` before calling it upcoming",
     replacement: "treat it as the upcoming report",
-    expectFailedCases: ["target.longtail-recipes"],
-  },
-  {
-    id: "longtail-x-cursor-reuse",
-    file: "references/data-skills.md",
-    remove: "`since` or `until` invalidates the cursor",
-    replacement: "the cursor works across queries",
     expectFailedCases: ["target.longtail-recipes"],
   },
   {

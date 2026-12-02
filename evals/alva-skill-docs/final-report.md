@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2015/2015 (100.00%)
+Checks: 2010/2010 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1126/1126 checks
+66/66 cases, 1119/1119 checks
 
 ### PASS target.personal-skill-files
 
@@ -839,13 +839,13 @@ Six read-only recipes remove rediscovery while preserving credentials, source co
 
 ### PASS target.longtail-recipes
 
-Recipes 11-15 cover news, index/commodity/FX levels, earnings dates, X post search and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.
+Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.
 
 - [x] excludes X-API-Key:
 - [x] references/data-skills.md includes When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs
 - [x] references/data-skills.md includes does not make a recipe's endpoint contract stale
 - [x] references/data-skills.md includes Fetch independent recipe paths together in one run with `queries`
-- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–15 share this call
+- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–14 share this call
 - [x] references/data-skills.md includes Array.isArray(args.queries)
 - [x] references/data-skills.md includes next_days must be 1-60
 - [x] references/data-skills.md includes q.time_keys || ["start_time", "end_time"]
@@ -860,12 +860,7 @@ others
 - [x] references/data-skills.md includes return { path, error: String((e && e.message) || e) };
 - [x] references/data-skills.md includes for the current
 10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)
-- [x] references/data-skills.md includes replacing any earlier
-cursor. Fetch a next page only while more evidence is still needed and
-`pagination.has_more` is true
 - [x] references/data-skills.md includes treat that row as no quote
-- [x] references/data-skills.md includes Native
-retweets are left out unless `q` adds `include:nativeretweets`
 - [x] references/data-skills.md includes may add the bar in
 progress
 - [x] references/data-skills.md includes That bar is still
@@ -875,18 +870,11 @@ open only while its `time_close` is ahead
 - [x] references/data-skills.md includes ### 11. Company and market news
 - [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
 - [x] references/data-skills.md includes ### 13. Earnings dates
-- [x] references/data-skills.md includes ### 14. X post search
-- [x] references/data-skills.md includes ### 15. US Treasury yield curve
+- [x] references/data-skills.md includes ### 14. US Treasury yield curve
 - [x] references/data-skills.md includes check its `date` before calling it upcoming
 - [x] references/data-skills.md includes No future row means no
 confirmed date inside the window yet
-- [x] references/data-skills.md includes "time_keys":["since","until"]
-- [x] references/data-skills.md includes changing `q`, `sort`,
-`since` or `until` invalidates the cursor
-- [x] references/data-skills.md includes check that a post matches before counting it
-- [x] references/data-skills.md includes an empty result does not show that nobody
-discussed the topic
-- [x] references/search.md includes Recipes 10 and 14 already state the `by-url` and live-search contracts
+- [x] references/search.md includes Recipe 10 already states the `by-url` contract
 - [x] references/search.md includes starts with [recipe 11](data-skills.md#11-company-and-market-news)
 - [x] references/search.md includes use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script
 
@@ -1065,7 +1053,7 @@ Core Model restates the answering rules, frequent data lookups have recipes, off
 - [x] excludes bolded summary line
 - [x] SKILL.md includes state each material limitation once
 - [x] SKILL.md includes offer a next step beyond it once, as a `PresentActions` action when available with one plain sentence, rather than a routine closing question
-- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–15 share this call
+- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–14 share this call
 - [x] references/data-skills.md includes "recent_days": N
 - [x] references/data-skills.md includes ### 7. Crypto spot price / history
 - [x] references/data-skills.md includes Pass only the base token (`BTC`, not `BTCUSDT`)
@@ -1605,7 +1593,7 @@ without that reminder is ordinary
 
 ## retained
 
-20/20 cases, 165/165 checks
+20/20 cases, 167/167 checks
 
 ### PASS retained.platform-panorama
 
@@ -1690,6 +1678,8 @@ Tweet-content search routes through the current social-feeds Data Skill catalog,
 - [x] excludes / Grok
 - [x] excludes searchGrokX
 - [x] excludes search-grok-x
+- [x] excludes x/live-search
+- [x] excludes include:nativeretweets
 - [x] references/search.md includes Use the runtime's exposed web search tool for open-web research
 - [x] references/search.md includes Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
 documents

@@ -209,7 +209,9 @@
         "X/Grok",
         "/ Grok",
         "searchGrokX",
-        "search-grok-x"
+        "search-grok-x",
+        "x/live-search",
+        "include:nativeretweets"
       ]
     },
     {
@@ -2490,7 +2492,7 @@
       "id": "target.longtail-recipes",
       "group": "target",
       "target": "corpus",
-      "description": "Recipes 11-15 cover news, index/commodity/FX levels, earnings dates, X post search and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.",
+      "description": "Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.",
       "file_includes": [
         {
           "file": "references/data-skills.md",
@@ -2498,7 +2500,7 @@
             "When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs",
             "does not make a recipe's endpoint contract stale",
             "Fetch independent recipe paths together in one run with `queries`",
-            "HTTP recipes 1–4 and 7–15 share this call",
+            "HTTP recipes 1–4 and 7–14 share this call",
             "Array.isArray(args.queries)",
             "next_days must be 1-60",
             "q.time_keys || [\"start_time\", \"end_time\"]",
@@ -2509,32 +2511,25 @@
             "one failure does not fail the\nothers",
             "return { path, error: String((e && e.message) || e) };",
             "for the current\n10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)",
-            "replacing any earlier\ncursor. Fetch a next page only while more evidence is still needed and\n`pagination.has_more` is true",
-    "treat that row as no quote",
-    "Native\nretweets are left out unless `q` adds `include:nativeretweets`",
-    "may add the bar in\nprogress",
-    "That bar is still\nopen only while its `time_close` is ahead",
-    "at most 10,000",
-    "split a longer or denser request into consecutive windows",
+            "treat that row as no quote",
+            "may add the bar in\nprogress",
+            "That bar is still\nopen only while its `time_close` is ahead",
+            "at most 10,000",
+            "split a longer or denser request into consecutive windows",
             "### 11. Company and market news",
             "### 12. Index, commodity and FX levels",
             "### 13. Earnings dates",
-            "### 14. X post search",
-            "### 15. US Treasury yield curve",
+            "### 14. US Treasury yield curve",
             "check its `date` before calling it upcoming",
-            "No future row means no\nconfirmed date inside the window yet",
-            "\"time_keys\":[\"since\",\"until\"]",
-            "changing `q`, `sort`,\n`since` or `until` invalidates the cursor",
-            "check that a post matches before counting it",
-            "an empty result does not show that nobody\ndiscussed the topic"
+            "No future row means no\nconfirmed date inside the window yet"
           ]
         },
         {
           "file": "references/search.md",
           "includes": [
-            "Recipes 10 and 14 already state the `by-url` and live-search contracts",
+            "Recipe 10 already states the `by-url` contract",
             "starts with [recipe 11](data-skills.md#11-company-and-market-news)",
-    "use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script"
+            "use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script"
           ]
         }
       ],
@@ -2556,9 +2551,9 @@
             "method: \"POST\"",
             "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
             "throw new Error(\"Unexpected endpoint-docs result\")",
-    "docs.length === 0 || !docs.every(complete)",
-    "skills.some((s) => s && s.skill === d.skill && text(s.content))",
-    "d.endpoint.startsWith(d.skill + \"/\")",
+            "docs.length === 0 || !docs.every(complete)",
+            "skills.some((s) => s && s.skill === d.skill && text(s.content))",
+            "d.endpoint.startsWith(d.skill + \"/\")",
             "it uses no Alva credits",
             "Write both in your own words with only those retrieval details.",
             "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",
@@ -2793,7 +2788,7 @@
         {
           "file": "references/data-skills.md",
           "includes": [
-            "HTTP recipes 1–4 and 7–15 share this call",
+            "HTTP recipes 1–4 and 7–14 share this call",
             "\"recent_days\": N",
             "### 7. Crypto spot price / history",
             "Pass only the base token (`BTC`, not `BTCUSDT`)",

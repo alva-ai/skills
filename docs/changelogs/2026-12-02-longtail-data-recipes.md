@@ -68,13 +68,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     - 12 Index, commodity and FX levels (a no-quote placeholder row with
       empty `symbol`/`date` and `price` 0 is treated as no quote)
     - 13 Earnings dates (check `date` before calling a report upcoming)
-    - 14 X post search (`x/live-search`, `since`/`until`, cursor paging that
-      replaces the cursor; next pages only while more evidence is needed and
-      `pagination.has_more` is true; `include:nativeretweets` only for
-      reposts; `top` pages can carry promoted posts)
-    - 15 US Treasury yield curve (dated or full daily curve; the current
+    - 14 US Treasury yield curve (dated or full daily curve; the current
       10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
-- `references/search.md`: Twitter/X points to recipes 10 and 14 and picks
+- `references/search.md`: Twitter/X uses recipe 10 for `by-url` and picks
   other X routes through endpoint discovery or the catalog; news about a
   company, ticker or market topic starts with recipe 11, then the runtime's
   native web search, then the Search SDKs.
@@ -88,29 +84,29 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   catalog reads, NO_MATCH confirmation, private query, error fallback);
   `capability-before-refusal` mutation follows the new wording.
 - New case `target.longtail-recipes` and five mutations (partial coverage,
-  multi-query, earnings date check, X cursor, news routing).
-- Seven more mutations from review: second 401 stops, `UNSUPPORTED`
-  dropped, bad 200 treated as `MATCH`, batch failing together, non-US
-  `session`, appended X cursor, Treasury curve for a live quote; then four
-  more from the second review: unchecked parent skill documents, macro
-  placeholder read as a price, X paging until exhausted, retweets always
-  included.
+  multi-query, earnings date check, news routing, Treasury routing).
+- Mutations from review: second 401 stops, `UNSUPPORTED` dropped, bad 200
+  treated as `MATCH`, unchecked parent skill documents or skill prefix,
+  batch failing together, non-US `session`, Treasury curve for a live
+  quote, macro placeholder read as a price, unbounded kline `limit`.
 - New `recipe-scripts.test.mjs` (run in CI) executes both scripts from
   `data-skills.md` against a mock runtime: a MATCH keeps endpoint and skill
   documents, bad 200 responses are rejected, a mixed batch keeps its
   successful entries, a single query still throws, and with a fixed clock
   `recent_days`, `next_days` and `current_price` produce the exact windows.
 - `target.common-recipes` needles follow the new script.
-- `retained.search-routing` no longer excludes `x/live-search`: the endpoint
-  has been published in the social-feeds catalog since arrays-skills
-  v1.1.22, and recipe 14 inlines it the way recipe 10 inlines `by-url`.
-  It also no longer excludes `include:nativeretweets`, which the published
-  live-search reference documents and recipe 14 now uses for reposts.
-  `issue710.find-original-document` still excludes `filter:links`; recipe 14
-  defers other operators to the endpoint reference.
+- An X post search recipe was drafted and then dropped: it was new in this
+  change, its endpoint has few Alva callers (16 in the last 30 days), and
+  endpoint discovery now finds it in one step. `retained.search-routing`
+  keeps excluding `x/live-search` and `include:nativeretweets`.
 
 ## Follow-up
 
 - A client-side keyword ranker (toolkit-ts#238) was tried and closed in
   favor of the Arrays endpoint.
 - After release, rerun the gateway-log docs-lookup query and compare.
+- Review the recipe set monthly from PRD logs: drop recipes whose endpoints
+  see little use and add ones that endpoint discovery is asked for most.
+  Recipes copy Arrays contracts, so nothing updates them when Arrays changes
+  an endpoint; a scheduled run of every recipe example against PRD Arrays
+  would catch removed endpoints and renamed parameters.

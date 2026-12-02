@@ -245,8 +245,8 @@ documents ([endpoint discovery](data-skills.md#endpoint-discovery), or
 `alva data-skills summary` and then the endpoint doc for the File it lists),
 and call through [Data Skills](data-skills.md#calling-arrays). Reuse
 documentation already read; never call an endpoint the catalog does not list.
-Recipes 10 and 14 already state the `by-url` and live-search contracts; use
-them without reading the catalog first.
+Recipe 10 already states the `by-url` contract; use it without reading the
+catalog first.
 
 **The user's own connected X account.** For who they follow or what they
 posted, use `alva x following` or `alva x posts`. Each call reads one live page
@@ -263,9 +263,8 @@ Keep these personal reads out of group channels.
 
 1. **Post-content or topic search, including posts that link
    to a document or page:** when the catalog lists a live-search
-   endpoint, use it per its current contract.
-   [Recipe 14](data-skills.md#14-x-post-search) states that contract. Fetch
-   one page first; follow its cursor only when more evidence is needed.
+   endpoint, use it per its current contract. Fetch one page first; follow its
+   cursor only when more evidence is needed.
 2. **Known account or post:** use the catalog's `by-handle` timeline or
    `by-url` lookup ([recipe 10](data-skills.md#10-x-post-by-url)); stored
    history of tracked accounts or update polling uses its indexed search. Keep these lookups read-only; do not start paid handle

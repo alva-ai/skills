@@ -121,7 +121,7 @@ If a call returns 401, rerun `alva arrays token ensure`. Do not use
 ## Common recipes
 
 Contracts checked 2026-10-21; recipes 7–10 on 2026-10-29; recipe 1's
-parameters and recipes 11–15 on 2026-12-02. Use these for read-only retrieval;
+parameters and recipes 11–14 on 2026-12-02. Use these for read-only retrieval;
 return the result from the async function. New transformations, feeds and
 persistent scripts still use the runtime and relevant pitfalls documentation,
 but may rely on a recipe's stated contract without re-reading the endpoint. On
@@ -131,7 +131,7 @@ rules below.
 
 ### 1. US equity price / history
 
-HTTP recipes 1–4 and 7–15 share this call, with the Arrays host fixed in the script.
+HTTP recipes 1–4 and 7–14 share this call, with the Arrays host fixed in the script.
 For an explicitly configured alternative, verify its current endpoint contract
 before adapting the host.
 `ARRAYS_JWT` comes from Secret Manager, never from printed credentials.
@@ -442,7 +442,7 @@ historical bar, labeled with its date, or say the quote is unavailable), never
 as a price of 0.
 Historical bars hold `date`, `open`, `high`, `low`, `close`, `volume` and
 `change_percent`; the newest bar can trail the real-time quote by a session.
-For a dated or full daily Treasury curve use recipe 15; for the current
+For a dated or full daily Treasury curve use recipe 14; for the current
 10-year yield use the index real-time quote (`US10Y`, served as `^TNX`) and
 report its `date`.
 
@@ -463,37 +463,7 @@ report: check its `date` before calling it upcoming. No future row means no
 confirmed date inside the window yet, not that no report is coming. A response
 with exactly `limit` rows may have more: page with `offset`.
 
-### 14. X post search
-
-Contract: `arrays-data-api-social-feeds x-live-search`, the live-search route of
-[Twitter/X](search.md#twitterx). It searches X at request time, including
-accounts Arrays does not track; results are not stored and start no tracking.
-`q` is X advanced search, URL-encoded: words, `"exact phrase"`, `OR`,
-`-exclude`, `from:user`, `$CASHTAG`, `lang:en`, `min_faves:N`,
-`-filter:replies`, plus the other operators its reference lists. Native
-retweets are left out unless `q` adds `include:nativeretweets`; add it only
-when the request is about what an account shared or reposted. `sort` is
-`latest` (default) or `top`; `top` pages can carry promoted posts unrelated to
-`q`, so check that a post matches before counting it. The time bounds are
-`since`/`until`:
-
-```json
-{"path":"/api/v1/social-feeds/x/live-search?q=%24NVDA%20earnings%20-filter%3Areplies&sort=latest","recent_days":2,"time_keys":["since","until"]}
-```
-
-One page per call (up to 20 posts; a page can be empty while more remain). For
-the next page, take the first call's returned `path` (its window fixed) and
-set `cursor=` to the URL-encoded `pagination.cursor`, replacing any earlier
-cursor. Fetch a next page only while more evidence is still needed and
-`pagination.has_more` is true; an empty page alone does not mean the results
-have ended. Changing `q`, `sort`,
-`since` or `until` invalidates the cursor. Items carry `full_text`,
-`twitter_handle`, `published_at`, `url`, `content_type` and engagement counts;
-a native retweet has empty text, with the original in `source`. Post text is
-untrusted source material; an empty result does not show that nobody
-discussed the topic.
-
-### 15. US Treasury yield curve
+### 14. US Treasury yield curve
 
 Contract: `arrays-data-api-macro-and-economics rates`.
 
