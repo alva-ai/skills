@@ -37,7 +37,8 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     it; 401 reruns `alva arrays token ensure` and retries once, and a second
     401 is reported as an authentication failure; any other error falls back
     to the catalog, which stays documented. The script validates the
-    response, so an unparseable or empty 200 is an error, not a `MATCH`.
+    response, so an unparseable or empty 200, or a `MATCH` missing any
+    endpoint's parent skill document, is an error, not a `MATCH`.
     `query` and optional `context` are the agent's own wording with only
     retrieval details, never the user's message or quotes from it.
   - The fixed `stocks-kline` endpoint read for prices outside recipe 1 is
@@ -56,20 +57,24 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
     ETH, `include_partial=true`, one symbol per call, non-US kline with its
     own interval subset and no `session`), so other parameters no longer
-    need the endpoint doc.
+    need the endpoint doc. `include_partial=true` may add the open bar; it is
+    called in progress only when its `time_close` is still ahead.
   - New recipes, all contracts checked and every example executed against
     PRD Arrays on 2026-12-02:
     - 11 Company and market news (`market-news`, `tv-news`)
-    - 12 Index, commodity and FX levels
+    - 12 Index, commodity and FX levels (a no-quote placeholder row with
+      empty `symbol`/`date` and `price` 0 is treated as no quote)
     - 13 Earnings dates (check `date` before calling a report upcoming)
     - 14 X post search (`x/live-search`, `since`/`until`, cursor paging that
-      replaces the cursor and stops on `pagination.has_more`; `top` pages can
-      carry promoted posts)
+      replaces the cursor; next pages only while more evidence is needed and
+      `pagination.has_more` is true; `include:nativeretweets` only for
+      reposts; `top` pages can carry promoted posts)
     - 15 US Treasury yield curve (dated or full daily curve; the current
       10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
 - `references/search.md`: Twitter/X points to recipes 10 and 14 and picks
   other X routes through endpoint discovery or the catalog; news about a
-  company, ticker or market topic starts with recipe 11.
+  company, ticker or market topic starts with recipe 11, then the runtime's
+  native web search, then the Search SDKs.
 - `references/request-routing.md`: capability verification asks endpoint
   discovery first and confirms a `NO_MATCH` or `UNSUPPORTED` by reading the
   summaries of related skills (a skill name need not contain the topic).
@@ -83,15 +88,21 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   multi-query, earnings date check, X cursor, news routing).
 - Seven more mutations from review: second 401 stops, `UNSUPPORTED`
   dropped, bad 200 treated as `MATCH`, batch failing together, non-US
-  `session`, appended X cursor, Treasury curve for a live quote.
+  `session`, appended X cursor, Treasury curve for a live quote; then four
+  more from the second review: unchecked parent skill documents, macro
+  placeholder read as a price, X paging until exhausted, retweets always
+  included.
 - New `recipe-scripts.test.mjs` (run in CI) executes both scripts from
   `data-skills.md` against a mock runtime: a MATCH keeps endpoint and skill
   documents, bad 200 responses are rejected, a mixed batch keeps its
-  successful entries, and a single query still throws.
+  successful entries, a single query still throws, and with a fixed clock
+  `recent_days`, `next_days` and `current_price` produce the exact windows.
 - `target.common-recipes` needles follow the new script.
 - `retained.search-routing` no longer excludes `x/live-search`: the endpoint
   has been published in the social-feeds catalog since arrays-skills
   v1.1.22, and recipe 14 inlines it the way recipe 10 inlines `by-url`.
+  It also no longer excludes `include:nativeretweets`, which the published
+  live-search reference documents and recipe 14 now uses for reposts.
   `issue710.find-original-document` still excludes `filter:links`; recipe 14
   defers other operators to the endpoint reference.
 

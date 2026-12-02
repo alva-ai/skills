@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2006/2006 (100.00%)
+Checks: 2011/2011 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1116/1116 checks
+66/66 cases, 1122/1122 checks
 
 ### PASS target.personal-skill-files
 
@@ -861,7 +861,13 @@ others
 - [x] references/data-skills.md includes for the current
 10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)
 - [x] references/data-skills.md includes replacing any earlier
-cursor; continue while `pagination.has_more` is true
+cursor. Fetch a next page only while more evidence is still needed and
+`pagination.has_more` is true
+- [x] references/data-skills.md includes treat that row as no quote
+- [x] references/data-skills.md includes Native
+retweets are left out unless `q` adds `include:nativeretweets`
+- [x] references/data-skills.md includes may add the still-open
+bar
 - [x] references/data-skills.md includes ### 11. Company and market news
 - [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
 - [x] references/data-skills.md includes ### 13. Earnings dates
@@ -878,6 +884,7 @@ confirmed date inside the window yet
 discussed the topic
 - [x] references/search.md includes Recipes 10 and 14 already state the `by-url` and live-search contracts
 - [x] references/search.md includes starts with [recipe 11](data-skills.md#11-company-and-market-news)
+- [x] references/search.md includes use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script
 
 ### PASS target.endpoint-discovery
 
@@ -889,6 +896,8 @@ Data outside the recipes is found with one Arrays endpoint-docs call (model-sele
 - [x] references/data-skills.md includes method: "POST"
 - [x] references/data-skills.md includes meta.result_type || (docs.length > 0 ? "MATCH" : "")
 - [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
+- [x] references/data-skills.md includes docs.length === 0 || !docs.every(complete)
+- [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && s.content)
 - [x] references/data-skills.md includes it uses no Alva credits
 - [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
 - [x] references/data-skills.md includes Do not paste
@@ -1591,7 +1600,7 @@ without that reminder is ordinary
 
 ## retained
 
-20/20 cases, 166/166 checks
+20/20 cases, 165/165 checks
 
 ### PASS retained.platform-panorama
 
@@ -1676,7 +1685,6 @@ Tweet-content search routes through the current social-feeds Data Skill catalog,
 - [x] excludes / Grok
 - [x] excludes searchGrokX
 - [x] excludes search-grok-x
-- [x] excludes include:nativeretweets
 - [x] references/search.md includes Use the runtime's exposed web search tool for open-web research
 - [x] references/search.md includes Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
 documents

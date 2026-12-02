@@ -31,6 +31,15 @@ function response(status, body, { badJson = false } = {}) {
   };
 }
 
+const NOW_MS = Date.UTC(2026, 0, 15, 12);
+const NOW = NOW_MS / 1000;
+
+class FixedDate extends Date {
+  static now() {
+    return NOW_MS;
+  }
+}
+
 function run(code, args, fetchImpl) {
   const calls = [];
   const modules = {
@@ -47,7 +56,7 @@ function run(code, args, fetchImpl) {
     if (!(name in modules)) throw new Error(`unexpected module ${name}`);
     return modules[name];
   };
-  const raw = new Script(code).runInNewContext({ require });
+  const raw = new Script(code).runInNewContext({ require, Date: FixedDate });
   // Copy into this realm so deepStrictEqual compares plain host objects.
   const result = Promise.resolve(raw).then((value) => JSON.parse(JSON.stringify(value)));
   return { result, calls };
@@ -97,6 +106,26 @@ test("discovery never reports a bad 200 response as a MATCH", async () => {
     response(200, { data: [], metadata: { result_type: "SOMETHING_NEW" } }),
     response(200, { data: [], metadata: { result_type: "MATCH" } }),
     response(200, { metadata: {} }),
+    // A MATCH must carry each endpoint's parent skill document.
+    response(200, {
+      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
+      metadata: {},
+    }),
+    response(200, {
+      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
+      metadata: { skill_documents: [{ skill: "other", content: "rules" }] },
+    }),
+    response(200, {
+      data: [
+        { endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" },
+        { endpoint: "a/c", skill: "a", name: "c", description: "" },
+      ],
+      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
+    }),
+    response(200, {
+      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
+      metadata: { result_type: "NO_MATCH", skill_documents: [{ skill: "a", content: "rules" }] },
+    }),
   ];
   for (const r of bad) {
     const { result } = run(discovery, { query: "VIX daily closes" }, () => r);
@@ -146,11 +175,41 @@ test("a single query still throws on failure", async () => {
   await assert.rejects(result, /socket hang up/u);
 });
 
-test("recent_days appends the window to the returned path", async () => {
+test("recent_days appends a past window ending now under time_keys", async () => {
   const { result, calls } = run(shared, { path: "/api/v1/x?q=a", recent_days: 2, time_keys: ["since", "until"] }, () =>
     response(200, { data: [] }),
   );
   const out = await result;
-  assert.match(out.path, /^\/api\/v1\/x\?q=a&since=\d+&until=\d+$/u);
+  assert.equal(out.path, `/api/v1/x?q=a&since=${NOW - 2 * 86400}&until=${NOW}`);
   assert.equal(calls[0].url, "https://data-tools.prd.arrays.org" + out.path);
+});
+
+test("next_days appends a forward window starting now", async () => {
+  const { result } = run(shared, { path: "/api/v1/equity/earnings-calendar?symbol=NVDA", next_days: 30 }, () =>
+    response(200, { data: [] }),
+  );
+  const out = await result;
+  assert.equal(
+    out.path,
+    `/api/v1/equity/earnings-calendar?symbol=NVDA&start_time=${NOW}&end_time=${NOW + 30 * 86400}`,
+  );
+});
+
+test("recent_days with next_days spans both sides of now", async () => {
+  const { result } = run(shared, { path: "/api/v1/e", recent_days: 7, next_days: 14 }, () =>
+    response(200, { data: [] }),
+  );
+  const out = await result;
+  assert.equal(out.path, `/api/v1/e?start_time=${NOW - 7 * 86400}&end_time=${NOW + 14 * 86400}`);
+});
+
+test("current_price is a seven-day window ending now", async () => {
+  const { result } = run(shared, { path: "/api/v1/stocks/kline?symbol=AAPL&interval=1d", current_price: true }, () =>
+    response(200, { data: [] }),
+  );
+  const out = await result;
+  assert.equal(
+    out.path,
+    `/api/v1/stocks/kline?symbol=AAPL&interval=1d&start_time=${NOW - 7 * 86400}&end_time=${NOW}`,
+  );
 });

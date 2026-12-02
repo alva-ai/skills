@@ -209,8 +209,7 @@
         "X/Grok",
         "/ Grok",
         "searchGrokX",
-        "search-grok-x",
-        "include:nativeretweets"
+        "search-grok-x"
       ]
     },
     {
@@ -2510,7 +2509,10 @@
             "one failure does not fail the\nothers",
             "return { path, error: String((e && e.message) || e) };",
             "for the current\n10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)",
-            "replacing any earlier\ncursor; continue while `pagination.has_more` is true",
+            "replacing any earlier\ncursor. Fetch a next page only while more evidence is still needed and\n`pagination.has_more` is true",
+    "treat that row as no quote",
+    "Native\nretweets are left out unless `q` adds `include:nativeretweets`",
+    "may add the still-open\nbar",
             "### 11. Company and market news",
             "### 12. Index, commodity and FX levels",
             "### 13. Earnings dates",
@@ -2528,7 +2530,8 @@
           "file": "references/search.md",
           "includes": [
             "Recipes 10 and 14 already state the `by-url` and live-search contracts",
-            "starts with [recipe 11](data-skills.md#11-company-and-market-news)"
+            "starts with [recipe 11](data-skills.md#11-company-and-market-news)",
+    "use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script"
           ]
         }
       ],
@@ -2550,6 +2553,8 @@
             "method: \"POST\"",
             "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
             "throw new Error(\"Unexpected endpoint-docs result\")",
+    "docs.length === 0 || !docs.every(complete)",
+    "skills.some((s) => s && s.skill === d.skill && s.content)",
             "it uses no Alva credits",
             "Write both in your own words with only those retrieval details.",
             "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",

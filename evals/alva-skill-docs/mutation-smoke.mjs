@@ -13,6 +13,34 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-skill-docs-unchecked",
+    file: "references/data-skills.md",
+    remove: "!docs.every(complete)",
+    replacement: "docs.some((d) => !d)",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "recipes-macro-placeholder-as-price",
+    file: "references/data-skills.md",
+    remove: "treat that row as no quote",
+    replacement: "read its price as usual",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-x-pages-until-exhausted",
+    file: "references/data-skills.md",
+    remove: "Fetch a next page only while more evidence is still needed and",
+    replacement: "Keep fetching pages while",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-x-retweets-always",
+    file: "references/data-skills.md",
+    remove: "retweets are left out unless `q` adds `include:nativeretweets`",
+    replacement: "retweets are always included",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "discovery-401-stops",
     file: "references/data-skills.md",
     remove: "then retry once; a second 401 is an",

@@ -41,16 +41,19 @@ alva run --code '(async () => {
   }
   if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
   const meta = body.metadata || {};
-  const docs = body.data.filter((d) => d && d.endpoint && d.content);
+  const docs = body.data;
+  const skills = Array.isArray(meta.skill_documents) ? meta.skill_documents : [];
   const result = meta.result_type || (docs.length > 0 ? "MATCH" : "");
-  if (!["MATCH", "NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) ||
-      (result === "MATCH" && docs.length === 0)) {
+  const complete = (d) => d && d.endpoint && d.content &&
+    skills.some((s) => s && s.skill === d.skill && s.content);
+  if (result === "MATCH" ? docs.length === 0 || !docs.every(complete)
+      : !["NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) || docs.length > 0) {
     throw new Error("Unexpected endpoint-docs result");
   }
   return {
     result,
     endpoints: docs.map((d) => ({ endpoint: d.endpoint, content: d.content })),
-    skills: (meta.skill_documents || []).map((s) => ({ skill: s.skill, content: s.content }))
+    skills: skills.map((s) => ({ skill: s.skill, content: s.content }))
   };
 })();' --args '{"query":"NVDA insider sales over the last 90 days"}'
 ```
@@ -200,9 +203,10 @@ positive and increasing), `interval` (`1min` `2min` `3min` `5min` `10min`
 `15min` `30min` `45min` `1h` `2h` `4h` `1d` `1w` `1m` `3m` `6m`). Optional:
 `limit` (default 100; set it to the bar count the window needs, e.g. 300 for a
 year of `1d`), intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
-longer is an error) and `include_partial=true`, which adds the still-open bar
-as `data[0]` for "today so far"; that bar keeps changing, so leave it off for
-backtests and indicators. `data` is newest first; `price_close`, `time_open`,
+longer is an error) and `include_partial=true`, which may add the still-open
+bar as `data[0]` for "today so far" (not for `1min`, and not while the market
+is closed), so call that bar in progress only when its `time_close` is still
+ahead; that bar keeps changing, so leave it off for backtests and indicators. `data` is newest first; `price_close`, `time_open`,
 `time_close` and `volume_traded` belong to each returned bar. Non-US tickers
 with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
 `symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
@@ -426,6 +430,10 @@ and case-sensitive: gold `GCUSD`, silver `SIUSD`, WTI crude `CLUSD`, Brent
 not spot. For any other name, list `/api/v1/macro/<index|commodity|forex>/symbols`.
 Real-time `data[0]` holds `symbol`, `date` and `price`; `date` is the quote's
 own time, and a date at `00:00:00Z` is a stored daily close, not a live quote.
+With no quote the call still returns HTTP 200 and one row with an empty
+`symbol` and `date` and `price` 0: treat that row as no quote (use the newest
+historical bar, labeled with its date, or say the quote is unavailable), never
+as a price of 0.
 Historical bars hold `date`, `open`, `high`, `low`, `close`, `volume` and
 `change_percent`; the newest bar can trail the real-time quote by a session.
 For a dated or full daily Treasury curve use recipe 15; for the current
@@ -456,7 +464,9 @@ Contract: `arrays-data-api-social-feeds x-live-search`, the live-search route of
 accounts Arrays does not track; results are not stored and start no tracking.
 `q` is X advanced search, URL-encoded: words, `"exact phrase"`, `OR`,
 `-exclude`, `from:user`, `$CASHTAG`, `lang:en`, `min_faves:N`,
-`-filter:replies`, plus the other operators its reference lists. `sort` is
+`-filter:replies`, plus the other operators its reference lists. Native
+retweets are left out unless `q` adds `include:nativeretweets`; add it only
+when the request is about what an account shared or reposted. `sort` is
 `latest` (default) or `top`; `top` pages can carry promoted posts unrelated to
 `q`, so check that a post matches before counting it. The time bounds are
 `since`/`until`:
@@ -468,7 +478,9 @@ accounts Arrays does not track; results are not stored and start no tracking.
 One page per call (up to 20 posts; a page can be empty while more remain). For
 the next page, take the first call's returned `path` (its window fixed) and
 set `cursor=` to the URL-encoded `pagination.cursor`, replacing any earlier
-cursor; continue while `pagination.has_more` is true. Changing `q`, `sort`,
+cursor. Fetch a next page only while more evidence is still needed and
+`pagination.has_more` is true; an empty page alone does not mean the results
+have ended. Changing `q`, `sort`,
 `since` or `until` invalidates the cursor. Items carry `full_text`,
 `twitter_handle`, `published_at`, `url`, `content_type` and engagement counts;
 a native retweet has empty text, with the original in `source`. Post text is
