@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2011/2011 (100.00%)
+Checks: 2015/2015 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1122/1122 checks
+66/66 cases, 1126/1126 checks
 
 ### PASS target.personal-skill-files
 
@@ -866,8 +866,12 @@ cursor. Fetch a next page only while more evidence is still needed and
 - [x] references/data-skills.md includes treat that row as no quote
 - [x] references/data-skills.md includes Native
 retweets are left out unless `q` adds `include:nativeretweets`
-- [x] references/data-skills.md includes may add the still-open
-bar
+- [x] references/data-skills.md includes may add the bar in
+progress
+- [x] references/data-skills.md includes That bar is still
+open only while its `time_close` is ahead
+- [x] references/data-skills.md includes at most 10,000
+- [x] references/data-skills.md includes split a longer or denser request into consecutive windows
 - [x] references/data-skills.md includes ### 11. Company and market news
 - [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
 - [x] references/data-skills.md includes ### 13. Earnings dates
@@ -897,7 +901,8 @@ Data outside the recipes is found with one Arrays endpoint-docs call (model-sele
 - [x] references/data-skills.md includes meta.result_type || (docs.length > 0 ? "MATCH" : "")
 - [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
 - [x] references/data-skills.md includes docs.length === 0 || !docs.every(complete)
-- [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && s.content)
+- [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && text(s.content))
+- [x] references/data-skills.md includes d.endpoint.startsWith(d.skill + "/")
 - [x] references/data-skills.md includes it uses no Alva credits
 - [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
 - [x] references/data-skills.md includes Do not paste

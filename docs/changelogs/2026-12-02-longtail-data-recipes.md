@@ -37,8 +37,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     it; 401 reruns `alva arrays token ensure` and retries once, and a second
     401 is reported as an authentication failure; any other error falls back
     to the catalog, which stays documented. The script validates the
-    response, so an unparseable or empty 200, or a `MATCH` missing any
-    endpoint's parent skill document, is an error, not a `MATCH`.
+    response, so an unparseable or empty 200, or a `MATCH` whose
+    endpoints lack a non-empty `skill`/`endpoint`/`content`, belong to
+    another skill, or miss their parent skill document, is an error, not a `MATCH`.
     `query` and optional `context` are the agent's own wording with only
     retrieval details, never the user's message or quotes from it.
   - The fixed `stocks-kline` endpoint read for prices outside recipe 1 is
@@ -57,8 +58,10 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
     ETH, `include_partial=true`, one symbol per call, non-US kline with its
     own interval subset and no `session`), so other parameters no longer
-    need the endpoint doc. `include_partial=true` may add the open bar; it is
-    called in progress only when its `time_close` is still ahead.
+    need the endpoint doc. `limit` is capped at 10,000 and intraday spans at 366
+    days, so longer requests are split into windows. `include_partial=true`
+    may add the bar in progress; it is open only while its `time_close` is
+    ahead.
   - New recipes, all contracts checked and every example executed against
     PRD Arrays on 2026-12-02:
     - 11 Company and market news (`market-news`, `tv-news`)

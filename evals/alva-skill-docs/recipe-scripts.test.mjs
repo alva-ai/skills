@@ -122,6 +122,16 @@ test("discovery never reports a bad 200 response as a MATCH", async () => {
       ],
       metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
     }),
+    // Missing skill on both sides must not match by undefined === undefined.
+    response(200, {
+      data: [{ endpoint: "a/b", content: "doc" }],
+      metadata: { skill_documents: [{ content: "rules" }] },
+    }),
+    // The endpoint must belong to the skill it names.
+    response(200, {
+      data: [{ endpoint: "x/b", skill: "a", name: "b", description: "", content: "doc" }],
+      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
+    }),
     response(200, {
       data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
       metadata: { result_type: "NO_MATCH", skill_documents: [{ skill: "a", content: "rules" }] },
@@ -185,13 +195,13 @@ test("recent_days appends a past window ending now under time_keys", async () =>
 });
 
 test("next_days appends a forward window starting now", async () => {
-  const { result } = run(shared, { path: "/api/v1/equity/earnings-calendar?symbol=NVDA", next_days: 30 }, () =>
+  const { result } = run(shared, { path: "/api/v1/stocks/earnings-calendar?symbol=NVDA", next_days: 30 }, () =>
     response(200, { data: [] }),
   );
   const out = await result;
   assert.equal(
     out.path,
-    `/api/v1/equity/earnings-calendar?symbol=NVDA&start_time=${NOW}&end_time=${NOW + 30 * 86400}`,
+    `/api/v1/stocks/earnings-calendar?symbol=NVDA&start_time=${NOW}&end_time=${NOW + 30 * 86400}`,
   );
 });
 

@@ -44,8 +44,10 @@ alva run --code '(async () => {
   const docs = body.data;
   const skills = Array.isArray(meta.skill_documents) ? meta.skill_documents : [];
   const result = meta.result_type || (docs.length > 0 ? "MATCH" : "");
-  const complete = (d) => d && d.endpoint && d.content &&
-    skills.some((s) => s && s.skill === d.skill && s.content);
+  const text = (v) => typeof v === "string" && v.trim() !== "";
+  const complete = (d) => d && text(d.skill) && text(d.endpoint) && text(d.content) &&
+    d.endpoint.startsWith(d.skill + "/") &&
+    skills.some((s) => s && s.skill === d.skill && text(s.content));
   if (result === "MATCH" ? docs.length === 0 || !docs.every(complete)
       : !["NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) || docs.length > 0) {
     throw new Error("Unexpected endpoint-docs result");
@@ -201,12 +203,16 @@ Contract: `arrays-data-api-spot-market-price-and-volume stocks-kline`.
 Required: `symbol` (one per call), `start_time`, `end_time` (Unix seconds,
 positive and increasing), `interval` (`1min` `2min` `3min` `5min` `10min`
 `15min` `30min` `45min` `1h` `2h` `4h` `1d` `1w` `1m` `3m` `6m`). Optional:
-`limit` (default 100; set it to the bar count the window needs, e.g. 300 for a
-year of `1d`), intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
-longer is an error) and `include_partial=true`, which may add the still-open
-bar as `data[0]` for "today so far" (not for `1min`, and not while the market
-is closed), so call that bar in progress only when its `time_close` is still
-ahead; that bar keeps changing, so leave it off for backtests and indicators. `data` is newest first; `price_close`, `time_open`,
+`limit` (default 100, at most 10,000; set it to the bar count the window
+needs, e.g. 300 for a year of `1d`; an intraday window spans at most 366 days,
+so split a longer or denser request into consecutive windows and check the
+merged range), intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
+longer is an error) and `include_partial=true`, which may add the bar in
+progress as `data[0]` for "today so far" (never for `1min`). That bar is still
+open only while its `time_close` is ahead: a weekly bar stays open after
+today's close. A daily bar built after the close is the full session but may
+differ slightly from the official bar stored later. It keeps changing, so
+leave the flag off for backtests and indicators. `data` is newest first; `price_close`, `time_open`,
 `time_close` and `volume_traded` belong to each returned bar. Non-US tickers
 with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
 `symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
@@ -225,7 +231,7 @@ Use this flag only with the current-price path above, without explicit time
 bounds. Seven days covers ordinary weekends and holidays, not every suspension
 or extended closure. Report the returned intraday bar's timestamp/session; do
 not describe a stale bar as live or an empty result as a current quote.
-US windows must fully contain `[time_open, time_close]`. RTH intraday runs
+For closed bars, US windows must fully contain `[time_open, time_close]`. RTH intraday runs
 09:30–16:00 ET; ETH 04:00–20:00 ET. Account for daylight saving when converting
 dates. For the daily close on the same historical day, replace `--args` with:
 
