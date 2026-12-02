@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.40.1",
+        "version: v1.41.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -3368,7 +3368,7 @@
       "id": "target.thesis-onboarding-first-thesis",
       "group": "target",
       "target": "corpus",
-      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, answers an App topic card with only the stance question and drafts the user's stance on it, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
+      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the ordinary preview and open_url rules name the exception.",
       "section_includes": [
         {
           "file": "references/thesis.md",
@@ -3378,17 +3378,27 @@
             "This section applies only to a first-Thesis onboarding turn",
             "sent from the App's\nfirst-Thesis onboarding page",
             "A turn\nwithout that reminder is ordinary",
+            "Reply in the App's language that the reminder names",
+            "Do not announce what\n  you are about to do, and never name the skill",
+            "never set a length for the user's answer",
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
-            "Reply with only this question, in the\n  user's language",
-            "\"Where do you stand, and\n  why? One sentence is enough.\"",
-            "never publish it as the user's view",
-            "\"Want me to publish it, or change anything?\"",
+            "ask which point in it they agree with",
+            "may not know the story yet",
+            "\"The bull case: …; the worry: …\"",
+            "\"What do you\n     think? Which side are you closer to, or do you see it differently?\"",
+            "Attach as assets only the tickers the user's view is about",
+            "never publish them as the user's view",
+            "Leave out Visibility,\n  Positions, the Thesis return line and Signals",
+            "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
+            "never offer \"Turn off return and\n  publish\"",
+            "Say this sentence word for word",
             "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
             "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
             "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`",
-            "do not offer an\n  `open_url` action"
+            "do not offer an\n  `open_url` action",
+            "do not add the fallback Thesis link"
           ]
         }
       ],
