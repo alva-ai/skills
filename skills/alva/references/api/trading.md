@@ -63,11 +63,11 @@ skipped silently, so a seconds value after a milliseconds one never executes.
   rule stands in for this per-order confirmation.
 - **One active subscription per account.** `alva trading subscribe`
   fails until you `unsubscribe` the existing one.
-- `--execute-latest` on subscribe fires the playbook's last signal
-  immediately — only works if the feed has a stored `lastSignal`. It
-  executes **live, without a dry run**, and an execution error is only
-  logged, not returned. Before using it, dry-run that signal with
-  `alva trading execute --dry-run` and get the per-order confirmation.
+- **Never pass `--execute-latest`.** Inside an Alva run the CLI refuses it
+  before sending. Subscribe without it (`--signal-source-id` is the feed's
+  Automation ID); the subscription then places no initial orders and trades
+  from the next signal. If the user also wants the feed's latest signal
+  executed now, they do it in the Alva App.
 - **Subscribing a live account bypasses per-order confirmation** — every
   later signal trades automatically. Default to a paper account; subscribe a
   live account only with the user's explicit consent to auto-trade it.

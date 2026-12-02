@@ -63,22 +63,25 @@ first producer run; the flag skips the run, not the binding.
   `channel_id=0`; web delivery is available immediately, and external DM
   delivery uses `active_im_provider` plus its matching username from
   `alva whoami`.
-- **Alva topic channel:** pass `--channel-id <channel_id>` with either
-  `alva alert enable --automation <owner>/<feed> --channel-id <channel_id>` or
-  `alva alert enable --automation-ids <id,id> --channel-id <channel_id>`. This
-  binds the alert to that in-product web channel. Its channel id is not a
-  channel-session id. Topic-channel delivery is web-only. In a channel turn,
-  read the current id from
-  `<session-prefill-channel-memory channel-id="…">`; a non-`alva` slug denotes
-  a topic channel. If the user says "this channel" or "current channel" there,
-  this is the required destination.
+- **Current Alva topic channel:** pass `--channel-id current` with either
+  `alva alert enable --automation <owner>/<feed> --channel-id current` or
+  `alva alert enable --automation-ids <id,id> --channel-id current`. Inside an
+  Alva run, `current` is the channel of this conversation's session. This
+  binds the alert to that in-product web channel. Topic-channel delivery is
+  web-only. In a channel turn,
+  `<session-prefill-channel-memory channel-id="…">` tells which channel this
+  is; a non-`alva` slug denotes a topic channel. If the user says "this
+  channel" or "current channel" there, this is the required destination.
+- `--channel-id` takes a Channel ID (`channel_0…`) or `current`, never a
+  channel number: the CLI refuses a number, such as the prefill tag's
+  `channel-id`.
 Omitting `--channel-id` targets the default personal destination (`channel_id=0`).
-When the user says "this channel", always include `--channel-id <channel_id>`;
-do not silently fall back to the default destination.
+When the user says "this channel" in a topic channel, always include
+`--channel-id current`; do not silently fall back to the default destination.
 Do not infer Telegram, Discord, Slack, or another transport from the generic
 `channel` session profile. Only name an external transport when current context
 explicitly identifies it; otherwise describe a topic destination as the
-`current Alva topic channel (channel id <id>)`.
+`current Alva topic channel`, without a channel ID.
 
 If no active IM provider exists for the default personal destination, say web
 notifications already work and, when `PresentActions` is available, offer one
@@ -121,10 +124,13 @@ A push is set up only after all of these succeed:
    default personal destination, omit `--channel-id` with
    `alva alert enable --automation <owner>/<feed>` or
    `alva alert enable --automation-ids <id,id>`. For the current Alva topic
-   channel, pass `--channel-id <current_channel_id>` with either
-   `alva alert enable --automation <owner>/<feed> --channel-id <current_channel_id>`
-   or `alva alert enable --automation-ids <id,id> --channel-id <current_channel_id>`;
+   channel, pass `--channel-id current` with either
+   `alva alert enable --automation <owner>/<feed> --channel-id current`
+   or `alva alert enable --automation-ids <id,id> --channel-id current`;
    never omit `--channel-id` and silently fall back to the default personal destination.
+   `enable` prints `{subscriptions: [...]}`; for a topic channel, each
+   subscription's `channelId` is a Channel ID, while `null` is the default
+   Agent channel.
 
 Do not trigger the cronjob or wait for its next scheduled run solely to verify
 setup. A default publish already admitted the first producer run; triggering it
@@ -138,8 +144,8 @@ an already-correct resource proves the same without another mutation. It does
 not prove that a message has already been delivered. An ALFS record alone is
 also not delivery proof.
 Claim real delivery only when an existing
-`alva alert history` row for the intended destination records the run as
-`sent`.
+`alva alert history --automation-id <automation_id>` row for the intended
+destination records the run with `status` `SENT`.
 
 If the automation is unpublished, the feed has no declared alert output, or
 the material test record has an empty body, do not claim push is set up.
@@ -149,8 +155,8 @@ Confirm to the user with specifics: which automation alerts are enabled, the
 intended destination, what the next push will say, and when it will fire. A
 global "subscribed" state is not sufficient evidence that an alert targets the
 requested Alva topic channel. For a topic binding, report it as an Alva web
-topic channel with its id, never as Telegram or another external DM. For
-monitors, say quiet runs skip notifications.
+topic channel by name, without its channel ID, never as Telegram or another
+external DM. For monitors, say quiet runs skip notifications.
 
 There is no playbook alert target. Following or unfollowing a playbook never
 changes alerts. If the user explicitly asks to enable every current automation
@@ -184,8 +190,12 @@ execution carries the current declarations and writes.
 - `alva alert follows --limit 100` — the playbook follow list. Keep paginating
   with `--cursor` while `nextPageToken` is non-null.
 - Disable by name (`alva alert disable --automation owner/name`) for live
-  targets; use `alva alert disable --automation-ids a,b` for bulk and for
-  `TARGET_DELETED` feed ghosts (name-addressed calls 404 on deleted targets).
+  targets: it stops that Automation's alerts on every channel and prints
+  `{ok, automationId}`, and it also finds one the user can no longer read
+  among their alerts. `NOT_FOUND` means it found no alert of that name to
+  stop; check `alva alert list` instead of retrying. Use
+  `alva alert disable --automation-ids a,b` for bulk and for `TARGET_DELETED`
+  feed ghosts: a deleted Automation has no name.
 - Use the `automationId` returned by `alva alert list` for a deleted feed row.
 - Never probe with mutating calls — the read surface answers all identity
   questions.
