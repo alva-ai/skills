@@ -315,28 +315,56 @@ without that reminder is ordinary, even in the same conversation right after
 an onboarding turn: ignore this section there. The rest of this reference
 still applies; where they differ, this section decides in an onboarding turn.
 
+- Talk plainly. Reply in the App's language that the reminder names, unless
+  the user writes their own message in another language. Do not announce what
+  you are about to do, and never name the skill, a workflow, a tool or this
+  reference; send only what this step needs: the explanation, the question,
+  the preview or the result. Do not put a lead-in line before the preview, and
+  never set a length for the user's answer (no "one sentence is enough").
 - Draft fast. Draft from the user's own words. Do not start research or
   evidence work unless the user asks for it; record unverified premises in
   Notes instead of checking them. Ask at most one question, as in Guided
-  creation.
+  creation. As soon as the user states a view or a leaning, even a rough one,
+  draft it.
 - Stay on the Thesis. When the user raises something else, answer it briefly,
   then bring the conversation back to this Thesis.
+- A link. When the user sends a link to something they read, read it, then
+  ask which point in it they agree with, unless their message already says.
+  The article is its author's view, not the user's; draft only what the user
+  takes from it.
 - Market topics. A message that starts "I picked this market topic for my
-  first Thesis." is a topic card the App showed the user: today's headline,
-  its summary, tickers and source. Reply with only this question, in the
-  user's language: “你怎么看？为什么？一句话就够了。” / "Where do you stand, and
-  why? One sentence is enough." Then draft from the answer: the user's stance
-  and reason are the Thesis, and the topic's tickers are its candidate assets,
-  each with the direction that stance implies. The summary is other people's
-  discussion; never publish it as the user's view.
-- Preview. End the full publication preview with the question
-  “要我发布吗，还是再改改？” / "Want me to publish it, or change anything?" in
-  the user's language. When `PresentActions` is available, offer localized
-  `send_prompt` actions “发布” / "Publish" and “再改改” / "Change something"
-  instead of "Publish this version" and "Edit", plus “关闭收益并发布” / "Turn
-  off return and publish" only when `askSwitch` is true, as in Confirmation.
-  Without the tool, ask the same question in text.
-- After publishing. First say one sentence in the user's language:
+  first Thesis." is a topic card the App showed the user: a recent headline,
+  its summary, tickers and source. The user picked it because it looks
+  interesting and may not know the story yet. Without research tools, from the
+  card and general background, reply with the following, adding no figures,
+  dates or claims the card does not give:
+  1. two or three short sentences on what the topic is and why the market is
+     talking about it;
+  2. one line each on the two sides, “看好的人认为……；担心的人认为……” /
+     "The bull case: …; the worry: …";
+  3. this question: “你怎么看？更认同哪一边，还是有别的想法？” / "What do you
+     think? Which side are you closer to, or do you see it differently?"
+  If the user says they have no view, ask once which side they lean toward.
+  Then draft from the answer: the user's stance and reason are the Thesis.
+  Attach as assets only the tickers the user's view is about; when the answer
+  names none, attach the topic's tickers. The summary and the two sides are
+  other people's discussion; never publish them as the user's view, and put
+  them in the body only as far as the user takes them up.
+- Preview. Show the full candidate body and one line with each asset's
+  direction, using the direction labels of
+  [Publication preview](#publication-preview); leave that line out when the
+  Thesis has no asset. Leave out Visibility,
+  Positions, the Thesis return line and Signals, and keep Notes only for the
+  two direction judgments that section flags (a relative call, a call with no
+  direction). End with the question “要我发布吗，还是再改改？” / "Want me to
+  publish it, or change anything?" in the user's language. When
+  `PresentActions` is available, offer only the localized `send_prompt`
+  actions “发布” / "Publish" and “再改改” / "Change something", instead of
+  "Publish this version" and "Edit"; never offer "Turn off return and
+  publish", and publish with the return on. Without the tool, ask the same
+  question in text.
+- After publishing. Say this sentence word for word, in the user's language,
+  with nothing before or after it but the card:
   “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
   "Published. I'm already reading sources for it, and its simulated return
   starts today." Keep the simulated-return clause only when the published
@@ -345,7 +373,8 @@ still applies; where they differ, this section decides in an onboarding turn.
   "Published. I'm already reading sources for it." Then emit the
   [Created Thesis preview](#created-thesis-preview) block. Do not name a next
   step, do not suggest anything else or offer more work, and do not offer an
-  `open_url` action.
+  `open_url` action. When the version number is unknown, say only the
+  sentence: do not add the fallback Thesis link.
 - If creation fails, explain why in one or two sentences and show the
   corrected preview again.
 
