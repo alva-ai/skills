@@ -859,8 +859,39 @@ const MUTATIONS = [
   {
     id: "current-topic-channel-destination",
     file: "references/push-notifications.md",
-    remove: "  channel-session id. Topic-channel delivery is web-only. In a channel turn,\n",
+    remove: "Topic-channel delivery is\n  web-only. ",
     expectFailedCases: ["subscriptions.delivery-destination", "scenario.current-topic-channel-alert"],
+  },
+  {
+    id: "alert-topic-channel-number",
+    file: "references/push-notifications.md",
+    remove:
+      "pass `--channel-id current` with either\n  `alva alert enable --automation <owner>/<feed> --channel-id current` or\n  `alva alert enable --automation-ids <id,id> --channel-id current`.",
+    replacement:
+      "pass `--channel-id <channel_id>` with either\n  `alva alert enable --automation <owner>/<feed> --channel-id <channel_id>` or\n  `alva alert enable --automation-ids <id,id> --channel-id <channel_id>`.",
+    expectFailedCases: ["target.toolkit-1-1-cli", "subscriptions.delivery-destination"],
+  },
+  {
+    id: "alert-channel-number-accepted",
+    file: "references/push-notifications.md",
+    remove:
+      "`--channel-id` takes a Channel ID (`channel_0…`) or `current`, never a\n  channel number: the CLI refuses a number, such as the prefill tag's\n  `channel-id`.",
+    replacement: "`--channel-id` takes the channel number of the prefill tag.",
+    expectFailedCases: ["target.toolkit-1-1-cli", "scenario.current-topic-channel-alert"],
+  },
+  {
+    id: "trading-execute-latest-taught",
+    file: "references/api/trading.md",
+    remove: "- **Never pass `--execute-latest`.** Inside an Alva run the CLI refuses it\n  before sending.",
+    replacement: "- `--execute-latest` on subscribe fires the playbook's last signal\n  immediately.",
+    expectFailedCases: ["target.toolkit-1-1-cli", "target.runtime-contract-alignment"],
+  },
+  {
+    id: "secrets-cli-needs-api-key",
+    file: "references/secret-manager.md",
+    remove: "the `alva` CLI authenticates on its own",
+    replacement: "the `alva` CLI authenticates with `ALVA_API_KEY`",
+    expectFailedCases: ["target.toolkit-1-1-cli"],
   },
   {
     id: "feed-alert-output-authoring",

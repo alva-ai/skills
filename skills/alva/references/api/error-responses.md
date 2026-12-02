@@ -15,7 +15,7 @@ an UPPER_SNAKE value from the public list in the `Problem` schema of
 | HTTP Status | Code                    | Meaning                                   |
 | ----------- | ----------------------- | ----------------------------------------- |
 | 400         | INVALID_ARGUMENT        | Bad request, invalid path or malformed ID |
-| 401         | UNAUTHENTICATED         | Missing or invalid API key                |
+| 401         | UNAUTHENTICATED         | Missing or invalid credential             |
 | 403         | INSUFFICIENT_PERMISSION | The credential lacks `requiredPermission` |
 | 403         | PERMISSION_DENIED       | Access denied                             |
 | 403         | CREDENTIAL_NOT_ACCEPTED | This credential cannot call the route     |
@@ -47,7 +47,7 @@ Reasons to act on:
 
 The CLI already retries a network error, `IDEMPOTENCY_KEY_IN_USE`, a 429 with
 a short `retryAfter` and 502-504, with the same request ID; do not loop on
-them. `INSUFFICIENT_PERMISSION` does not change on retry: a sandbox or
-runtime key never holds `trading_limits:write`, so raising or lifting a
-trading risk limit must be done by the user in Alva. Report it
+them. `INSUFFICIENT_PERMISSION` does not change on retry: a sandbox run's
+credential or a runtime key never holds `trading_limits:write`, so raising or
+lifting a trading risk limit must be done by the user in Alva. Report it
 instead of retrying.

@@ -7,7 +7,10 @@ third-party credential inside Alva Cloud.
 
 ## Mental Model
 
-- `ALVA_API_KEY` authenticates the agent to the Alva platform itself.
+- The Alva platform credential authenticates the agent to Alva itself. Inside
+  an Alva run, the `alva` CLI authenticates on its own, and the run's
+  environment may hold no Alva API key: do not look for one, and never set,
+  export or print an Alva API key or token.
 - Alva Secret Manager stores **user-scoped third-party secrets** such as LLM API
   keys, search tokens, exchange credentials, and webhook secrets.
 - Secrets are stored encrypted at rest in `jagent`.
@@ -16,7 +19,7 @@ third-party credential inside Alva Cloud.
 
 Do **not** confuse platform auth with vendor credentials. A task may need both:
 
-- `ALVA_API_KEY` to call Alva APIs
+- the Alva platform credential (the configured `alva` CLI) to call Alva APIs
 - `OPENAI_API_KEY`, `BRAVE_API_KEY`, `EXCHANGE_SECRET`, etc. inside Secret
   Manager for runtime code
 
@@ -87,14 +90,18 @@ alva secrets create --name OPENAI_API_KEY --value "sk-..."
 alva secrets list
 ```
 
-Returns metadata only (name, keyVersion, createdAt, updatedAt, valueLength,
-keyPrefix).
+Returns metadata only: one `{items, nextPageToken}` page of Secrets (`id`,
+`name`, `prefix`, `valueLength`, `version`, `createdAt`, `updatedAt`).
 
 ### Get plaintext value
 
 ```bash
 alva secrets get --name OPENAI_API_KEY
 ```
+
+Prints the Secret with its `value`: the metadata above plus `value`. Runtime
+code reads a secret with `loadPlaintext` instead; never repeat a value in
+chat, files or logs.
 
 ### Update
 
@@ -112,7 +119,7 @@ Validation and error behavior:
 
 - empty `name` or `value` returns `INVALID_ARGUMENT`
 - creating the same name twice returns `AlreadyExists`
-- get/update/delete on a missing secret returns `NotFound`
+- get/update/delete on a missing secret returns `NOT_FOUND`
 
 Prefer the web UI over CRUD API when a human is manually entering a secret.
 Prefer the API when the task explicitly needs agent-managed setup, migration, or

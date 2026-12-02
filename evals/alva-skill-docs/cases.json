@@ -1217,12 +1217,12 @@
           "includes": [
             "Default personal destination",
             "Alva topic channel",
-            "--automation <owner>/<feed> --channel-id <channel_id>",
-            "--automation-ids <id,id> --channel-id <channel_id>",
+            "--automation <owner>/<feed> --channel-id current",
+            "--automation-ids <id,id> --channel-id current",
             "<session-prefill-channel-memory channel-id=\"…\">",
             "a non-`alva` slug denotes a topic channel",
             "delivery is web-only",
-            "current Alva topic channel (channel id <id>)",
+            "`current Alva topic channel`, without a channel ID",
             "`channel_id=0`",
             "`active_im_provider`",
             "active IM provider",
@@ -1242,7 +1242,7 @@
           "includes": [
             "intended destination",
             "global \"subscribed\" state is not sufficient",
-            "report it as an Alva web topic channel with its id",
+            "report it as an Alva web topic channel by name, without its channel ID",
             "never as Telegram or another external DM",
             "fix it when alert delivery was requested",
             "when optional, explain the benefit",
@@ -1620,7 +1620,7 @@
         }
       ],
       "includes": [
-        "version: v1.41.0",
+        "version: v1.42.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -2286,6 +2286,61 @@
         "pending_work",
         "unchanged: true",
         "generatedAtMs"
+      ]
+    },
+    {
+      "id": "target.toolkit-1-1-cli",
+      "group": "target",
+      "target": "corpus",
+      "description": "The skill teaches the Toolkit 1.1 CLI: an alert's --channel-id is a Channel ID or `current`, never a channel number; agents never pass --execute-latest; disable by name and alert history print the /api/v2 shapes; secrets get prints the /api/v2 Secret with its value; a run's CLI authenticates without an Alva API key.",
+      "file_includes": [
+        {
+          "file": "references/push-notifications.md",
+          "includes": [
+            "`--channel-id` takes a Channel ID (`channel_0…`) or `current`, never a channel number",
+            "`alva alert enable --automation <owner>/<feed> --channel-id current`",
+            "`alva alert enable --automation-ids <id,id> --channel-id current`",
+            "When the user says \"this channel\" in a topic channel, always include `--channel-id current`",
+            "each subscription's `channelId` is a Channel ID",
+            "records the run with `status` `SENT`",
+            "stops that Automation's alerts on every channel and prints `{ok, automationId}`",
+            "a deleted Automation has no name"
+          ]
+        },
+        {
+          "file": "references/api/trading.md",
+          "includes": [
+            "**Never pass `--execute-latest`.** Inside an Alva run the CLI refuses it",
+            "places no initial orders",
+            "they do it in the Alva App"
+          ]
+        },
+        {
+          "file": "references/secret-manager.md",
+          "includes": [
+            "the `alva` CLI authenticates on its own",
+            "never set, export or print an Alva API key or token",
+            "Prints the Secret with its `value`",
+            "(`id`, `name`, `prefix`, `valueLength`, `version`, `createdAt`, `updatedAt`)"
+          ]
+        },
+        {
+          "file": "references/api/error-responses.md",
+          "includes": [
+            "| 401         | UNAUTHENTICATED         | Missing or invalid credential"
+          ]
+        }
+      ],
+      "excludes": [
+        "--channel-id <channel_id>",
+        "--channel-id <current_channel_id>",
+        "read the current id from",
+        "channel id <id>",
+        "`--execute-latest` on subscribe",
+        "keyVersion",
+        "keyPrefix",
+        "`ALVA_API_KEY` authenticates the agent",
+        "records the run as"
       ]
     },
     {
@@ -3021,8 +3076,7 @@
             "**`order`** / **`orders`**",
             "\"date\":1735689600000",
             "`date` is **Unix milliseconds**",
-            "executes **live, without a dry run**",
-            "dry-run that signal with\n  `alva trading execute --dry-run`",
+            "**Never pass `--execute-latest`.**",
             "Default to a paper account"
           ]
         },
