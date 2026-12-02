@@ -49,7 +49,14 @@
             "follow `author.kind`: `PERSON` uses `--person '<author.handle>'`,",
             "`USER` uses `--user '<author.handle>'`",
             "list the author and filter",
-            "does not replace the quoted body"
+            "does not replace the quoted body",
+            "The quote carries text only, not attached images or version metadata.",
+            "not yet been read in this conversation, read it with `alva thesis version get`",
+            "in parallel with `alva thesis get --number`",
+            "alva thesis version list --id '<thesisId>' --first 5",
+            "When the returned `media` includes images (`type` `IMAGE`, preferring `url`",
+            "inspect them by default before answering",
+            "note what could not be viewed"
           ]
         }
       ]

@@ -681,6 +681,18 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-quote-context"],
   },
   {
+    id: "thesis-quote-default-version-read",
+    file: "references/thesis.md",
+    remove: "not yet been read in this conversation, read it with `alva thesis version get`",
+    expectFailedCases: ["target.thesis-quote-context"],
+  },
+  {
+    id: "thesis-quote-default-images",
+    file: "references/thesis.md",
+    remove: "inspect them by default before answering",
+    expectFailedCases: ["target.thesis-quote-context"],
+  },
+  {
     id: "thesis-returned-ids-opaque",
     file: "references/thesis.md",
     remove: "Treat every returned ID as an opaque string",
