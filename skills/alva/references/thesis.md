@@ -463,11 +463,12 @@ default rules below, and Alva then also reads the published body for sizing
 - Preview each long and short with its share and the cash, for example
   “仓位：NVDA 看多 40%，AMD 看空 20%，现金 40%”, or in one line “仓位：各标的平分，
   满仓。” / "Positions: equal shares, fully invested." For an Update, read the
-  current shares first from `allocation` in `alva thesis return --id
+  current shares first from `return.allocation` in `alva thesis return --id
   '<thesis id>' --detail` and show “之前 → 之后” / "before → after". While the
-  Thesis is archived, `allocation` is all cash; the shares before the archive
-  are the last Update's `positions[].weight` in the same read. When the read
-  has no `allocation`, say the current shares cannot be read just now.
+  Thesis is archived, `return.allocation` is all cash; the shares before the
+  archive are the last Update's `positions[].weight` in `return.updates` of
+  the same read. When the read has no `return.allocation`, say the current
+  shares cannot be read just now.
 - Selling all of a ticker is an Update with that ticker at no direction; its
   share goes to cash. Offer archiving only when the author asks to archive or
   pause.
@@ -748,9 +749,9 @@ discussion until they ask for the Thesis to change.
 - **Change how much of the Thesis a ticker holds** (加仓, 减仓, 调仓): an
   Update with explicit weights per [Positions](#positions), previewing before
   → after. Never publish a size change as a direction.
-- **Know the current position**: read `allocation` from `alva thesis return
-  --id '<thesis id>' --detail` and answer with each ticker's share and the
-  cash. They are the shares the latest Update set, not drifted with prices;
+- **Know the current position**: read `return.allocation` from `alva thesis
+  return --id '<thesis id>' --detail` and answer with each ticker's share and
+  the cash. They are the shares the latest Update set, not drifted with prices;
   for now this is the only place the author can see them.
 - **Answer a rebalance proposal, choose whether Alva rebalances without
   asking, or make the text match a rebalance**: follow
