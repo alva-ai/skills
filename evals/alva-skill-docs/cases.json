@@ -2504,6 +2504,7 @@
             "Array.isArray(args.queries)",
             "next_days must be 1-60",
             "q.time_keys || [\"start_time\", \"end_time\"]",
+            "time_keys must be two parameter names",
             "fix the parameter it names instead of retrying unchanged",
             "include_partial=true",
             "/api/v1/stocks/non-us/kline",

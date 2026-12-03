@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2010/2010 (100.00%)
+Checks: 2011/2011 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1119/1119 checks
+66/66 cases, 1120/1120 checks
 
 ### PASS target.personal-skill-files
 
@@ -849,6 +849,7 @@ Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury
 - [x] references/data-skills.md includes Array.isArray(args.queries)
 - [x] references/data-skills.md includes next_days must be 1-60
 - [x] references/data-skills.md includes q.time_keys || ["start_time", "end_time"]
+- [x] references/data-skills.md includes time_keys must be two parameter names
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
 - [x] references/data-skills.md includes /api/v1/stocks/non-us/kline

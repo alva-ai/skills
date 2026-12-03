@@ -152,7 +152,11 @@ alva run --code '(async () => {
     if (past !== undefined && !(past > 0 && past <= 400)) throw new Error("recent_days must be 1-400");
     if (ahead !== undefined && !(ahead > 0 && ahead <= 60)) throw new Error("next_days must be 1-60");
     if (past !== undefined || ahead !== undefined) {
-      const [from, to] = q.time_keys || ["start_time", "end_time"];
+      const keys = q.time_keys || ["start_time", "end_time"];
+      if (!Array.isArray(keys) || keys.length !== 2 || !keys.every((k) => typeof k === "string" && k)) {
+        throw new Error("time_keys must be two parameter names");
+      }
+      const [from, to] = keys;
       const now = Math.floor(Date.now() / 1000);
       path += (path.includes("?") ? "&" : "?") + from + "=" + (now - (past || 0) * 86400) +
         "&" + to + "=" + (now + (ahead || 0) * 86400);

@@ -160,6 +160,7 @@ test("a mixed batch keeps the successful entries", async () => {
         { path: "/api/v1/http" },
         { path: "/not-arrays" },
         { path: "/api/v1/window", recent_days: 999 },
+        { path: "/api/v1/keys", recent_days: 2, time_keys: ["since"] },
       ],
     },
     (url) => {
@@ -169,13 +170,14 @@ test("a mixed batch keeps the successful entries", async () => {
     },
   );
   const out = await result;
-  assert.equal(out.length, 5);
+  assert.equal(out.length, 6);
   assert.deepEqual(out[0], { path: "/api/v1/ok", data: [{ v: 1 }] });
   assert.match(out[1].error, /socket hang up/u);
   assert.match(out[2].error, /Arrays HTTP 500/u);
   assert.match(out[3].error, /Expected an Arrays \/api\/v1\/ path/u);
   assert.match(out[4].error, /recent_days must be 1-400/u);
   assert.equal(out[4].path, "/api/v1/window");
+  assert.match(out[5].error, /time_keys must be two parameter names/u);
 });
 
 test("a single query still throws on failure", async () => {
