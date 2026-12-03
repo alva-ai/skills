@@ -29,20 +29,27 @@ are spread over 500 lines.
   starting from `alva data-skills list`; (3) the catalog only where a
   discovery result sends you there. The partial-coverage and `queries` rules
   are unchanged.
-- Recipe index: one row per kind of need, linking recipes 1–14; needs not
-  listed (reported revenue, CPI, dividends, insider trades) start at endpoint
-  discovery.
+- Recipe index: one row per kind of need, linking recipes 1–14, each with the
+  market, venue, price basis and window its recipe covers (Binance USDT
+  crypto, US-listed valuation metrics, commodity futures, US earnings dates
+  from 2025). The answer states that basis (a plain gold price is the futures
+  price); reported revenue, CPI, dividends, insider trades, a non-US P/E, or a
+  basis the user explicitly asks for that the row lacks (Coinbase BTC/USD,
+  spot gold) start at endpoint discovery.
+- The catalog limit applies to choosing a route; after a failed call,
+  Failure And Fallback still reads the same skill's `summary` directly.
 - Failure And Fallback step 2: a guessed skill id is recovered through
   endpoint discovery, or `list` when discovery cannot answer.
-- `references/search.md`, Twitter/X: endpoint discovery first; the
+- `references/search.md`, Twitter/X: a known post URL goes straight to
+  recipe 10; other X requests use endpoint discovery first, with the
   `summary` → endpoint doc path only as its fallback.
 
 ## Evals
 
-- New case `target.route-order`; four mutations (catalog-first wording,
-  a dropped index row, X catalog as an equal choice, guessed id back to
-  `list`) each fail it.
-- Doc eval 149/149 (2045/2045 checks); mutation smoke 208/208; recipe script
+- New case `target.route-order`; six mutations (catalog-first wording, a
+  dropped index row, the basis rule removed, X catalog as an equal choice, an
+  X post URL sent through discovery, guessed id back to `list`) each fail it.
+- Doc eval 149/149 (2051/2051 checks); mutation smoke 210/210; recipe script
   tests 11/11.
 
 ## Release

@@ -14,8 +14,9 @@ Take the first route that covers the need:
 2. **Endpoint discovery.** For any other Arrays data, call [endpoint
    discovery](#endpoint-discovery) first. Do not guess a skill id or endpoint
    file from memory, and do not start from `alva data-skills list`.
-3. **Catalog.** Read `list`, `summary` or `endpoint` only where an endpoint
-   discovery result below sends you there.
+3. **Catalog.** When choosing a route, read `list`, `summary` or `endpoint`
+   only where an endpoint discovery result below sends you there. After a call
+   fails, follow [Failure And Fallback](#failure-and-fallback).
 
 When a recipe covers only part of a request, call it for that part and
 discover only the endpoints the rest needs; another part needing discovery
@@ -29,17 +30,20 @@ paths together in one run with `queries`. Reuse endpoint details already read.
 | SEC earnings-release document for a fiscal period | [3](#3-sec-earnings-release) |
 | Earnings call transcript | [4](#4-earnings-call-transcript) |
 | Web search or reading a source URL from a script | [5](#5-web-search), [6](#6-read-a-source-url) |
-| Crypto spot price or history | [7](#7-crypto-spot-price--history) |
-| Market cap, P/E and other valuation or technical metrics | [8](#8-stock-market-and-valuation-metrics) |
+| Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |
+| US-listed stock market cap, P/E and other valuation or technical metrics (ETFs: technical only) | [8](#8-stock-market-and-valuation-metrics) |
 | Consensus estimates, guidance, forward P/E | [9](#9-consensus-estimates-and-forward-pe) |
 | An X post by its URL | [10](#10-x-post-by-url) |
 | Company, industry or market news | [11](#11-company-and-market-news) |
-| Index, commodity and FX levels (VIX, gold, oil, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
-| Earnings report dates | [13](#13-earnings-dates) |
+| Index, commodity-futures and FX levels (VIX, gold and oil futures, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
+| US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |
 | Daily US Treasury yield curve | [14](#14-us-treasury-yield-curve) |
 
-Anything else, such as reported revenue, CPI, dividends or insider trades,
-starts at endpoint discovery.
+A row covers only the market, venue, price basis and window it names; state
+that basis in the answer (a plain gold price from recipe 12 is the futures
+price). Anything else starts at endpoint discovery: reported revenue, CPI,
+dividends, insider trades, a non-US P/E, or a basis the user explicitly asks
+for that the row lacks, such as Coinbase BTC/USD or spot gold.
 
 ### Endpoint discovery
 

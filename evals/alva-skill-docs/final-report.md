@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 149/149
 
-Checks: 2045/2045 (100.00%)
+Checks: 2051/2051 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-67/67 cases, 1154/1154 checks
+67/67 cases, 1160/1160 checks
 
 ### PASS target.personal-skill-files
 
@@ -946,14 +946,23 @@ Arrays data takes the first route that covers it: the recipe index, then endpoin
    discovery](#endpoint-discovery) first.
 - [x] references/data-skills.md includes Do not guess a skill id or endpoint
    file from memory, and do not start from `alva data-skills list`.
-- [x] references/data-skills.md includes only where an endpoint
-   discovery result below sends you there.
+- [x] references/data-skills.md includes only where an endpoint discovery result below sends you there. After a call
+   fails, follow [Failure And Fallback](#failure-and-fallback).
 - [x] references/data-skills.md includes | Company, industry or market news | [11](#11-company-and-market-news) |
-- [x] references/data-skills.md includes | Index, commodity and FX levels (VIX, gold, oil, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
-- [x] references/data-skills.md includes Anything else, such as reported revenue, CPI, dividends or insider trades,
-starts at endpoint discovery.
+- [x] references/data-skills.md includes | Index, commodity-futures and FX levels (VIX, gold and oil futures, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
+- [x] references/data-skills.md includes | Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |
+- [x] references/data-skills.md includes | US-listed stock market cap, P/E and other valuation or technical metrics (ETFs: technical only) | [8](#8-stock-market-and-valuation-metrics) |
+- [x] references/data-skills.md includes | US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |
+- [x] references/data-skills.md includes A row covers only the market, venue, price basis and window it names; state
+that basis in the answer
+- [x] references/data-skills.md includes a plain gold price from recipe 12 is the futures
+price
+- [x] references/data-skills.md includes a basis the user explicitly asks
+for that the row lacks, such as Coinbase BTC/USD or spot gold.
 - [x] references/data-skills.md includes recover the correct one through endpoint
    discovery, or `list` when discovery cannot answer.
+- [x] references/search.md includes A known post URL goes straight to
+[recipe 10](data-skills.md#10-x-post-by-url).
 - [x] references/search.md includes ([endpoint discovery](data-skills.md#endpoint-discovery) first;
 `alva data-skills summary` and the endpoint doc for the File it lists only as
 its fallback)
@@ -1740,7 +1749,8 @@ Tweet-content search routes through the current social-feeds Data Skill catalog,
 - [x] excludes x/live-search
 - [x] excludes include:nativeretweets
 - [x] references/search.md includes Use the runtime's exposed web search tool for open-web research
-- [x] references/search.md includes Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
+- [x] references/search.md includes choose the
+route from the current `arrays-data-api-social-feeds` Data Skill
 documents
 - [x] references/search.md includes never call an endpoint the catalog does not list
 - [x] references/search.md includes when the catalog lists a live-search endpoint, use it per its current contract

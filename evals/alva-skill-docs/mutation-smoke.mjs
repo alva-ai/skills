@@ -202,6 +202,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.route-order"],
   },
   {
+    id: "route-order-index-too-broad",
+    file: "references/data-skills.md",
+    remove: "A row covers only the market, venue, price basis and window it names; state\nthat basis in the answer (a plain gold price from recipe 12 is the futures\nprice). ",
+    replacement: "",
+    expectFailedCases: ["target.route-order"],
+  },
+  {
+    id: "route-order-x-url-via-discovery",
+    file: "references/search.md",
+    remove: "A known post URL goes straight to\n[recipe 10](data-skills.md#10-x-post-by-url). For other X requests, choose the\nroute",
+    replacement: "Choose the X route",
+    expectFailedCases: ["target.route-order"],
+  },
+  {
     id: "route-order-guessed-id-lists",
     file: "references/data-skills.md",
     remove: "recover the correct one through endpoint\n   discovery, or `list` when discovery cannot answer.",
