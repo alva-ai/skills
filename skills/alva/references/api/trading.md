@@ -31,29 +31,37 @@ ticker from the resolved `US_SPOT_<TICKER>_USD` pair and send
 `XNAS_SPOT_<TICKER>_USD`. A `US_SPOT_*` or `US_ETF_*` symbol fails in
 `trading execute`.
 
-## `--signal` JSON schema for `alva trading execute`
+## `--instruction` JSON for `alva trading execute`
 
-The CLI help example shows `{symbol, side, qty}` — that is **not** the
-accepted schema. `--signal` takes one signal object. An array is accepted,
-but only its **last** element executes. `instruction.type` is one of:
+`alva trading execute --account-id <BrokerAccount ID> --instruction '<json>'`
+takes one `/api/v2` `OrderInstruction` object (`--signal` is refused; the CLI
+names `--instruction`). `type` is one of:
 
-- **`allocate`** — target portfolio weights. `weight: 0` closes the
-  position; `weight: 0.5` sets it to 50% of equity.
-- **`order`** / **`orders`** — explicit market orders: `orders[]` of
-  `{symbol, side: "buy"|"sell", amount: {type, value}}`.
-- **`predict`** — prediction market orders (Polymarket only).
+- **`ALLOCATE`** — target portfolio weights in `weights[]` of
+  `{symbol, weight}`; `weight` is a decimal string. `"0"` closes the
+  position; `"0.5"` sets it to 50% of equity.
+- **`ORDERS`** — explicit market orders: `orders[]` of
+  `{symbol, side: "BUY"|"SELL", amount: {type, value}}`, `amount.type` one of
+  `BASE`, `QUOTE`, `PERCENT_OF_CASH`, `PERCENT_OF_POSITION`,
+  `PERCENT_OF_EQUITY`.
+- **`PREDICT`** — prediction market orders (Polymarket only) in
+  `predictions[]`.
+
+An optional `reason` string records why. Pass `--idempotency-key <key>` on a
+live execute and reuse the same key on a retry.
 
 ```bash
 # Allocate 10% to BTC perp on a binance account (dry run)
 alva trading execute \
-  --account-id <id> \
-  --signal '{"date":1735689600000,"instruction":{"type":"allocate","weights":[{"symbol":"BINANCE_PERP_BTC_USDT","weight":0.1}]}}' \
+  --account-id <BrokerAccount ID> \
+  --instruction '{"type":"ALLOCATE","weights":[{"symbol":"BINANCE_PERP_BTC_USDT","weight":"0.1"}]}' \
   --dry-run
 ```
 
-`date` is **Unix milliseconds**, the same unit Feed records use. A live
-signal whose `date` is not newer than the account's last processed signal is
-skipped silently, so a seconds value after a milliseconds one never executes.
+A subscribed feed's signal `date` is **Unix milliseconds**, the unit Feed
+records use. A live signal whose `date` is not newer than the account's last
+processed signal is skipped silently, so a seconds value after a milliseconds
+one never executes.
 
 ## Operational rules
 
