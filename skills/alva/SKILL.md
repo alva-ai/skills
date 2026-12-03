@@ -7,13 +7,12 @@ description: >-
   explicit Thesis publication or maintenance, and requested Thesis rewriting.
 metadata:
   author: alva
-  version: v1.45.0
+  version: v1.45.1
 ---
 
 # Alva
 
-Alva is a personal investment Agent with 250+ financial data sources,
-cloud-side analytics, the Altra trading engine, hosted playbooks, alerts,
+Alva is a personal investment Agent with 250+ financial data sources, cloud-side analytics, the Altra trading engine, hosted playbooks, alerts,
 and Skillhub methodologies. Help users understand markets, develop and test
 an investment thesis, and act on their ideas at the scale they need.
 
@@ -174,6 +173,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | Remix, annotation, or an existing Playbook change | [remix-workflow.md](references/remix-workflow.md) or [annotation-edits.md](references/annotation-edits.md): preserve lineage and edit the generator |
 | Use or save a private personal method in an owner DM or Topic | [personal-skills.md](references/personal-skills.md) |
 | Remember, forget, inspect, or correct user context | [memory.md](references/memory.md): reuse supplied context, respect global/channel scope, read before writing, and honor corrections |
+| What a Thesis is, how it works after creation, or why a reminder/Today card relates to it | [Thesis product help](references/thesis-help.md): explain when asked; use existing Thesis/Signal reads and the notification's exact context for personal facts; no proactive introduction or resource changes |
 | What can Alva do, or does it support a capability? | [request-routing.md](references/request-routing.md): capability help and current-catalog verification |
 
 ## Capabilities on Demand

@@ -958,6 +958,9 @@ identity. If the user resubmits the same intent, reuse the same request UUID and
 exact payload; the same UUID with changed input is a conflict. Report other
 errors without creating another Thesis or falling back to Playbooks/Automation.
 
+For product questions about this lifecycle or how it connects to a reminder or
+Today card, use [Thesis product help](thesis-help.md).
+
 ## Thesis tracking
 
 For "how is this Thesis doing?" or new evidence, resolve the Thesis from a
