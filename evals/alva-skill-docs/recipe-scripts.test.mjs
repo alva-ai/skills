@@ -240,13 +240,14 @@ test("current_price is a seven-day window ending now", async () => {
 const MACRO_HISTORICAL = { required: ["symbol", "start_time", "end_time"], allowed: ["sort_order"] };
 const MACRO_REAL_TIME = { required: ["symbol"], allowed: [] };
 const RECIPE_CONTRACTS = {
+  // Browsing (no update window) requires the publication-time window.
   "/api/v1/stocks/market-news": {
-    required: [],
-    allowed: ["start_time", "end_time", "symbol", "topic", "source", "sort_by_type", "sort_by", "limit"],
+    required: ["start_time", "end_time"],
+    allowed: ["symbol", "topic", "source", "sort_by_type", "sort_by", "limit", "offset"],
   },
   "/api/v1/stocks/tv-news": {
-    required: [],
-    allowed: ["start_time", "end_time", "symbol", "industry", "limit", "updated_after", "updated_before", "cursor"],
+    required: ["start_time", "end_time"],
+    allowed: ["symbol", "industry", "limit"],
   },
   "/api/v1/stocks/earnings-calendar": {
     required: [],

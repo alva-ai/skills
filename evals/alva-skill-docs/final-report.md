@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2022/2022 (100.00%)
+Checks: 2026/2026 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1131/1131 checks
+66/66 cases, 1135/1135 checks
 
 ### PASS target.personal-skill-files
 
@@ -856,8 +856,11 @@ scheduled slot, not a release time
 - [x] references/data-skills.md includes when none is found, say it is not yet
 confirmed
 - [x] references/data-skills.md includes weekly and monthly bars follow the exchange's local calendar
-- [x] references/data-skills.md includes not `recent_days`/`next_days`, which count from the
-current second
+- [x] references/data-skills.md includes not `recent_days`/`next_days`, which count from the current second
+- [x] references/data-skills.md includes to local midnight
+at the start of the period after the last one
+- [x] references/data-skills.md includes also sets
+`"recent_days":1`
 - [x] references/data-skills.md includes time_keys must be two parameter names
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
@@ -916,6 +919,8 @@ or that endpoint's doc
 - [x] references/data-skills.md includes confirm with `alva data-skills list` before
   saying Arrays lacks the data
 - [x] references/data-skills.md includes 402 or 403: an access limit on this caller, not missing data
+- [x] references/data-skills.md includes 429: rate limited; wait before one retry, then report it.
+- [x] references/data-skills.md includes do not resend it unchanged
 - [x] references/data-skills.md includes instead of routing
   around it through the catalog
 - [x] references/data-skills.md includes 502, 503, an unexpected response, or documents that do not fit the need:

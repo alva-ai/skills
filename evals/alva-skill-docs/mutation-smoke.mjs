@@ -13,6 +13,27 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-429-uses-catalog",
+    file: "references/data-skills.md",
+    remove: "- 429: rate limited; wait before one retry, then report it.",
+    replacement: "- 429: use the catalog below.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "recipes-non-us-month-end-cut",
+    file: "references/data-skills.md",
+    remove: "at the start of the period after the last one.",
+    replacement: "at the start of the last one.",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-earnings-today-utc",
+    file: "references/data-skills.md",
+    remove: "is already tomorrow, so a window that must include today's US date also sets",
+    replacement: "is already tomorrow, which does not matter; a window may set",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "discovery-403-uses-catalog",
     file: "references/data-skills.md",
     remove: "instead of routing",
@@ -22,8 +43,8 @@ const MUTATIONS = [
   {
     id: "recipes-non-us-weekly-recent-days",
     file: "references/data-skills.md",
-    remove: "not `recent_days`/`next_days`, which count from the",
-    replacement: "or `recent_days`/`next_days`, which count from the",
+    remove: "`recent_days`/`next_days`, which count from the current second.",
+    replacement: "or `recent_days`/`next_days`.",
     expectFailedCases: ["target.longtail-recipes"],
   },
   {

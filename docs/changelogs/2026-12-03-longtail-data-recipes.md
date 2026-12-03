@@ -37,7 +37,7 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     it; 401 reruns `alva arrays token ensure` and retries once, and a second
     401 is reported as an authentication failure; 402/403 are reported as
     an access limit rather than routed around through the catalog; 429 waits
-    for one retry; 502/503 and malformed responses fall back to the catalog, which stays documented. The script validates the
+    for one retry; 400 fixes the named field; 502/503 and malformed responses fall back to the catalog, which stays documented. The script validates the
     response, so an unparseable or empty 200, or a `MATCH` whose
     endpoints lack a non-empty `skill`/`endpoint`/`content`, belong to
     another skill, or miss their parent skill document, is an error, not a `MATCH`.
@@ -59,8 +59,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
     ETH, `include_partial=true`, one symbol per call, non-US kline with its
     own interval subset, no `session`, and weekly/monthly bars on the
-    exchange's local calendar, so their windows are explicit bounds at local
-    midnight rather than `recent_days`), so other parameters no longer
+    exchange's local calendar, so both window ends sit on local period
+    boundaries, e.g. June 1 to July 1 local time, as explicit bounds rather
+    than `recent_days`), so other parameters no longer
     need the endpoint doc. `limit` is capped at 10,000 and intraday spans at 366
     days, so longer requests are split into windows cut at
     midnight ET. `include_partial=true`
@@ -73,7 +74,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
       empty `symbol`/`date` and `price` 0 is treated as no quote)
     - 13 Earnings dates (check `date` before calling a report upcoming;
       `bmo`/`amc` is the scheduled slot, so whether today's report is out is
-      checked against the company's release, else "not yet confirmed")
+      checked against the company's release, else "not yet confirmed"; a
+      window that must include today's US date adds `recent_days: 1`, since
+      the endpoint filters whole UTC dates)
     - 14 US Treasury yield curve (dated or full daily curve; the current
       10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
 - `references/search.md`: Twitter/X uses recipe 10 for `by-url` and picks
@@ -101,7 +104,8 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   successful entries, a single query still throws, and with a fixed clock
   `recent_days`, `next_days` and `current_price` produce the exact windows;
   malformed or duplicate `time_keys` fail their entry; every recipe 11–14
-  example calls a known Arrays endpoint with parameters it accepts.
+  example calls a known Arrays endpoint with parameters it accepts,
+  including the news windows browsing requires.
 - `target.common-recipes` needles follow the new script.
 - An X post search recipe was drafted and then dropped: it was new in this
   change, its endpoint has few Alva callers (16 in the last 30 days), and

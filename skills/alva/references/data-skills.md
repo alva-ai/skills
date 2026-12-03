@@ -83,8 +83,10 @@ content.
   authentication failure to report, not missing data.
 - 402 or 403: an access limit on this caller, not missing data; report it as
   in [Failure And Fallback](#failure-and-fallback) step 3 instead of routing
-  around it through the catalog. 429: rate limited; wait before one retry,
-  then report it.
+  around it through the catalog.
+- 429: rate limited; wait before one retry, then report it.
+- 400: fix the field it names (`query` and `context` are each capped at
+  16,384 bytes) and do not resend it unchanged.
 - 502, 503, an unexpected response, or documents that do not fit the need:
   use the catalog below.
 
@@ -232,9 +234,12 @@ intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
 `session`; its bars are split-adjusted in the local quote currency. Its
 weekly and monthly bars follow the exchange's local calendar (the June 2026
 `0700.HK` bar opens at `2026-05-31T16:00:00Z`), and a window that cuts a bar
-drops it, so start such windows at local midnight: pass explicit
-`start_time`/`end_time`, not `recent_days`/`next_days`, which count from the
-current second.
+drops it. Put both ends on local period boundaries: from local midnight at the
+start of the first wanted week (Monday) or month (the 1st) to local midnight
+at the start of the period after the last one. For June 2026 on `0700.HK`,
+that is `2026-05-31T16:00:00Z` to `2026-06-30T16:00:00Z` (June 1 to July 1,
+Hong Kong time). Pass these as explicit `start_time`/`end_time`, not
+`recent_days`/`next_days`, which count from the current second.
 
 The example is historical: August 26, 2024, midnight ET to next midnight ET.
 For a current quote, use the shared call with these arguments. `current_price`
@@ -471,8 +476,12 @@ statements; consensus is recipe 9). US listings, 2025-01-01 to about 30 days
 ahead.
 
 ```json
-{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","next_days":7}]}
+{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","recent_days":1,"next_days":7}]}
 ```
+
+The window filters whole UTC dates, and on a US evening the current UTC date
+is already tomorrow, so a window that must include today's US date also sets
+`"recent_days":1`; rows dated before today are past reports.
 
 Items carry `symbol`, `date`, `time` (`bmo`/`amc`, may be absent) and
 `fiscal_date_ending`. Without a window, `data[0]` is usually the latest past
