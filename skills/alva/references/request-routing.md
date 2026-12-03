@@ -350,10 +350,14 @@ authorization prevents completing the requested result.
 
 ## Capability Verification
 
-Before saying Alva lacks a capability or recommending BYOD, verify the catalog:
+Before saying Alva lacks a capability or recommending BYOD, ask [endpoint
+discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
+`UNSUPPORTED` in the catalog: list the skills, then read the `summary` of each
+one whose domain could hold the data (a skill name need not contain the topic):
 
 ```bash
-alva data-skills list | grep -i <topic>
+alva data-skills list
+alva data-skills summary <skill>
 ```
 
 Decompose compound asks such as "darkpool L2 realtime" and verify each

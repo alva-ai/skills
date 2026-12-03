@@ -101,7 +101,7 @@
             "label": "before refusal",
             "includes": [
               "Before saying Alva lacks a capability",
-              "alva data-skills list | grep -i <topic>",
+              "read the `summary` of each\none whose domain could hold the data",
               "Decompose compound asks",
               "Never reject the whole as one unit from memory"
             ]

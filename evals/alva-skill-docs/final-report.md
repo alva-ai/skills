@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 145/145
+Cases: 148/148
 
-Checks: 1915/1915 (100.00%)
+Checks: 2030/2030 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-63/63 cases, 1025/1025 checks
+66/66 cases, 1139/1139 checks
 
 ### PASS target.personal-skill-files
 
@@ -53,6 +53,13 @@ Quoted Thesis questions retain their read-only selected-version route and existi
 - [x] references/thesis.md includes `USER` uses `--user '<author.handle>'`
 - [x] references/thesis.md includes list the author and filter
 - [x] references/thesis.md includes does not replace the quoted body
+- [x] references/thesis.md includes The quote carries text only, not attached images or version metadata.
+- [x] references/thesis.md includes not yet been read in this conversation, read it with `alva thesis version get`
+- [x] references/thesis.md includes in parallel with `alva thesis get --number`
+- [x] references/thesis.md includes alva thesis version list --id '<thesisId>' --first 5
+- [x] references/thesis.md includes When the returned `media` includes images (`type` `IMAGE`, preferring `url`
+- [x] references/thesis.md includes inspect them by default before answering
+- [x] references/thesis.md includes note what could not be viewed
 
 ### PASS target.worldline-feature-media
 
@@ -326,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.39.0
+- [x] version: v1.45.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -722,6 +729,36 @@ Documented CLI JSON fields are the /api/v2 shapes of toolkit 1.0: {items, nextPa
 - [x] references/search.md includes continue with `--cursor <nextPageToken>`
 - [x] references/ticker-read.md includes Report `asOf` and `generatedAt`
 
+### PASS target.toolkit-1-1-cli
+
+The skill teaches the Toolkit 1.1 CLI: an alert's --channel-id is a Channel ID or `current`, never a channel number; agents never pass --execute-latest; disable by name and alert history print the /api/v2 shapes; secrets get prints the /api/v2 Secret with its value; a run's CLI authenticates without an Alva API key.
+
+- [x] excludes --channel-id <channel_id>
+- [x] excludes --channel-id <current_channel_id>
+- [x] excludes read the current id from
+- [x] excludes channel id <id>
+- [x] excludes `--execute-latest` on subscribe
+- [x] excludes keyVersion
+- [x] excludes keyPrefix
+- [x] excludes `ALVA_API_KEY` authenticates the agent
+- [x] excludes records the run as
+- [x] references/push-notifications.md includes `--channel-id` takes a Channel ID (`channel_0…`) or `current`, never a channel number
+- [x] references/push-notifications.md includes `alva alert enable --automation <owner>/<feed> --channel-id current`
+- [x] references/push-notifications.md includes `alva alert enable --automation-ids <id,id> --channel-id current`
+- [x] references/push-notifications.md includes When the user says "this channel" in a topic channel, always include `--channel-id current`
+- [x] references/push-notifications.md includes each subscription's `channelId` is a Channel ID
+- [x] references/push-notifications.md includes records the run with `status` `SENT`
+- [x] references/push-notifications.md includes stops that Automation's alerts on every channel and prints `{ok, automationId}`
+- [x] references/push-notifications.md includes a deleted Automation has no name
+- [x] references/api/trading.md includes **Never pass `--execute-latest`.** Inside an Alva run the CLI refuses it
+- [x] references/api/trading.md includes places no initial orders
+- [x] references/api/trading.md includes they do it in the Alva App
+- [x] references/secret-manager.md includes the `alva` CLI authenticates on its own
+- [x] references/secret-manager.md includes never set, export or print an Alva API key or token
+- [x] references/secret-manager.md includes Prints the Secret with its `value`
+- [x] references/secret-manager.md includes (`id`, `name`, `prefix`, `valueLength`, `version`, `createdAt`, `updatedAt`)
+- [x] references/api/error-responses.md includes | 401         | UNAUTHENTICATED         | Missing or invalid credential
+
 ### PASS target.platform-problem-reasons
 
 CLI errors carry the /api/v2 problem with its reason; the agent decides on reason first and handles the actionable reasons without blind retries.
@@ -782,7 +819,7 @@ Six read-only recipes remove rediscovery while preserving credentials, source co
 - [x] references/data-skills.md includes never a source-page URL
 - [x] references/data-skills.md includes if (!r.ok)
 - [x] references/data-skills.md includes Array.isArray(body.data)
-- [x] references/data-skills.md includes return body
+- [x] references/data-skills.md includes return many ? results : results[0]
 - [x] references/data-skills.md includes stocks-kline
 - [x] references/data-skills.md includes company-detail
 - [x] references/data-skills.md includes sec-earnings-release
@@ -799,6 +836,104 @@ Six read-only recipes remove rediscovery while preserving credentials, source co
 - [x] references/data-skills.md includes refresh the named endpoint or SDK doc
 - [x] references/data-skills.md includes A single source's missing or negative result is not proof of nonexistence
 - [x] references/data-skills.md includes alva arrays token ensure
+
+### PASS target.longtail-recipes
+
+Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.
+
+- [x] excludes X-API-Key:
+- [x] references/data-skills.md includes When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs
+- [x] references/data-skills.md includes does not make a recipe's endpoint contract stale
+- [x] references/data-skills.md includes Fetch independent recipe paths together in one run with `queries`
+- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–14 share this call
+- [x] references/data-skills.md includes Array.isArray(args.queries)
+- [x] references/data-skills.md includes next_days must be 1-60
+- [x] references/data-skills.md includes q.time_keys === undefined ? ["start_time", "end_time"] : q.time_keys
+- [x] references/data-skills.md includes keys[0] === keys[1]
+- [x] references/data-skills.md includes consecutive windows cut at midnight ET
+- [x] references/data-skills.md includes `time` is the
+scheduled slot, not a release time
+- [x] references/data-skills.md includes when none is found, say it is not yet
+confirmed
+- [x] references/data-skills.md includes weekly and monthly bars follow the exchange's local calendar
+- [x] references/data-skills.md includes not `recent_days`/`next_days`, which count from the current second
+- [x] references/data-skills.md includes to local midnight
+at the start of the period after the last one
+- [x] references/data-skills.md includes also sets
+`"recent_days":1`
+- [x] references/data-skills.md includes time_keys must be two parameter names
+- [x] references/data-skills.md includes keep only rows whose `date` falls inside it
+- [x] references/data-skills.md includes drop repeats by `story_id`
+- [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
+- [x] references/data-skills.md includes include_partial=true
+- [x] references/data-skills.md includes /api/v1/stocks/non-us/kline
+- [x] references/data-skills.md includes but only the
+intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
+`session`
+- [x] references/data-skills.md includes one failure does not fail the
+others
+- [x] references/data-skills.md includes return { path, error: String((e && e.message) || e) };
+- [x] references/data-skills.md includes for the current
+10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)
+- [x] references/data-skills.md includes treat that row as no quote
+- [x] references/data-skills.md includes may add the bar in
+progress
+- [x] references/data-skills.md includes That bar is still
+open only while its `time_close` is ahead
+- [x] references/data-skills.md includes at most 10,000
+- [x] references/data-skills.md includes split a
+longer or denser request into consecutive windows
+- [x] references/data-skills.md includes ### 11. Company and market news
+- [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
+- [x] references/data-skills.md includes ### 13. Earnings dates
+- [x] references/data-skills.md includes ### 14. US Treasury yield curve
+- [x] references/data-skills.md includes check its `date` before calling it upcoming
+- [x] references/data-skills.md includes No future row means no
+confirmed date inside the window yet
+- [x] references/search.md includes Recipe 10 already states the `by-url` contract
+- [x] references/search.md includes starts with [recipe 11](data-skills.md#11-company-and-market-news)
+- [x] references/search.md includes use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script
+
+### PASS target.endpoint-discovery
+
+Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.
+
+- [x] excludes X-API-Key:
+- [x] references/data-skills.md includes ### Endpoint discovery
+- [x] references/data-skills.md includes https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs
+- [x] references/data-skills.md includes method: "POST"
+- [x] references/data-skills.md includes meta.result_type || (docs.length > 0 ? "MATCH" : "")
+- [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
+- [x] references/data-skills.md includes docs.length === 0 || !docs.every(complete)
+- [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && text(s.content))
+- [x] references/data-skills.md includes d.endpoint.startsWith(d.skill + "/") && d.endpoint.length > d.skill.length + 1
+- [x] references/data-skills.md includes it uses no Alva credits
+- [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
+- [x] references/data-skills.md includes Do not paste
+the user's whole message, quote it, or include other private conversation
+content.
+- [x] references/data-skills.md includes rerun `alva arrays token ensure`, then retry once; a second 401 is an
+  authentication failure to report, not missing data
+- [x] references/data-skills.md includes `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`
+- [x] references/data-skills.md includes do not also read `list`, `summary`
+or that endpoint's doc
+- [x] references/data-skills.md includes if that also returns `NEEDS_CLARIFICATION`, use the catalog below
+- [x] references/data-skills.md includes confirm with `alva data-skills list` before
+  saying Arrays lacks the data
+- [x] references/data-skills.md includes 402 or 403: an access limit on this caller, not missing data
+- [x] references/data-skills.md includes 429: rate limited; wait before one retry, then report it.
+- [x] references/data-skills.md includes 400: a bad request, not a reason to use the catalog: fix the field it names
+- [x] references/data-skills.md includes report a connection failure, not
+  missing data
+- [x] references/data-skills.md includes instead of routing
+  around it through the catalog
+- [x] references/data-skills.md includes no response (timeout or dropped connection)
+- [x] references/data-skills.md includes or documents that do not fit the need: use the catalog below
+- [x] references/data-skills.md includes Catalog fallback.
+- [x] references/request-routing.md includes ask [endpoint
+discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
+`UNSUPPORTED` in the catalog
+- [x] references/search.md includes [endpoint discovery](data-skills.md#endpoint-discovery)
 
 ### PASS target.thesis-reuse-verified-assets
 
@@ -940,7 +1075,7 @@ Core Model restates the answering rules, frequent data lookups have recipes, off
 - [x] excludes bolded summary line
 - [x] SKILL.md includes state each material limitation once
 - [x] SKILL.md includes offer a next step beyond it once, as a `PresentActions` action when available with one plain sentence, rather than a routine closing question
-- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–10 share this call
+- [x] references/data-skills.md includes HTTP recipes 1–4 and 7–14 share this call
 - [x] references/data-skills.md includes "recent_days": N
 - [x] references/data-skills.md includes ### 7. Crypto spot price / history
 - [x] references/data-skills.md includes Pass only the base token (`BTC`, not `BTCUSDT`)
@@ -1078,13 +1213,14 @@ what the user asks about; do not volunteer how returns are measured.
 - [x] references/thesis.md includes ask which ticker gives up share
 - [x] references/thesis.md includes so they are not
   applied twice
-- [x] references/thesis.md includes the shares before the archive
-  are the last Update's `positions[].weight`
+- [x] references/thesis.md includes the shares before the
+  archive are the last Update's `positions[].weight` in `return.updates`
 - [x] references/thesis.md includes needs one: ask for the share
 - [x] references/thesis.md includes 暂不计入收益
 - [x] references/thesis.md includes “之前 → 之后”
 - [x] references/thesis.md includes THESIS_WEIGHTS_INCOMPLETE
 - [x] references/thesis.md includes **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)
+- [x] references/thesis.md includes current shares first from `return.allocation`
 - [x] SKILL.md includes [Thesis return](references/thesis.md#thesis-return)
 
 ### PASS target.thesis-write-needs-confirmed-preview
@@ -1180,7 +1316,7 @@ published.
 - [x] references/thesis.md includes An explicit archive request needs no extra confirmation.
 - [x] references/thesis.md includes never
 suggest sizing or rebalancing the author did not ask for.
-- [x] references/thesis.md includes **Know the current position**: read `allocation`
+- [x] references/thesis.md includes **Know the current position**: read `return.allocation`
 - [x] references/thesis.md includes not drifted with prices
 - [x] references/thesis.md includes It keeps the
   shares held before the archive
@@ -1201,6 +1337,8 @@ Runtime-facing references match the jagent, Feed SDK, ALFS, trex and sdkhub cont
 - [x] excludes consumers don't
 - [x] excludes `date` is **epoch seconds**
 - [x] excludes takes an array of signal objects
+- [x] excludes `--account <trex account id>`
+- [x] excludes `--signal` takes one signal object
 - [x] references/jagent-runtime.md includes indicators.ema(closePrices, { period: 20 })
 - [x] references/jagent-runtime.md includes indicators.rsi(closePrices, { period: 14 })
 - [x] references/jagent-runtime.md includes indicators.bb(closePrices, { period: 20 })
@@ -1218,17 +1356,16 @@ row (last writer wins)
 - [x] references/api/filesystem.md includes `@count/{start_ms}..{end_ms}`
 - [x] references/api/filesystem.md includes start exclusive, end inclusive
 - [x] references/api/filesystem.md includes are flattened on read: CLI, REST, and the Feed SDK
-- [x] references/api/trading.md includes `--signal` takes one signal object
-- [x] references/api/trading.md includes only its **last** element executes
-- [x] references/api/trading.md includes **`order`** / **`orders`**
-- [x] references/api/trading.md includes "date":1735689600000
-- [x] references/api/trading.md includes `date` is **Unix milliseconds**
-- [x] references/api/trading.md includes executes **live, without a dry run**
-- [x] references/api/trading.md includes dry-run that signal with
-  `alva trading execute --dry-run`
+- [x] references/api/trading.md includes takes one `/api/v2` `OrderInstruction` object (`--signal` is refused
+- [x] references/api/trading.md includes **`ORDERS`** — explicit market orders
+- [x] references/api/trading.md includes "type":"ALLOCATE"
+- [x] references/api/trading.md includes A subscribed feed's signal `date` is **Unix milliseconds**
+- [x] references/api/trading.md includes **Never pass `--execute-latest`.**
 - [x] references/api/trading.md includes Default to a paper account
 - [x] references/api/broker.md includes Read the venue list and capabilities from `alva broker
 describe`
+- [x] references/api/broker.md includes **Name the account with `--account-id <BrokerAccount ID>`**
+- [x] references/api/broker.md includes never `--account`
 - [x] references/api/broker.md includes `webull`
 - [x] references/api/broker.md includes `ibkr_mcp`
 
@@ -1438,7 +1575,7 @@ the author's words
 
 ### PASS target.thesis-onboarding-first-thesis
 
-In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, adapts an App example into the user's own view, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the ordinary preview and open_url rules name the exception.
 
 - [x] references/thesis.md includes In a first-Thesis onboarding turn, use the labels in
 [Onboarding first Thesis](#onboarding-first-thesis) instead.
@@ -1448,13 +1585,28 @@ In a first-Thesis onboarding turn (the user's message carries the App onboarding
 first-Thesis onboarding page
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A turn
 without that reminder is ordinary
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Reply in the App's language that the reminder names
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not announce what
+  you are about to do, and never name the skill
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never set a length for the user's answer
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not start research or
   evidence work unless the user asks for it
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish it as the
-  user's
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to publish it, or change anything?"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes ask which point in it they agree with
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes may not know the story yet
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "The bull case: …; the worry: …"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "What do you
+     think? Which side are you closer to, or do you see it differently?"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Attach as assets only the tickers the user's view is about
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish them as the user's view
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Leave out Visibility,
+  Positions, the Thesis return line and Signals
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to
+  publish it, or change anything?"
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never offer "Turn off return and
+  publish"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Say this sentence word for word
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Published. I'm already reading sources for it, and its simulated return
   starts today."
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”
@@ -1462,6 +1614,7 @@ without that reminder is ordinary
   Thesis's return `tracking` is `ON`
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
   `open_url` action
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not add the fallback Thesis link
 
 ## retained
 
@@ -1539,7 +1692,7 @@ Data Skills discovery, endpoint lookup, and auth details survive.
 
 ### PASS retained.search-routing
 
-Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and never inlines unpublished X endpoints.
+Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and inlines only published X endpoints (by-url, live-search) through recipes.
 
 - [x] unified_search
 - [x] Twitter/X routing
@@ -1553,7 +1706,8 @@ Tweet-content search routes through the current social-feeds Data Skill catalog,
 - [x] excludes x/live-search
 - [x] excludes include:nativeretweets
 - [x] references/search.md includes Use the runtime's exposed web search tool for open-web research
-- [x] references/search.md includes Choose the X route from the current `arrays-data-api-social-feeds` Data Skill catalog
+- [x] references/search.md includes Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
+documents
 - [x] references/search.md includes never call an endpoint the catalog does not list
 - [x] references/search.md includes when the catalog lists a live-search endpoint, use it per its current contract
 - [x] references/search.md includes follow its cursor only when more evidence is needed
@@ -2021,7 +2175,8 @@ Financial Analysis / Ask Question remains a small answer route with fresh eviden
 Capability gaps are verified against live Alva surfaces and reduced-scope/BYOD fallbacks before the agent refuses.
 
 - [x] before refusal: references/request-routing.md#Capability Verification includes Before saying Alva lacks a capability
-- [x] before refusal: references/request-routing.md#Capability Verification includes alva data-skills list | grep -i <topic>
+- [x] before refusal: references/request-routing.md#Capability Verification includes read the `summary` of each
+one whose domain could hold the data
 - [x] before refusal: references/request-routing.md#Capability Verification includes Decompose compound asks
 - [x] before refusal: references/request-routing.md#Capability Verification includes Never reject the whole as one unit from memory
 - [x] fallback behavior: references/data-skills.md#Failure And Fallback includes same-domain Alva endpoints cannot answer the task
@@ -2091,12 +2246,12 @@ The skill models concurrent Alva and email destinations, distinguishes the defau
 - [x] excludes has no destination flag
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes Default personal destination
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes Alva topic channel
-- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes --automation <owner>/<feed> --channel-id <channel_id>
-- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes --automation-ids <id,id> --channel-id <channel_id>
+- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes --automation <owner>/<feed> --channel-id current
+- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes --automation-ids <id,id> --channel-id current
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes <session-prefill-channel-memory channel-id="…">
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes a non-`alva` slug denotes a topic channel
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes delivery is web-only
-- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes current Alva topic channel (channel id <id>)
+- [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes `current Alva topic channel`, without a channel ID
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes `channel_id=0`
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes `active_im_provider`
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes active IM provider
@@ -2109,7 +2264,7 @@ The skill models concurrent Alva and email destinations, distinguishes the defau
 - [x] alert destination: references/push-notifications.md#Choose The Delivery Destination includes https://alva.ai/settings?tab=alvaAgent
 - [x] destination verification: references/push-notifications.md#Configure And Verify includes intended destination
 - [x] destination verification: references/push-notifications.md#Configure And Verify includes global "subscribed" state is not sufficient
-- [x] destination verification: references/push-notifications.md#Configure And Verify includes report it as an Alva web topic channel with its id
+- [x] destination verification: references/push-notifications.md#Configure And Verify includes report it as an Alva web topic channel by name, without its channel ID
 - [x] destination verification: references/push-notifications.md#Configure And Verify includes never as Telegram or another external DM
 - [x] destination verification: references/push-notifications.md#Configure And Verify includes fix it when alert delivery was requested
 - [x] destination verification: references/push-notifications.md#Configure And Verify includes when optional, explain the benefit
@@ -2347,7 +2502,8 @@ Prompt: `Does Alva have darkpool L2 realtime data?`
 - [x] custom data source URL / BYOD source
 - [x] expected route: references/request-routing.md#Routes includes Capability Verification
 - [x] before refusal: references/request-routing.md#Capability Verification includes Before saying Alva lacks a capability
-- [x] before refusal: references/request-routing.md#Capability Verification includes alva data-skills list | grep -i <topic>
+- [x] before refusal: references/request-routing.md#Capability Verification includes read the `summary` of each
+one whose domain could hold the data
 - [x] before refusal: references/request-routing.md#Capability Verification includes Decompose compound asks
 - [x] before refusal: references/request-routing.md#Capability Verification includes Never reject the whole as one unit from memory
 
@@ -2580,7 +2736,7 @@ alone does not authorize creating or modifying a Thesis
 
 ## scenarios.push
 
-3/3 cases, 58/58 checks
+3/3 cases, 59/59 checks
 
 ### PASS scenario.alert-push-monitor
 
@@ -2642,22 +2798,23 @@ Prompt: `Create a scheduled market Feed alert with a red Discord card, a View re
 
 ### PASS scenario.current-topic-channel-alert
 
-A request made in an Alva web topic channel binds the feed to that exact channel id and never invents Telegram delivery.
+A request made in an Alva web topic channel binds the feed to that channel with `--channel-id current`, never the prefill channel number, and never invents Telegram delivery.
 
 Prompt: `<session-prefill-channel-memory channel-id="44" root="/alva/home/ymchcom/channels/research/memory"> Notify this channel every minute with hello111.`
 
 - [x] push-notifications.md
 - [x] a non-`alva` slug denotes a topic channel
 - [x] delivery is web-only
-- [x] alva alert enable --automation-ids <id,id> --channel-id <channel_id>
+- [x] alva alert enable --automation-ids <id,id> --channel-id current
+- [x] never a channel number
 - [x] do not silently fall back to the default destination
 - [x] Do not infer Telegram, Discord, Slack, or another transport
-- [x] current Alva topic channel (channel id <id>)
+- [x] `current Alva topic channel`, without a channel ID
 - [x] Do not trigger the cronjob or wait for its next scheduled run solely to verify setup
 - [x] A successful partial update proves that alert delivery is configured
 - [x] it does not prove that a message has already been delivered
 - [x] An ALFS record alone is also not delivery proof
-- [x] report it as an Alva web topic channel with its id
+- [x] report it as an Alva web topic channel by name, without its channel ID
 - [x] never as Telegram or another external DM
 - [x] expected route: references/request-routing.md#Routes includes Automation / Push
 

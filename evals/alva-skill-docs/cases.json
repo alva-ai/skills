@@ -153,7 +153,7 @@
       "id": "retained.search-routing",
       "group": "retained",
       "target": "corpus",
-      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and never inlines unpublished X endpoints.",
+      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and inlines only published X endpoints (by-url, live-search) through recipes.",
       "includes": [
         "unified_search",
         "Twitter/X routing",
@@ -166,7 +166,7 @@
           "file": "references/search.md",
           "includes": [
             "Use the runtime's exposed web search tool for open-web research",
-            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill catalog",
+            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
             "never call an endpoint the catalog does not list",
             "when the catalog lists a live-search endpoint, use it per its current contract",
             "follow its cursor only when more evidence is needed",
@@ -1098,7 +1098,7 @@
           "label": "before refusal",
           "includes": [
             "Before saying Alva lacks a capability",
-            "alva data-skills list | grep -i <topic>",
+            "read the `summary` of each\none whose domain could hold the data",
             "Decompose compound asks",
             "Never reject the whole as one unit from memory"
           ]
@@ -1627,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.44.0",
+        "version: v1.45.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -2464,7 +2464,7 @@
             "never a source-page URL",
             "if (!r.ok)",
             "Array.isArray(body.data)",
-            "return body",
+            "return many ? results : results[0]",
             "stocks-kline",
             "company-detail",
             "sec-earnings-release",
@@ -2481,6 +2481,118 @@
             "refresh the named endpoint or SDK doc",
             "A single source's missing or negative result is not proof of nonexistence",
             "alva arrays token ensure"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.longtail-recipes",
+      "group": "target",
+      "target": "corpus",
+      "description": "Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs",
+            "does not make a recipe's endpoint contract stale",
+            "Fetch independent recipe paths together in one run with `queries`",
+            "HTTP recipes 1–4 and 7–14 share this call",
+            "Array.isArray(args.queries)",
+            "next_days must be 1-60",
+            "q.time_keys === undefined ? [\"start_time\", \"end_time\"] : q.time_keys",
+            "keys[0] === keys[1]",
+            "consecutive windows cut at midnight ET",
+            "`time` is the\nscheduled slot, not a release time",
+            "when none is found, say it is not yet\nconfirmed",
+            "weekly and monthly bars follow the exchange's local calendar",
+            "not `recent_days`/`next_days`, which count from the current second",
+            "to local midnight\nat the start of the period after the last one",
+            "also sets\n`\"recent_days\":1`",
+            "time_keys must be two parameter names",
+            "keep only rows whose `date` falls inside it",
+            "drop repeats by `story_id`",
+            "fix the parameter it names instead of retrying unchanged",
+            "include_partial=true",
+            "/api/v1/stocks/non-us/kline",
+            "but only the\nintervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no\n`session`",
+            "one failure does not fail the\nothers",
+            "return { path, error: String((e && e.message) || e) };",
+            "for the current\n10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)",
+            "treat that row as no quote",
+            "may add the bar in\nprogress",
+            "That bar is still\nopen only while its `time_close` is ahead",
+            "at most 10,000",
+            "split a\nlonger or denser request into consecutive windows",
+            "### 11. Company and market news",
+            "### 12. Index, commodity and FX levels",
+            "### 13. Earnings dates",
+            "### 14. US Treasury yield curve",
+            "check its `date` before calling it upcoming",
+            "No future row means no\nconfirmed date inside the window yet"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "Recipe 10 already states the `by-url` contract",
+            "starts with [recipe 11](data-skills.md#11-company-and-market-news)",
+            "use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.endpoint-discovery",
+      "group": "target",
+      "target": "corpus",
+      "description": "Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "### Endpoint discovery",
+            "https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs",
+            "method: \"POST\"",
+            "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
+            "throw new Error(\"Unexpected endpoint-docs result\")",
+            "docs.length === 0 || !docs.every(complete)",
+            "skills.some((s) => s && s.skill === d.skill && text(s.content))",
+            "d.endpoint.startsWith(d.skill + \"/\") && d.endpoint.length > d.skill.length + 1",
+            "it uses no Alva credits",
+            "Write both in your own words with only those retrieval details.",
+            "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",
+            "rerun `alva arrays token ensure`, then retry once; a second 401 is an\n  authentication failure to report, not missing data",
+            "`NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`",
+            "do not also read `list`, `summary`\nor that endpoint's doc",
+            "if that also returns `NEEDS_CLARIFICATION`, use the catalog below",
+            "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
+            "402 or 403: an access limit on this caller, not missing data",
+            "429: rate limited; wait before one retry, then report it.",
+            "400: a bad request, not a reason to use the catalog: fix the field it names",
+            "report a connection failure, not\n  missing data",
+            "instead of routing\n  around it through the catalog",
+            "no response (timeout or dropped connection)",
+            "or documents that do not fit the need: use the catalog below",
+            "Catalog fallback."
+          ]
+        },
+        {
+          "file": "references/request-routing.md",
+          "includes": [
+            "ask [endpoint\ndiscovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or\n`UNSUPPORTED` in the catalog"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "[endpoint discovery](data-skills.md#endpoint-discovery)"
           ]
         }
       ],
@@ -2693,7 +2805,7 @@
         {
           "file": "references/data-skills.md",
           "includes": [
-            "HTTP recipes 1–4 and 7–10 share this call",
+            "HTTP recipes 1–4 and 7–14 share this call",
             "\"recent_days\": N",
             "### 7. Crypto spot price / history",
             "Pass only the base token (`BTC`, not `BTCUSDT`)",

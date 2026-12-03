@@ -241,9 +241,12 @@ repeating a search already completed with the exposed native tool.
 ## Twitter/X
 
 Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
-catalog (`alva data-skills summary`, then the endpoint doc for the File it
-lists), and call through [Data Skills](data-skills.md#calling-arrays). Reuse
+documents ([endpoint discovery](data-skills.md#endpoint-discovery), or
+`alva data-skills summary` and then the endpoint doc for the File it lists),
+and call through [Data Skills](data-skills.md#calling-arrays). Reuse
 documentation already read; never call an endpoint the catalog does not list.
+Recipe 10 already states the `by-url` contract; use it without reading the
+catalog first.
 
 **The user's own connected X account.** For who they follow or what they
 posted, use `alva x following` or `alva x posts`. Each call reads one live page
@@ -286,6 +289,7 @@ the original before citing its contents.
 
 ### News
 
+- **Arrays feeds first**: news about a company, ticker, industry or market topic starts with [recipe 11](data-skills.md#11-company-and-market-news). For what those feeds do not cover, use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script
 - **Search**: `getSerperSearch` with `type:"news"` or `searchBrave` with a `freshness` filter; add the other when coverage is insufficient
 - **Enrich**: Optional — `scrapeUrl` for full article text
 - **Free source page**: for a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint that gives the publisher's own page or another free page reporting the same event. A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed
