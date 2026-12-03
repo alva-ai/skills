@@ -72,7 +72,11 @@ alva whoami
 ```
 
 If it fails because no API key is configured, run `alva auth login`, then rerun
-`alva whoami`.
+`alva whoami`. A 403 `INSUFFICIENT_PERMISSION` naming `requiredPermission`, or
+`API_KEY_SCOPE_DENIED`, here or on any later command, means the user limited
+this key to chosen permissions: do not retry or work around it, and do not
+sign in again unless the user asks; follow
+[Keys limited to chosen permissions](api/error-responses.md#keys-limited-to-chosen-permissions).
 
 Capture these session variables:
 
@@ -82,6 +86,8 @@ Capture these session variables:
   notifications always work, external delivery depends on this field.
 - `telegram_username` / `discord_username` / `slack_username`: external IM
   display fields.
+- `_meta.key`: present for a key limited to chosen `permissions` or with an
+  `expiresAt`; plan the task within those permissions.
 
 All write, deploy, draft, release, and visibility operations must target the
 requesting user from `alva whoami`. Do not write to or release under another

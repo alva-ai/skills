@@ -63,6 +63,16 @@ and the user's language, briefly. Then stop and wait for their go-ahead:
   running. An older CLI says `--agent is not supported` → already signed in:
   keep that sign-in, since another unnamed key would not count either; not
   signed in: run the same command without `--agent`.
+- The user asks for a limited or read-only connection → add `--read-only` (or
+  `--permissions <a,b>` with the permissions they name) to that command:
+  `alva auth login --agent "<your product name>" --read-only`. Tell them what
+  it cannot do: a read-only key cannot save memory or publish theses, so the
+  routine only reads, and no limited key can run scripts or deploy
+  automations. The key expires after 90 days unless they choose
+  `--expires-in <days>` (at most 365). Later, a 403 `INSUFFICIENT_PERMISSION`
+  or `API_KEY_SCOPE_DENIED` is that limit, and a warning that the key expires
+  soon asks for renewal: give the user the command the CLI printed; do not
+  retry.
 - `ALVA_API_KEY` is set in your environment → it overrides the sign-in, so the
   new key goes unused: ask the user to remove it from your settings and start
   a new session, then continue.
