@@ -125,6 +125,20 @@ const MUTATIONS = [
     expectFailedCases: ["issue710.find-original-document"],
   },
   {
+    id: "thesis-draft-needs-a-second-preview",
+    file: "references/thesis.md",
+    remove: "Notes included, so one confirmation publishes it, whether the user asked to\ndraft or to publish.",
+    replacement: "Notes included, only when the request already asks to publish; a draft the\nuser only asked for gets its preview after they select it.",
+    expectFailedCases: ["target.thesis-conversation-flow"],
+  },
+  {
+    id: "thesis-preview-repeats-a-shown-body",
+    file: "references/thesis.md",
+    remove: "is referenced instead, never shown\n  again:",
+    replacement: "may be shown again in full or referenced:",
+    expectFailedCases: ["target.thesis-create-preview-card"],
+  },
+  {
     id: "thesis-preview-no-field-write-prose",
     file: "references/thesis.md",
     remove: "without describing internal storage or field writes.",

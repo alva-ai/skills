@@ -1627,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.43.0",
+        "version: v1.44.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -1717,7 +1717,7 @@
             "Use verified catalog IDs only in tool calls",
             "a wording-only edit reuses unchanged verified IDs",
             "Stop if declined",
-            "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, may be referenced instead",
+            "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again",
             "New or changed candidates must be shown in full",
             "An explicit confirmation, typed or by action click, authorizes exactly the displayed body and publication details",
             "When `PresentActions` is available, always end the preview with localized `send_prompt` actions",
@@ -1783,7 +1783,7 @@
           "includes": [
             "report contrary evidence, unverified premises, and material missing evidence in Notes",
             "carries the author's claims as described in [Authorship](#authorship)",
-            "Show the candidate with its Notes"
+            "Show the candidate as the full [publication preview](#publication-preview),\nNotes included"
           ]
         },
         {
@@ -2636,7 +2636,11 @@
             "Research that tests their current point or a premise it depends on is part of the answer",
             "When research would branch beyond their point",
             "Leave out point-in-time figures",
-            "show the candidate as the full [publication preview](#publication-preview) so one confirmation publishes it",
+            "Show the candidate as the full [publication preview](#publication-preview),\nNotes included, so one confirmation publishes it, whether the user asked to\ndraft or to publish.",
+            "Resolve its assets and directions in the drafting turn",
+            "that turn still never\npublishes",
+            "There is no separate draft step and no \"preview this\" action: the\ndraft is the preview.",
+            "each revised\ncandidate is shown again as a full preview",
             "Do not explain why confirmation is needed",
             "always end the preview with localized `send_prompt` actions",
             "Show the resulting assets and directions, send them",
@@ -2662,6 +2666,7 @@
         }
       ],
       "excludes": [
+        "When\nthe request already asks to publish",
         "run `alva thesis --help` and the relevant subcommand help first",
         "While drafting you may also add what the author did not supply",
         "An explicit request naming that scope is sufficient",

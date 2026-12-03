@@ -295,14 +295,18 @@ Otherwise, guide the request to one candidate before confirmation:
 Do not add Alva company-page links to candidate or published bodies. Preserve
 the author's links and legitimate supporting citations.
 
-Show the candidate with its Notes and let the user revise it naturally. Lead
-into it with at most one short line; do not restate the view in prose before
-showing the body, and do not repeat the body's points in Notes. When
-the request already asks to publish, show the candidate as the full
-[publication preview](#publication-preview) so one confirmation publishes it.
-When the user selects text to publish, follow Create below. A candidate already
-shown as a full publication preview is confirmed by that explicit selection; it
-need not be confirmed again.
+Show the candidate as the full [publication preview](#publication-preview),
+Notes included, so one confirmation publishes it, whether the user asked to
+draft or to publish. Resolve its assets and directions in the drafting turn,
+and end it with the preview's question and actions; that turn still never
+publishes. There is no separate draft step and no "preview this" action: the
+draft is the preview. Lead into it with at most one short line; do not
+restate the view in prose before showing the body, and do not repeat the
+body's points in Notes. Let the user revise it naturally; each revised
+candidate is shown again as a full preview. When the user selects text to
+publish, follow Create below. A candidate already shown as a full publication
+preview is confirmed by that explicit selection; it need not be confirmed
+again.
 
 ## Onboarding first Thesis
 
@@ -522,8 +526,8 @@ Present the preview in the user's language:
 - **Body.** New or changed candidates must be shown in full, as must text taken
   from a file, attachment, link, or other extraction (show its content, not its
   filename). A body already shown in full in this conversation, or typed by the
-  user and asked to publish unchanged, may be referenced instead: use one short
-  preview line without repeating the body.
+  user and asked to publish unchanged, is referenced instead, never shown
+  again: use one short preview line without repeating the body.
 - **Visibility** (public by default).
 - **Assets:** name each company or ticker with its confirmed direction.
   Use localized direction labels: “看多 / 看空 / 无方向” in Chinese, “Bullish / Bearish / No direction” in English

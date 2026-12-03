@@ -891,7 +891,7 @@
             "includes": [
               "Every creation shows one publication preview and obtains one confirmation of it",
               "then wait for confirmation",
-              "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, may be referenced instead",
+              "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again",
               "use one short preview line without repeating the body",
               "create without asking again",
               "When `PresentActions` is available, always end the preview with localized `send_prompt` actions",
