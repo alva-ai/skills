@@ -211,7 +211,7 @@ const MUTATIONS = [
   {
     id: "route-order-x-url-via-discovery",
     file: "references/search.md",
-    remove: "A known post URL goes straight to\n[recipe 10](data-skills.md#10-x-post-by-url). For other X requests, choose the\nroute",
+    remove: "A known post URL goes straight to\n[recipe 10](data-skills.md#10-x-post-by-url). For other X requests that need an\nArrays endpoint, choose the route",
     replacement: "Choose the X route",
     expectFailedCases: ["target.route-order"],
   },

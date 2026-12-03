@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 149/149
 
-Checks: 2051/2051 (100.00%)
+Checks: 2052/2052 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-67/67 cases, 1160/1160 checks
+67/67 cases, 1161/1161 checks
 
 ### PASS target.personal-skill-files
 
@@ -958,7 +958,9 @@ that basis in the answer
 - [x] references/data-skills.md includes a plain gold price from recipe 12 is the futures
 price
 - [x] references/data-skills.md includes a basis the user explicitly asks
-for that the row lacks, such as Coinbase BTC/USD or spot gold.
+for that the recipe's contract does not provide, such as Coinbase BTC/USD or
+spot gold.
+- [x] references/data-skills.md includes | SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |
 - [x] references/data-skills.md includes recover the correct one through endpoint
    discovery, or `list` when discovery cannot answer.
 - [x] references/search.md includes A known post URL goes straight to
@@ -1749,8 +1751,7 @@ Tweet-content search routes through the current social-feeds Data Skill catalog,
 - [x] excludes x/live-search
 - [x] excludes include:nativeretweets
 - [x] references/search.md includes Use the runtime's exposed web search tool for open-web research
-- [x] references/search.md includes choose the
-route from the current `arrays-data-api-social-feeds` Data Skill
+- [x] references/search.md includes choose the route from the current `arrays-data-api-social-feeds` Data Skill
 documents
 - [x] references/search.md includes never call an endpoint the catalog does not list
 - [x] references/search.md includes when the catalog lists a live-search endpoint, use it per its current contract

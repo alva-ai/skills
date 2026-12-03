@@ -166,7 +166,7 @@
           "file": "references/search.md",
           "includes": [
             "Use the runtime's exposed web search tool for open-web research",
-            "choose the\nroute from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
+            "choose the route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
             "never call an endpoint the catalog does not list",
             "when the catalog lists a live-search endpoint, use it per its current contract",
             "follow its cursor only when more evidence is needed",
@@ -2621,7 +2621,8 @@
             "| US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |",
             "A row covers only the market, venue, price basis and window it names; state\nthat basis in the answer",
             "a plain gold price from recipe 12 is the futures\nprice",
-            "a basis the user explicitly asks\nfor that the row lacks, such as Coinbase BTC/USD or spot gold.",
+            "a basis the user explicitly asks\nfor that the recipe's contract does not provide, such as Coinbase BTC/USD or\nspot gold.",
+            "| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |",
             "recover the correct one through endpoint\n   discovery, or `list` when discovery cannot answer."
           ]
         },

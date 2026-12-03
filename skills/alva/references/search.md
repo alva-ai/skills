@@ -241,8 +241,8 @@ repeating a search already completed with the exposed native tool.
 ## Twitter/X
 
 A known post URL goes straight to
-[recipe 10](data-skills.md#10-x-post-by-url). For other X requests, choose the
-route from the current `arrays-data-api-social-feeds` Data Skill
+[recipe 10](data-skills.md#10-x-post-by-url). For other X requests that need an
+Arrays endpoint, choose the route from the current `arrays-data-api-social-feeds` Data Skill
 documents ([endpoint discovery](data-skills.md#endpoint-discovery) first;
 `alva data-skills summary` and the endpoint doc for the File it lists only as
 its fallback),

@@ -29,19 +29,21 @@ are spread over 500 lines.
   starting from `alva data-skills list`; (3) the catalog only where a
   discovery result sends you there. The partial-coverage and `queries` rules
   are unchanged.
-- Recipe index: one row per kind of need, linking recipes 1–14, each with the
+- Recipe index: one row per kind of need (recipe 3 also names the actual
+  release date of a reported fiscal period), linking recipes 1–14, each with the
   market, venue, price basis and window its recipe covers (Binance USDT
   crypto, US-listed valuation metrics, commodity futures, US earnings dates
   from 2025). The answer states that basis (a plain gold price is the futures
   price); reported revenue, CPI, dividends, insider trades, a non-US P/E, or a
-  basis the user explicitly asks for that the row lacks (Coinbase BTC/USD,
-  spot gold) start at endpoint discovery.
+  basis the user explicitly asks for that the recipe's contract does not
+  provide (Coinbase BTC/USD, spot gold) start at endpoint discovery.
 - The catalog limit applies to choosing a route; after a failed call,
   Failure And Fallback still reads the same skill's `summary` directly.
 - Failure And Fallback step 2: a guessed skill id is recovered through
   endpoint discovery, or `list` when discovery cannot answer.
 - `references/search.md`, Twitter/X: a known post URL goes straight to
-  recipe 10; other X requests use endpoint discovery first, with the
+  recipe 10; other X requests that need an Arrays endpoint use endpoint
+  discovery first, with the
   `summary` → endpoint doc path only as its fallback.
 
 ## Evals
@@ -49,7 +51,7 @@ are spread over 500 lines.
 - New case `target.route-order`; six mutations (catalog-first wording, a
   dropped index row, the basis rule removed, X catalog as an equal choice, an
   X post URL sent through discovery, guessed id back to `list`) each fail it.
-- Doc eval 149/149 (2051/2051 checks); mutation smoke 210/210; recipe script
+- Doc eval 149/149 (2052/2052 checks); mutation smoke 210/210; recipe script
   tests 11/11.
 
 ## Release

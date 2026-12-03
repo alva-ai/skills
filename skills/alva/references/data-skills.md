@@ -27,7 +27,7 @@ paths together in one run with `queries`. Reuse endpoint details already read.
 | --- | --- |
 | Stock or ETF price: latest, intraday or history (US and non-US) | [1](#1-us-equity-price--history) |
 | Company name, sector, exchange, profile | [2](#2-company-identity--profile) |
-| SEC earnings-release document for a fiscal period | [3](#3-sec-earnings-release) |
+| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |
 | Earnings call transcript | [4](#4-earnings-call-transcript) |
 | Web search or reading a source URL from a script | [5](#5-web-search), [6](#6-read-a-source-url) |
 | Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |
@@ -43,7 +43,8 @@ A row covers only the market, venue, price basis and window it names; state
 that basis in the answer (a plain gold price from recipe 12 is the futures
 price). Anything else starts at endpoint discovery: reported revenue, CPI,
 dividends, insider trades, a non-US P/E, or a basis the user explicitly asks
-for that the row lacks, such as Coinbase BTC/USD or spot gold.
+for that the recipe's contract does not provide, such as Coinbase BTC/USD or
+spot gold.
 
 ### Endpoint discovery
 
