@@ -46,7 +46,7 @@ alva run --code '(async () => {
   const result = meta.result_type || (docs.length > 0 ? "MATCH" : "");
   const text = (v) => typeof v === "string" && v.trim() !== "";
   const complete = (d) => d && text(d.skill) && text(d.endpoint) && text(d.content) &&
-    d.endpoint.startsWith(d.skill + "/") &&
+    d.endpoint.startsWith(d.skill + "/") && d.endpoint.length > d.skill.length + 1 &&
     skills.some((s) => s && s.skill === d.skill && text(s.content));
   if (result === "MATCH" ? docs.length === 0 || !docs.every(complete)
       : !["NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) || docs.length > 0) {
@@ -152,8 +152,9 @@ alva run --code '(async () => {
     if (past !== undefined && !(past > 0 && past <= 400)) throw new Error("recent_days must be 1-400");
     if (ahead !== undefined && !(ahead > 0 && ahead <= 60)) throw new Error("next_days must be 1-60");
     if (past !== undefined || ahead !== undefined) {
-      const keys = q.time_keys || ["start_time", "end_time"];
-      if (!Array.isArray(keys) || keys.length !== 2 || !keys.every((k) => typeof k === "string" && k)) {
+      const keys = q.time_keys === undefined ? ["start_time", "end_time"] : q.time_keys;
+      if (!Array.isArray(keys) || keys.length !== 2 || keys[0] === keys[1] ||
+          !keys.every((k) => typeof k === "string" && k)) {
         throw new Error("time_keys must be two parameter names");
       }
       const [from, to] = keys;
@@ -207,10 +208,11 @@ Contract: `arrays-data-api-spot-market-price-and-volume stocks-kline`.
 Required: `symbol` (one per call), `start_time`, `end_time` (Unix seconds,
 positive and increasing), `interval` (`1min` `2min` `3min` `5min` `10min`
 `15min` `30min` `45min` `1h` `2h` `4h` `1d` `1w` `1m` `3m` `6m`). Optional:
-`limit` (default 100, at most 10,000; set it to the bar count the window
-needs, e.g. 300 for a year of `1d`; an intraday window spans at most 366 days,
-so split a longer or denser request into consecutive windows and check the
-merged range), intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
+`limit` (at most 10,000; set it to the bar count the window needs, e.g. 300
+for a year of `1d`; an intraday window spans at most 366 days, so split a
+longer or denser request into consecutive windows cut at midnight ET, where
+no bar straddles the seam, and check each window's first and last bar),
+intraday `session` (`RTH` or default `ETH`; `ETH` with `1d` or
 longer is an error) and `include_partial=true`, which may add the bar in
 progress as `data[0]` for "today so far" (never for `1min`). That bar is still
 open only while its `time_close` is ahead: a weekly bar stays open after
@@ -463,7 +465,10 @@ ahead.
 
 Items carry `symbol`, `date`, `time` (`bmo`/`amc`, may be absent) and
 `fiscal_date_ending`. Without a window, `data[0]` is usually the latest past
-report: check its `date` before calling it upcoming. No future row means no
+report: check its `date` before calling it upcoming. The window filters whole
+UTC dates, so a row dated today may already be out: a `bmo` report is out
+once the US market opens and an `amc` report once it closes, upcoming before
+then; with no `time`, say that release is unconfirmed. No future row means no
 confirmed date inside the window yet, not that no report is coming. A response
 with exactly `limit` rows may have more: page with `offset`.
 

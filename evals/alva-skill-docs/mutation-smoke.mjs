@@ -13,16 +13,23 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "recipes-earnings-today-upcoming",
+    file: "references/data-skills.md",
+    remove: "UTC dates, so a row dated today may already be out:",
+    replacement: "UTC dates, so a row dated today is still upcoming:",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "recipes-kline-limit-unbounded",
     file: "references/data-skills.md",
-    remove: "split a longer or denser request into consecutive windows",
+    remove: "consecutive windows cut at midnight ET",
     replacement: "raise `limit` to cover any window",
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
     id: "discovery-skill-prefix-unchecked",
     file: "references/data-skills.md",
-    remove: "d.endpoint.startsWith(d.skill + \"/\") &&",
+    remove: "d.endpoint.startsWith(d.skill + \"/\") && d.endpoint.length > d.skill.length + 1 &&",
     replacement: "",
     expectFailedCases: ["target.endpoint-discovery"],
   },

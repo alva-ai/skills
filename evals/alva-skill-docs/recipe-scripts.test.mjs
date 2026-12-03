@@ -127,6 +127,11 @@ test("discovery never reports a bad 200 response as a MATCH", async () => {
       data: [{ endpoint: "a/b", content: "doc" }],
       metadata: { skill_documents: [{ content: "rules" }] },
     }),
+    // The endpoint must name a file inside its skill.
+    response(200, {
+      data: [{ endpoint: "a/", skill: "a", name: "", description: "", content: "doc" }],
+      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
+    }),
     // The endpoint must belong to the skill it names.
     response(200, {
       data: [{ endpoint: "x/b", skill: "a", name: "b", description: "", content: "doc" }],
@@ -151,7 +156,7 @@ test("discovery reports the HTTP status on errors", async () => {
 });
 
 test("a mixed batch keeps the successful entries", async () => {
-  const { result } = run(
+  const { result, calls } = run(
     shared,
     {
       queries: [
@@ -161,6 +166,7 @@ test("a mixed batch keeps the successful entries", async () => {
         { path: "/not-arrays" },
         { path: "/api/v1/window", recent_days: 999 },
         { path: "/api/v1/keys", recent_days: 2, time_keys: ["since"] },
+        { path: "/api/v1/keys", recent_days: 2, time_keys: ["start_time", "start_time"] },
       ],
     },
     (url) => {
@@ -170,7 +176,7 @@ test("a mixed batch keeps the successful entries", async () => {
     },
   );
   const out = await result;
-  assert.equal(out.length, 6);
+  assert.equal(out.length, 7);
   assert.deepEqual(out[0], { path: "/api/v1/ok", data: [{ v: 1 }] });
   assert.match(out[1].error, /socket hang up/u);
   assert.match(out[2].error, /Arrays HTTP 500/u);
@@ -178,6 +184,8 @@ test("a mixed batch keeps the successful entries", async () => {
   assert.match(out[4].error, /recent_days must be 1-400/u);
   assert.equal(out[4].path, "/api/v1/window");
   assert.match(out[5].error, /time_keys must be two parameter names/u);
+  assert.match(out[6].error, /time_keys must be two parameter names/u);
+  assert.equal(calls.filter((c) => c.url.includes("/api/v1/keys")).length, 0);
 });
 
 test("a single query still throws on failure", async () => {
@@ -224,4 +232,41 @@ test("current_price is a seven-day window ending now", async () => {
     out.path,
     `/api/v1/stocks/kline?symbol=AAPL&interval=1d&start_time=${NOW - 7 * 86400}&end_time=${NOW}`,
   );
+});
+
+// Recipes 11-14 are copied Arrays contracts; their examples must keep calling
+// real endpoints through the shared script.
+const RECIPE_ENDPOINTS = [
+  /^\/api\/v1\/stocks\/(market-news|tv-news|earnings-calendar)$/u,
+  /^\/api\/v1\/macro\/(index|commodity|forex)\/(real-time|historical)$/u,
+  /^\/api\/v1\/macro\/treasury-rates$/u,
+];
+
+test("recipe 11-14 examples call known Arrays endpoints", async () => {
+  const start = doc.indexOf("### 11. ");
+  const end = doc.indexOf("\n## ", start);
+  assert.ok(start > 0 && end > start);
+  const section = doc.slice(start, end);
+  const examples = [...section.matchAll(/^[ \t]*```json\n([\s\S]*?)\n[ \t]*```/gmu)].map((m) => JSON.parse(m[1]));
+  assert.ok(examples.length >= 4, "expected an example per recipe");
+  const seen = new Set();
+  for (const args of examples) {
+    const { result, calls } = run(shared, args, () => response(200, { data: [] }));
+    const out = await result;
+    for (const entry of Array.isArray(out) ? out : [out]) assert.equal(entry.error, undefined, entry.path);
+    for (const { url } of calls) {
+      const u = new URL(url);
+      assert.equal(u.origin, "https://data-tools.prd.arrays.org");
+      assert.ok(RECIPE_ENDPOINTS.some((re) => re.test(u.pathname)), `unknown endpoint ${u.pathname}`);
+      assert.ok(u.search.length > 1, `${u.pathname} needs its query parameters`);
+      seen.add(u.pathname);
+    }
+  }
+  for (const path of [
+    "/api/v1/stocks/market-news",
+    "/api/v1/stocks/earnings-calendar",
+    "/api/v1/macro/treasury-rates",
+  ]) {
+    assert.ok(seen.has(path), `no example calls ${path}`);
+  }
 });

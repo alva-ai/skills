@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2014/2014 (100.00%)
+Checks: 2018/2018 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1123/1123 checks
+66/66 cases, 1127/1127 checks
 
 ### PASS target.personal-skill-files
 
@@ -848,7 +848,11 @@ Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury
 - [x] references/data-skills.md includes HTTP recipes 1–4 and 7–14 share this call
 - [x] references/data-skills.md includes Array.isArray(args.queries)
 - [x] references/data-skills.md includes next_days must be 1-60
-- [x] references/data-skills.md includes q.time_keys || ["start_time", "end_time"]
+- [x] references/data-skills.md includes q.time_keys === undefined ? ["start_time", "end_time"] : q.time_keys
+- [x] references/data-skills.md includes keys[0] === keys[1]
+- [x] references/data-skills.md includes consecutive windows cut at midnight ET
+- [x] references/data-skills.md includes a row dated today may already be out
+- [x] references/data-skills.md includes with no `time`, say that release is unconfirmed
 - [x] references/data-skills.md includes time_keys must be two parameter names
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
@@ -867,7 +871,8 @@ progress
 - [x] references/data-skills.md includes That bar is still
 open only while its `time_close` is ahead
 - [x] references/data-skills.md includes at most 10,000
-- [x] references/data-skills.md includes split a longer or denser request into consecutive windows
+- [x] references/data-skills.md includes split a
+longer or denser request into consecutive windows
 - [x] references/data-skills.md includes ### 11. Company and market news
 - [x] references/data-skills.md includes ### 12. Index, commodity and FX levels
 - [x] references/data-skills.md includes ### 13. Earnings dates
@@ -891,7 +896,7 @@ Data outside the recipes is found with one Arrays endpoint-docs call (model-sele
 - [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
 - [x] references/data-skills.md includes docs.length === 0 || !docs.every(complete)
 - [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && text(s.content))
-- [x] references/data-skills.md includes d.endpoint.startsWith(d.skill + "/")
+- [x] references/data-skills.md includes d.endpoint.startsWith(d.skill + "/") && d.endpoint.length > d.skill.length + 1
 - [x] references/data-skills.md includes it uses no Alva credits
 - [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
 - [x] references/data-skills.md includes Do not paste
