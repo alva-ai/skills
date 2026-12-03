@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2011/2011 (100.00%)
+Checks: 2014/2014 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1120/1120 checks
+66/66 cases, 1123/1123 checks
 
 ### PASS target.personal-skill-files
 
@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.43.0
+- [x] version: v1.44.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -1316,6 +1316,8 @@ Runtime-facing references match the jagent, Feed SDK, ALFS, trex and sdkhub cont
 - [x] excludes consumers don't
 - [x] excludes `date` is **epoch seconds**
 - [x] excludes takes an array of signal objects
+- [x] excludes `--account <trex account id>`
+- [x] excludes `--signal` takes one signal object
 - [x] references/jagent-runtime.md includes indicators.ema(closePrices, { period: 20 })
 - [x] references/jagent-runtime.md includes indicators.rsi(closePrices, { period: 14 })
 - [x] references/jagent-runtime.md includes indicators.bb(closePrices, { period: 20 })
@@ -1333,15 +1335,16 @@ row (last writer wins)
 - [x] references/api/filesystem.md includes `@count/{start_ms}..{end_ms}`
 - [x] references/api/filesystem.md includes start exclusive, end inclusive
 - [x] references/api/filesystem.md includes are flattened on read: CLI, REST, and the Feed SDK
-- [x] references/api/trading.md includes `--signal` takes one signal object
-- [x] references/api/trading.md includes only its **last** element executes
-- [x] references/api/trading.md includes **`order`** / **`orders`**
-- [x] references/api/trading.md includes "date":1735689600000
-- [x] references/api/trading.md includes `date` is **Unix milliseconds**
+- [x] references/api/trading.md includes takes one `/api/v2` `OrderInstruction` object (`--signal` is refused
+- [x] references/api/trading.md includes **`ORDERS`** — explicit market orders
+- [x] references/api/trading.md includes "type":"ALLOCATE"
+- [x] references/api/trading.md includes A subscribed feed's signal `date` is **Unix milliseconds**
 - [x] references/api/trading.md includes **Never pass `--execute-latest`.**
 - [x] references/api/trading.md includes Default to a paper account
 - [x] references/api/broker.md includes Read the venue list and capabilities from `alva broker
 describe`
+- [x] references/api/broker.md includes **Name the account with `--account-id <BrokerAccount ID>`**
+- [x] references/api/broker.md includes never `--account`
 - [x] references/api/broker.md includes `webull`
 - [x] references/api/broker.md includes `ibkr_mcp`
 
