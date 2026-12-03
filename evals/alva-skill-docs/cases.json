@@ -2513,6 +2513,8 @@
             "to local midnight\nat the start of the period after the last one",
             "also sets\n`\"recent_days\":1`",
             "time_keys must be two parameter names",
+            "keep only rows whose `date` falls inside it",
+            "drop repeats by `story_id`",
             "fix the parameter it names instead of retrying unchanged",
             "include_partial=true",
             "/api/v1/stocks/non-us/kline",
@@ -2573,9 +2575,11 @@
             "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
             "402 or 403: an access limit on this caller, not missing data",
             "429: rate limited; wait before one retry, then report it.",
-            "do not resend it unchanged",
+            "400: a bad request, not a reason to use the catalog: fix the field it names",
+            "report a connection failure, not\n  missing data",
             "instead of routing\n  around it through the catalog",
-            "502, 503, an unexpected response, or documents that do not fit the need:\n  use the catalog below.",
+            "no response (timeout or dropped connection)",
+            "or documents that do not fit the need: use the catalog below",
             "Catalog fallback."
           ]
         },

@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2026/2026 (100.00%)
+Checks: 2030/2030 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1135/1135 checks
+66/66 cases, 1139/1139 checks
 
 ### PASS target.personal-skill-files
 
@@ -862,6 +862,8 @@ at the start of the period after the last one
 - [x] references/data-skills.md includes also sets
 `"recent_days":1`
 - [x] references/data-skills.md includes time_keys must be two parameter names
+- [x] references/data-skills.md includes keep only rows whose `date` falls inside it
+- [x] references/data-skills.md includes drop repeats by `story_id`
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
 - [x] references/data-skills.md includes /api/v1/stocks/non-us/kline
@@ -920,11 +922,13 @@ or that endpoint's doc
   saying Arrays lacks the data
 - [x] references/data-skills.md includes 402 or 403: an access limit on this caller, not missing data
 - [x] references/data-skills.md includes 429: rate limited; wait before one retry, then report it.
-- [x] references/data-skills.md includes do not resend it unchanged
+- [x] references/data-skills.md includes 400: a bad request, not a reason to use the catalog: fix the field it names
+- [x] references/data-skills.md includes report a connection failure, not
+  missing data
 - [x] references/data-skills.md includes instead of routing
   around it through the catalog
-- [x] references/data-skills.md includes 502, 503, an unexpected response, or documents that do not fit the need:
-  use the catalog below.
+- [x] references/data-skills.md includes no response (timeout or dropped connection)
+- [x] references/data-skills.md includes or documents that do not fit the need: use the catalog below
 - [x] references/data-skills.md includes Catalog fallback.
 - [x] references/request-routing.md includes ask [endpoint
 discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or

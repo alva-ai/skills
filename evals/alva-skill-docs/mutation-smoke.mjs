@@ -13,6 +13,27 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-400-uses-catalog",
+    file: "references/data-skills.md",
+    remove: "- 400: a bad request, not a reason to use the catalog: fix the field it names",
+    replacement: "- 400: use the catalog below; the field it names",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "recipes-earnings-extra-date-kept",
+    file: "references/data-skills.md",
+    remove: "keep only rows whose `date` falls inside it;",
+    replacement: "keep every row;",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
+    id: "recipes-tv-news-split-duplicates",
+    file: "references/data-skills.md",
+    remove: "window, drop repeats by `story_id` (bounds are inclusive), and if the",
+    replacement: "window, and if the",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "discovery-429-uses-catalog",
     file: "references/data-skills.md",
     remove: "- 429: rate limited; wait before one retry, then report it.",
@@ -155,8 +176,8 @@ const MUTATIONS = [
   {
     id: "discovery-error-no-fallback",
     file: "references/data-skills.md",
-    remove: "- 502, 503, an unexpected response, or documents that do not fit the need:",
-    replacement: "- 502, 503, an unexpected response, or documents that do not fit the need: stop.",
+    remove: "response, or documents that do not fit the need: use the catalog below. If",
+    replacement: "response, or documents that do not fit the need: stop. If",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {

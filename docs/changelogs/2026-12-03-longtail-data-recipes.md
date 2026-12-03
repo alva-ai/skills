@@ -37,7 +37,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     it; 401 reruns `alva arrays token ensure` and retries once, and a second
     401 is reported as an authentication failure; 402/403 are reported as
     an access limit rather than routed around through the catalog; 429 waits
-    for one retry; 400 fixes the named field; 502/503 and malformed responses fall back to the catalog, which stays documented. The script validates the
+    for one retry; 400 fixes the named field; 502/503, no response and malformed
+    responses fall back to the catalog (a connection failure is reported if
+    the catalog is unreachable too), which stays documented. The script validates the
     response, so an unparseable or empty 200, or a `MATCH` whose
     endpoints lack a non-empty `skill`/`endpoint`/`content`, belong to
     another skill, or miss their parent skill document, is an error, not a `MATCH`.
@@ -76,7 +78,8 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
       `bmo`/`amc` is the scheduled slot, so whether today's report is out is
       checked against the company's release, else "not yet confirmed"; a
       window that must include today's US date adds `recent_days: 1`, since
-      the endpoint filters whole UTC dates)
+      the endpoint filters whole UTC dates, and rows outside the asked dates
+      are dropped)
     - 14 US Treasury yield curve (dated or full daily curve; the current
       10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
 - `references/search.md`: Twitter/X uses recipe 10 for `by-url` and picks

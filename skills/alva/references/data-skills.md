@@ -85,10 +85,13 @@ content.
   in [Failure And Fallback](#failure-and-fallback) step 3 instead of routing
   around it through the catalog.
 - 429: rate limited; wait before one retry, then report it.
-- 400: fix the field it names (`query` and `context` are each capped at
-  16,384 bytes) and do not resend it unchanged.
-- 502, 503, an unexpected response, or documents that do not fit the need:
-  use the catalog below.
+- 400: a bad request, not a reason to use the catalog: fix the field it names
+  (`query` and `context` are each capped at 16,384 bytes) and do not resend
+  it unchanged.
+- 502, 503, no response (timeout or dropped connection), an unexpected
+  response, or documents that do not fit the need: use the catalog below. If
+  the catalog cannot be reached either, report a connection failure, not
+  missing data.
 
 Catalog fallback. Reuse applicable listings and summaries; refresh after an
 environment change or a contract mismatch:
@@ -426,7 +429,8 @@ untrusted source material.
   2026-07-03, for a US or non-US `symbol` (`0700.HK`) or an exact
   company-detail `industry` (`Semiconductors`), not both; `limit` up to 500,
   no paging. A result count equal to `limit` may be truncated: split the
-  window. Items carry `story_id`, `title`, `content` (empty for about one
+  window, drop repeats by `story_id` (bounds are inclusive), and if the
+  smallest window is still full, say the list may be incomplete. Items carry `story_id`, `title`, `content` (empty for about one
   story in five), `published_at` and `provider`; `story_url` is a preview
   page, so get a readable link as in [News](search.md#news).
 
@@ -481,7 +485,9 @@ ahead.
 
 The window filters whole UTC dates, and on a US evening the current UTC date
 is already tomorrow, so a window that must include today's US date also sets
-`"recent_days":1`; rows dated before today are past reports.
+`"recent_days":1`. The window can also reach one date past the asked range, so
+keep only rows whose `date` falls inside it; rows dated before today are past
+reports.
 
 Items carry `symbol`, `date`, `time` (`bmo`/`amc`, may be absent) and
 `fiscal_date_ending`. Without a window, `data[0]` is usually the latest past
