@@ -72,8 +72,9 @@ content.
   of each skill. Write the call from them; do not also read `list`, `summary`
   or that endpoint's doc. When a needed sibling endpoint was not returned, read
   that skill's `summary`.
-- `NEEDS_CLARIFICATION`: restate the query with the instrument, measure and
-  window. If the user's request itself is ambiguous, ask the user.
+- `NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the
+  user. Otherwise restate the query once with the instrument, measure and
+  window; if that also returns `NEEDS_CLARIFICATION`, use the catalog below.
 - `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list` before
   saying Arrays lacks the data: read the `summary` of each skill whose domain
   could hold it (VIX is in macro, not under its own name), then follow
@@ -223,7 +224,10 @@ leave the flag off for backtests and indicators. `data` is newest first; `price_
 with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
 `symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
 intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
-`session`; its bars are split-adjusted in the local quote currency.
+`session`; its bars are split-adjusted in the local quote currency. Its
+weekly and monthly bars follow the exchange's local calendar (the June 2026
+`0700.HK` bar opens at `2026-05-31T16:00:00Z`), and a window that cuts a bar
+drops it, so start such windows at local midnight.
 
 The example is historical: August 26, 2024, midnight ET to next midnight ET.
 For a current quote, use the shared call with these arguments. `current_price`
@@ -465,10 +469,12 @@ ahead.
 
 Items carry `symbol`, `date`, `time` (`bmo`/`amc`, may be absent) and
 `fiscal_date_ending`. Without a window, `data[0]` is usually the latest past
-report: check its `date` before calling it upcoming. The window filters whole
-UTC dates, so a row dated today may already be out: a `bmo` report is out
-once the US market opens and an `amc` report once it closes, upcoming before
-then; with no `time`, say that release is unconfirmed. No future row means no
+report: check its `date` before calling it upcoming. `time` is the
+scheduled slot, not a release time: describe a `bmo`/`amc` row as expected
+before the open or after the close. Whether a report dated today is out
+depends on the company's actual release (its results announcement or 8-K, e.g.
+[recipe 3](#3-sec-earnings-release)); when none is found, say it is not yet
+confirmed. No future row means no
 confirmed date inside the window yet, not that no report is coming. A response
 with exactly `limit` rows may have more: page with `offset`.
 

@@ -235,14 +235,33 @@ test("current_price is a seven-day window ending now", async () => {
 });
 
 // Recipes 11-14 are copied Arrays contracts; their examples must keep calling
-// real endpoints through the shared script.
-const RECIPE_ENDPOINTS = [
-  /^\/api\/v1\/stocks\/(market-news|tv-news|earnings-calendar)$/u,
-  /^\/api\/v1\/macro\/(index|commodity|forex)\/(real-time|historical)$/u,
-  /^\/api\/v1\/macro\/treasury-rates$/u,
-];
+// real endpoints with parameters those endpoints accept (from the published
+// arrays-skills references), through the shared script.
+const MACRO_HISTORICAL = { required: ["symbol", "start_time", "end_time"], allowed: ["sort_order"] };
+const MACRO_REAL_TIME = { required: ["symbol"], allowed: [] };
+const RECIPE_CONTRACTS = {
+  "/api/v1/stocks/market-news": {
+    required: [],
+    allowed: ["start_time", "end_time", "symbol", "topic", "source", "sort_by_type", "sort_by", "limit"],
+  },
+  "/api/v1/stocks/tv-news": {
+    required: [],
+    allowed: ["start_time", "end_time", "symbol", "industry", "limit", "updated_after", "updated_before", "cursor"],
+  },
+  "/api/v1/stocks/earnings-calendar": {
+    required: [],
+    allowed: ["symbol", "start_time", "end_time", "limit", "offset", "sort_order"],
+  },
+  "/api/v1/macro/treasury-rates": { required: [], allowed: ["start_time", "end_time"] },
+  "/api/v1/macro/index/real-time": MACRO_REAL_TIME,
+  "/api/v1/macro/commodity/real-time": MACRO_REAL_TIME,
+  "/api/v1/macro/forex/real-time": MACRO_REAL_TIME,
+  "/api/v1/macro/index/historical": MACRO_HISTORICAL,
+  "/api/v1/macro/commodity/historical": MACRO_HISTORICAL,
+  "/api/v1/macro/forex/historical": MACRO_HISTORICAL,
+};
 
-test("recipe 11-14 examples call known Arrays endpoints", async () => {
+test("recipe 11-14 examples call known endpoints with accepted parameters", async () => {
   const start = doc.indexOf("### 11. ");
   const end = doc.indexOf("\n## ", start);
   assert.ok(start > 0 && end > start);
@@ -257,15 +276,30 @@ test("recipe 11-14 examples call known Arrays endpoints", async () => {
     for (const { url } of calls) {
       const u = new URL(url);
       assert.equal(u.origin, "https://data-tools.prd.arrays.org");
-      assert.ok(RECIPE_ENDPOINTS.some((re) => re.test(u.pathname)), `unknown endpoint ${u.pathname}`);
-      assert.ok(u.search.length > 1, `${u.pathname} needs its query parameters`);
+      const contract = RECIPE_CONTRACTS[u.pathname];
+      assert.ok(contract, `unknown endpoint ${u.pathname}`);
+      const keys = [...u.searchParams.keys()];
+      for (const key of keys) {
+        assert.ok(
+          contract.required.includes(key) || contract.allowed.includes(key),
+          `${u.pathname} does not take ${key}`,
+        );
+      }
+      for (const key of contract.required) assert.ok(u.searchParams.get(key), `${u.pathname} needs ${key}`);
+      assert.equal(u.searchParams.has("start_time"), u.searchParams.has("end_time"), `${u.pathname} window`);
+      if (u.searchParams.has("start_time")) {
+        assert.ok(Number(u.searchParams.get("start_time")) < Number(u.searchParams.get("end_time")));
+      }
       seen.add(u.pathname);
     }
   }
   for (const path of [
     "/api/v1/stocks/market-news",
+    "/api/v1/stocks/tv-news",
     "/api/v1/stocks/earnings-calendar",
     "/api/v1/macro/treasury-rates",
+    "/api/v1/macro/index/real-time",
+    "/api/v1/macro/forex/historical",
   ]) {
     assert.ok(seen.has(path), `no example calls ${path}`);
   }

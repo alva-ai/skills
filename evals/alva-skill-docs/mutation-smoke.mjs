@@ -15,8 +15,8 @@ const MUTATIONS = [
   {
     id: "recipes-earnings-today-upcoming",
     file: "references/data-skills.md",
-    remove: "UTC dates, so a row dated today may already be out:",
-    replacement: "UTC dates, so a row dated today is still upcoming:",
+    remove: "scheduled slot, not a release time",
+    replacement: "release time",
     expectFailedCases: ["target.longtail-recipes"],
   },
   {

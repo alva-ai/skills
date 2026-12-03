@@ -57,7 +57,8 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     `start_time`/`end_time`); returns the requested `path` for paging.
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
     ETH, `include_partial=true`, one symbol per call, non-US kline with its
-    own interval subset and no `session`), so other parameters no longer
+    own interval subset, no `session`, and weekly/monthly bars on the
+    exchange's local calendar), so other parameters no longer
     need the endpoint doc. `limit` is capped at 10,000 and intraday spans at 366
     days, so longer requests are split into windows cut at
     midnight ET. `include_partial=true`
@@ -68,9 +69,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     - 11 Company and market news (`market-news`, `tv-news`)
     - 12 Index, commodity and FX levels (a no-quote placeholder row with
       empty `symbol`/`date` and `price` 0 is treated as no quote)
-    - 13 Earnings dates (check `date` before calling a report upcoming; the
-      window filters whole UTC dates, so a row dated today is judged by
-      `bmo`/`amc`)
+    - 13 Earnings dates (check `date` before calling a report upcoming;
+      `bmo`/`amc` is the scheduled slot, so whether today's report is out is
+      checked against the company's release, else "not yet confirmed")
     - 14 US Treasury yield curve (dated or full daily curve; the current
       10-year yield uses recipe 12's `US10Y` → `^TNX` quote)
 - `references/search.md`: Twitter/X uses recipe 10 for `by-url` and picks
@@ -98,7 +99,7 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   successful entries, a single query still throws, and with a fixed clock
   `recent_days`, `next_days` and `current_price` produce the exact windows;
   malformed or duplicate `time_keys` fail their entry; every recipe 11–14
-  example calls a known Arrays endpoint.
+  example calls a known Arrays endpoint with parameters it accepts.
 - `target.common-recipes` needles follow the new script.
 - An X post search recipe was drafted and then dropped: it was new in this
   change, its endpoint has few Alva callers (16 in the last 30 days), and

@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2018/2018 (100.00%)
+Checks: 2019/2019 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1127/1127 checks
+66/66 cases, 1128/1128 checks
 
 ### PASS target.personal-skill-files
 
@@ -851,8 +851,11 @@ Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury
 - [x] references/data-skills.md includes q.time_keys === undefined ? ["start_time", "end_time"] : q.time_keys
 - [x] references/data-skills.md includes keys[0] === keys[1]
 - [x] references/data-skills.md includes consecutive windows cut at midnight ET
-- [x] references/data-skills.md includes a row dated today may already be out
-- [x] references/data-skills.md includes with no `time`, say that release is unconfirmed
+- [x] references/data-skills.md includes `time` is the
+scheduled slot, not a release time
+- [x] references/data-skills.md includes when none is found, say it is not yet
+confirmed
+- [x] references/data-skills.md includes weekly and monthly bars follow the exchange's local calendar
 - [x] references/data-skills.md includes time_keys must be two parameter names
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
@@ -907,8 +910,7 @@ content.
 - [x] references/data-skills.md includes `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`
 - [x] references/data-skills.md includes do not also read `list`, `summary`
 or that endpoint's doc
-- [x] references/data-skills.md includes `NEEDS_CLARIFICATION`: restate the query with the instrument, measure and
-  window
+- [x] references/data-skills.md includes if that also returns `NEEDS_CLARIFICATION`, use the catalog below
 - [x] references/data-skills.md includes confirm with `alva data-skills list` before
   saying Arrays lacks the data
 - [x] references/data-skills.md includes Any other error, or
