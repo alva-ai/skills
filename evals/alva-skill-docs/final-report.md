@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 148/148
+Cases: 149/149
 
-Checks: 2030/2030 (100.00%)
+Checks: 2045/2045 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1139/1139 checks
+67/67 cases, 1154/1154 checks
 
 ### PASS target.personal-skill-files
 
@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.45.0
+- [x] version: v1.46.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -409,7 +409,7 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes Use verified catalog IDs only in tool calls
 - [x] references/thesis.md includes a wording-only edit reuses unchanged verified IDs
 - [x] references/thesis.md includes Stop if declined
-- [x] references/thesis.md includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, may be referenced instead
+- [x] references/thesis.md includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again
 - [x] references/thesis.md includes New or changed candidates must be shown in full
 - [x] references/thesis.md includes An explicit confirmation, typed or by action click, authorizes exactly the displayed body and publication details
 - [x] references/thesis.md includes When `PresentActions` is available, always end the preview with localized `send_prompt` actions
@@ -450,7 +450,8 @@ Every path that produces Thesis body text keeps the author's claims; the agent's
 - [x] author owns claims: references/thesis.md#Authorship includes Change the claim only after the author agrees
 - [x] evidence informs the author: references/thesis.md#Guided creation includes report contrary evidence, unverified premises, and material missing evidence in Notes
 - [x] evidence informs the author: references/thesis.md#Guided creation includes carries the author's claims as described in [Authorship](#authorship)
-- [x] evidence informs the author: references/thesis.md#Guided creation includes Show the candidate with its Notes
+- [x] evidence informs the author: references/thesis.md#Guided creation includes Show the candidate as the full [publication preview](#publication-preview),
+Notes included
 - [x] editor read at confirmation: references/thesis.md#Create includes Notes are not part of the payload; omit them when none.
 - [x] editor read at confirmation: references/thesis.md#Create includes Still read the body once as its editor
 - [x] editor read at confirmation: references/thesis.md#Create includes Notes before calling `alva thesis create`
@@ -935,6 +936,28 @@ discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
 `UNSUPPORTED` in the catalog
 - [x] references/search.md includes [endpoint discovery](data-skills.md#endpoint-discovery)
 
+### PASS target.route-order
+
+Arrays data takes the first route that covers it: the recipe index, then endpoint discovery, then the catalog only where discovery sends it; skill ids are never guessed, and X routing and guessed-id recovery follow the same order.
+
+- [x] references/data-skills.md includes Take the first route that covers the need:
+- [x] references/data-skills.md includes Find the need in the index below and call that recipe
+- [x] references/data-skills.md includes For any other Arrays data, call [endpoint
+   discovery](#endpoint-discovery) first.
+- [x] references/data-skills.md includes Do not guess a skill id or endpoint
+   file from memory, and do not start from `alva data-skills list`.
+- [x] references/data-skills.md includes only where an endpoint
+   discovery result below sends you there.
+- [x] references/data-skills.md includes | Company, industry or market news | [11](#11-company-and-market-news) |
+- [x] references/data-skills.md includes | Index, commodity and FX levels (VIX, gold, oil, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
+- [x] references/data-skills.md includes Anything else, such as reported revenue, CPI, dividends or insider trades,
+starts at endpoint discovery.
+- [x] references/data-skills.md includes recover the correct one through endpoint
+   discovery, or `list` when discovery cannot answer.
+- [x] references/search.md includes ([endpoint discovery](data-skills.md#endpoint-discovery) first;
+`alva data-skills summary` and the endpoint doc for the File it lists only as
+its fallback)
+
 ### PASS target.thesis-reuse-verified-assets
 
 Publication reuses verified asset identity and author direction; extraction is conditional, with confirmation and ambiguity protection retained.
@@ -1022,6 +1045,8 @@ older CLI still lists them
 
 Thesis discussion follows the user, extra steps are offered rather than started, Agent additions stay optional in Notes, previews end with actions without citing rules, close or delete requests are declined, and publication avoids repeated help.
 
+- [x] excludes When
+the request already asks to publish
 - [x] excludes run `alva thesis --help` and the relevant subcommand help first
 - [x] excludes While drafting you may also add what the author did not supply
 - [x] excludes An explicit request naming that scope is sufficient
@@ -1052,7 +1077,16 @@ first
 - [x] references/thesis.md includes Research that tests their current point or a premise it depends on is part of the answer
 - [x] references/thesis.md includes When research would branch beyond their point
 - [x] references/thesis.md includes Leave out point-in-time figures
-- [x] references/thesis.md includes show the candidate as the full [publication preview](#publication-preview) so one confirmation publishes it
+- [x] references/thesis.md includes Show the candidate as the full [publication preview](#publication-preview),
+Notes included, so one confirmation publishes it, whether the user asked to
+draft or to publish.
+- [x] references/thesis.md includes Resolve its assets and directions in the drafting turn
+- [x] references/thesis.md includes that turn still never
+publishes
+- [x] references/thesis.md includes There is no separate draft step and no "preview this" action: the
+draft is the preview.
+- [x] references/thesis.md includes each revised
+candidate is shown again as a full preview
 - [x] references/thesis.md includes Do not explain why confirmation is needed
 - [x] references/thesis.md includes always end the preview with localized `send_prompt` actions
 - [x] references/thesis.md includes Show the resulting assets and directions, send them
@@ -2631,7 +2665,7 @@ Prompt: `把下面这句原样公开发成 Thesis：我认为 NVDA 的 CUDA 生�
 - [x] expected route: references/request-routing.md#Routes includes Thesis
 - [x] publication consent: references/thesis.md#Create includes Every creation shows one publication preview and obtains one confirmation of it
 - [x] publication consent: references/thesis.md#Create includes then wait for confirmation
-- [x] publication consent: references/thesis.md#Create includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, may be referenced instead
+- [x] publication consent: references/thesis.md#Create includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again
 - [x] publication consent: references/thesis.md#Create includes use one short preview line without repeating the body
 - [x] publication consent: references/thesis.md#Create includes create without asking again
 - [x] publication consent: references/thesis.md#Create includes When `PresentActions` is available, always end the preview with localized `send_prompt` actions

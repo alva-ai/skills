@@ -241,8 +241,9 @@ repeating a search already completed with the exposed native tool.
 ## Twitter/X
 
 Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
-documents ([endpoint discovery](data-skills.md#endpoint-discovery), or
-`alva data-skills summary` and then the endpoint doc for the File it lists),
+documents ([endpoint discovery](data-skills.md#endpoint-discovery) first;
+`alva data-skills summary` and the endpoint doc for the File it lists only as
+its fallback),
 and call through [Data Skills](data-skills.md#calling-arrays). Reuse
 documentation already read; never call an endpoint the catalog does not list.
 Recipe 10 already states the `by-url` contract; use it without reading the

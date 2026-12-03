@@ -6,13 +6,40 @@ and Twitter/X data from Arrays.
 
 ## Discovery Pipeline
 
-Use the common recipes below when they cover the request; no catalog, endpoint
-or runtime-document read is needed for those self-contained read-only calls.
+Take the first route that covers the need:
+
+1. **Recipe.** Find the need in the index below and call that recipe; no
+   catalog, endpoint or runtime-document read is needed for those
+   self-contained read-only calls.
+2. **Endpoint discovery.** For any other Arrays data, call [endpoint
+   discovery](#endpoint-discovery) first. Do not guess a skill id or endpoint
+   file from memory, and do not start from `alva data-skills list`.
+3. **Catalog.** Read `list`, `summary` or `endpoint` only where an endpoint
+   discovery result below sends you there.
+
 When a recipe covers only part of a request, call it for that part and
 discover only the endpoints the rest needs; another part needing discovery
 does not make a recipe's endpoint contract stale. Fetch independent recipe
-paths together in one run with `queries`. Otherwise fetch the current endpoint
-contract before first use and reuse applicable details already read.
+paths together in one run with `queries`. Reuse endpoint details already read.
+
+| Need | Recipe |
+| --- | --- |
+| Stock or ETF price: latest, intraday or history (US and non-US) | [1](#1-us-equity-price--history) |
+| Company name, sector, exchange, profile | [2](#2-company-identity--profile) |
+| SEC earnings-release document for a fiscal period | [3](#3-sec-earnings-release) |
+| Earnings call transcript | [4](#4-earnings-call-transcript) |
+| Web search or reading a source URL from a script | [5](#5-web-search), [6](#6-read-a-source-url) |
+| Crypto spot price or history | [7](#7-crypto-spot-price--history) |
+| Market cap, P/E and other valuation or technical metrics | [8](#8-stock-market-and-valuation-metrics) |
+| Consensus estimates, guidance, forward P/E | [9](#9-consensus-estimates-and-forward-pe) |
+| An X post by its URL | [10](#10-x-post-by-url) |
+| Company, industry or market news | [11](#11-company-and-market-news) |
+| Index, commodity and FX levels (VIX, gold, oil, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
+| Earnings report dates | [13](#13-earnings-dates) |
+| Daily US Treasury yield curve | [14](#14-us-treasury-yield-curve) |
+
+Anything else, such as reported revenue, CPI, dividends or insider trades,
+starts at endpoint discovery.
 
 ### Endpoint discovery
 
@@ -620,7 +647,8 @@ When an endpoint returns 403, 404, empty or irrelevant data, or cannot establish
 the requested data convention:
 
 1. Re-check `summary` for a semantically equivalent endpoint in the same skill.
-2. If the skill id was guessed, rerun `list` and recover the correct id.
+2. If the skill id was guessed, recover the correct one through endpoint
+   discovery, or `list` when discovery cannot answer.
 3. If the error is Pro-gated or subscription-gated, say which module is
    unavailable and offer two paths: the user upgrades or provides access, or
    supplies a data source for you to wire. Do not route around an access gate
