@@ -64,7 +64,12 @@ describe` each time; do not assume from this table. Venues currently wired:
 - **Symbols are venue-native** — pass what the venue expects: ccxt unified
   (`BTC/USDT` spot, `BTC/USDT:USDT` perp), alpaca/robinhood plain tickers
   (`AAPL`). Reads pass through, so use the venue's own symbol format.
-- `--account <trex account id>` (from `alva trading accounts`).
+- **Name the account with `--account-id <BrokerAccount ID>`** — the `id`
+  from `alva trading accounts` (`broker_account_0…`), never `--account`.
+  `describe` prints the `--account-id` form. `alva broker accounts`,
+  `--account` and an `account` member of a `--stdin` intent are refused
+  before sending (`rejected`, `invalid_args`, exit 1, naming `--account-id`):
+  fix the command, do not retry it unchanged.
 - **Paper vs live is set by the account, not a flag** — there is no `--paper`;
   the server uses the account's mode and authority-checks it.
 

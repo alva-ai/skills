@@ -1627,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.42.0",
+        "version: v1.43.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -3078,11 +3078,10 @@
         {
           "file": "references/api/trading.md",
           "includes": [
-            "`--signal` takes one signal object",
-            "only its **last** element executes",
-            "**`order`** / **`orders`**",
-            "\"date\":1735689600000",
-            "`date` is **Unix milliseconds**",
+            "takes one `/api/v2` `OrderInstruction` object (`--signal` is refused",
+            "**`ORDERS`** — explicit market orders",
+            "\"type\":\"ALLOCATE\"",
+            "A subscribed feed's signal `date` is **Unix milliseconds**",
             "**Never pass `--execute-latest`.**",
             "Default to a paper account"
           ]
@@ -3091,6 +3090,8 @@
           "file": "references/api/broker.md",
           "includes": [
             "Read the venue list and capabilities from `alva broker\ndescribe`",
+            "**Name the account with `--account-id <BrokerAccount ID>`**",
+            "never `--account`",
             "`webull`",
             "`ibkr_mcp`"
           ]
@@ -3107,7 +3108,9 @@
         "Cross-run accumulation pattern",
         "consumers don't",
         "`date` is **epoch seconds**",
-        "takes an array of signal objects"
+        "takes an array of signal objects",
+        "`--account <trex account id>`",
+        "`--signal` takes one signal object"
       ]
     },
     {
