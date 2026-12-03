@@ -1,4 +1,4 @@
-# feat(alva): long-tail data recipes and Arrays endpoint discovery (v1.44.0)
+# feat(alva): long-tail data recipes and Arrays endpoint discovery (v1.45.0)
 
 ## Why
 
@@ -117,10 +117,10 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
 
 ## Release
 
-Version v1.44.0 (v1.43.0 was released from #724 before this merged). No
+Version v1.45.0 (v1.44.0 is #725, merged first). No
 toolkit change is needed: discovery runs through `alva run`.
 
-1. GitHub Release `v1.44.0`; sdk-monorepo `alva-skill-sync -f tag=v1.44.0`.
+1. GitHub Release `v1.45.0`; sdk-monorepo `alva-skill-sync -f tag=v1.45.0`.
 2. infra-gitops `CUBESANDBOX_SKILL_RELEASE` STG, then PRD.
 3. Tell the Arrays team first: discovery adds an expected few hundred
    model calls a day to `endpoint-docs`.

@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.44.0
+- [x] version: v1.45.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
