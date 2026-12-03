@@ -13,6 +13,20 @@ const DEFAULT_SKILL_DIR = resolve(REPO_ROOT, "skills/alva");
 
 const MUTATIONS = [
   {
+    id: "discovery-403-uses-catalog",
+    file: "references/data-skills.md",
+    remove: "instead of routing",
+    replacement: "or use the catalog, rather than routing",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "recipes-non-us-weekly-recent-days",
+    file: "references/data-skills.md",
+    remove: "not `recent_days`/`next_days`, which count from the",
+    replacement: "or `recent_days`/`next_days`, which count from the",
+    expectFailedCases: ["target.longtail-recipes"],
+  },
+  {
     id: "recipes-earnings-today-upcoming",
     file: "references/data-skills.md",
     remove: "scheduled slot, not a release time",
@@ -120,8 +134,8 @@ const MUTATIONS = [
   {
     id: "discovery-error-no-fallback",
     file: "references/data-skills.md",
-    remove: "Any other error, or",
-    replacement: "Any other error: stop.",
+    remove: "- 502, 503, an unexpected response, or documents that do not fit the need:",
+    replacement: "- 502, 503, an unexpected response, or documents that do not fit the need: stop.",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {

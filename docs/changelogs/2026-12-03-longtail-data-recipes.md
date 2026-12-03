@@ -35,8 +35,9 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
     user; `NO_MATCH`/`UNSUPPORTED` are confirmed by reading the `summary` of
     each skill whose domain could hold the data before saying Arrays lacks
     it; 401 reruns `alva arrays token ensure` and retries once, and a second
-    401 is reported as an authentication failure; any other error falls back
-    to the catalog, which stays documented. The script validates the
+    401 is reported as an authentication failure; 402/403 are reported as
+    an access limit rather than routed around through the catalog; 429 waits
+    for one retry; 502/503 and malformed responses fall back to the catalog, which stays documented. The script validates the
     response, so an unparseable or empty 200, or a `MATCH` whose
     endpoints lack a non-empty `skill`/`endpoint`/`content`, belong to
     another skill, or miss their parent skill document, is an error, not a `MATCH`.
@@ -58,7 +59,8 @@ questions in 1.3–2.4 s (one X question 6 s), and returned `NO_MATCH` and
   - Recipe 1 states the full `stocks-kline` contract (intervals, `limit`,
     ETH, `include_partial=true`, one symbol per call, non-US kline with its
     own interval subset, no `session`, and weekly/monthly bars on the
-    exchange's local calendar), so other parameters no longer
+    exchange's local calendar, so their windows are explicit bounds at local
+    midnight rather than `recent_days`), so other parameters no longer
     need the endpoint doc. `limit` is capped at 10,000 and intraday spans at 366
     days, so longer requests are split into windows cut at
     midnight ET. `include_partial=true`

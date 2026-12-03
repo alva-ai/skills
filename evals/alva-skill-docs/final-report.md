@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 148/148
 
-Checks: 2019/2019 (100.00%)
+Checks: 2022/2022 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-66/66 cases, 1128/1128 checks
+66/66 cases, 1131/1131 checks
 
 ### PASS target.personal-skill-files
 
@@ -856,6 +856,8 @@ scheduled slot, not a release time
 - [x] references/data-skills.md includes when none is found, say it is not yet
 confirmed
 - [x] references/data-skills.md includes weekly and monthly bars follow the exchange's local calendar
+- [x] references/data-skills.md includes not `recent_days`/`next_days`, which count from the
+current second
 - [x] references/data-skills.md includes time_keys must be two parameter names
 - [x] references/data-skills.md includes fix the parameter it names instead of retrying unchanged
 - [x] references/data-skills.md includes include_partial=true
@@ -913,8 +915,11 @@ or that endpoint's doc
 - [x] references/data-skills.md includes if that also returns `NEEDS_CLARIFICATION`, use the catalog below
 - [x] references/data-skills.md includes confirm with `alva data-skills list` before
   saying Arrays lacks the data
-- [x] references/data-skills.md includes Any other error, or
-  documents that do not fit the need: use the catalog below.
+- [x] references/data-skills.md includes 402 or 403: an access limit on this caller, not missing data
+- [x] references/data-skills.md includes instead of routing
+  around it through the catalog
+- [x] references/data-skills.md includes 502, 503, an unexpected response, or documents that do not fit the need:
+  use the catalog below.
 - [x] references/data-skills.md includes Catalog fallback.
 - [x] references/request-routing.md includes ask [endpoint
 discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or

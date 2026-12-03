@@ -80,8 +80,13 @@ content.
   could hold it (VIX is in macro, not under its own name), then follow
   [Failure And Fallback](#failure-and-fallback).
 - 401: rerun `alva arrays token ensure`, then retry once; a second 401 is an
-  authentication failure to report, not missing data. Any other error, or
-  documents that do not fit the need: use the catalog below.
+  authentication failure to report, not missing data.
+- 402 or 403: an access limit on this caller, not missing data; report it as
+  in [Failure And Fallback](#failure-and-fallback) step 3 instead of routing
+  around it through the catalog. 429: rate limited; wait before one retry,
+  then report it.
+- 502, 503, an unexpected response, or documents that do not fit the need:
+  use the catalog below.
 
 Catalog fallback. Reuse applicable listings and summaries; refresh after an
 environment change or a contract mismatch:
@@ -227,7 +232,9 @@ intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
 `session`; its bars are split-adjusted in the local quote currency. Its
 weekly and monthly bars follow the exchange's local calendar (the June 2026
 `0700.HK` bar opens at `2026-05-31T16:00:00Z`), and a window that cuts a bar
-drops it, so start such windows at local midnight.
+drops it, so start such windows at local midnight: pass explicit
+`start_time`/`end_time`, not `recent_days`/`next_days`, which count from the
+current second.
 
 The example is historical: August 26, 2024, midnight ET to next midnight ET.
 For a current quote, use the shared call with these arguments. `current_price`

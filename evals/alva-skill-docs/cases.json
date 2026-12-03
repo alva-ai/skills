@@ -2509,6 +2509,7 @@
             "`time` is the\nscheduled slot, not a release time",
             "when none is found, say it is not yet\nconfirmed",
             "weekly and monthly bars follow the exchange's local calendar",
+            "not `recent_days`/`next_days`, which count from the\ncurrent second",
             "time_keys must be two parameter names",
             "fix the parameter it names instead of retrying unchanged",
             "include_partial=true",
@@ -2568,7 +2569,9 @@
             "do not also read `list`, `summary`\nor that endpoint's doc",
             "if that also returns `NEEDS_CLARIFICATION`, use the catalog below",
             "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
-            "Any other error, or\n  documents that do not fit the need: use the catalog below.",
+            "402 or 403: an access limit on this caller, not missing data",
+            "instead of routing\n  around it through the catalog",
+            "502, 503, an unexpected response, or documents that do not fit the need:\n  use the catalog below.",
             "Catalog fallback."
           ]
         },
