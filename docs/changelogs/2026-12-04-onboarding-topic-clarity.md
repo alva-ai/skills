@@ -11,9 +11,13 @@ consent; keep that authorship boundary.
 
 In `references/thesis.md`, Onboarding first Thesis now explains the evidenced
 relationship to the actual named assets, distinguishes the background asset
-from beneficiaries, and requires three localized presentation actions after
-analysis: Bullish, Bearish and My own view. Each directional prompt carries
-its exact assets and previously explained case. A selected direction immediately
+from beneficiaries, and requires two opposing views numbered 1 and 2 after
+analysis, each naming its investment assets and direction. Exactly two localized
+presentation actions follow: Agree with 1 and Agree with 2 (认同1/认同2 in
+Chinese). Each prompt carries the matching number, exact assets, direction and
+previously explained case. The body invites directly typed views without a third
+button. The task589 amendment is limited to the first-Thesis onboarding turn;
+ordinary Thesis creation is unchanged. A selected view immediately
 produces a draft, then the existing Publish/Change actions: typing is optional.
 No stance is adopted before selection, no research is started, and publication
 still requires the user's confirmation of the full preview. When presentation
@@ -32,9 +36,9 @@ App companion: https://github.com/alva-ai/frontend-monorepo/pull/5902
 ## 7. Outcome and evidence
 
 `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`
-passed 149 cases / 2060 checks.
+previously passed 149 cases / 2060 checks for task588; task589 is revalidated below.
 `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`
-passed all 216 mutations, including dropped stance buttons, an extra required
+previously passed all 216 mutations for task588, including dropped stance buttons, an extra required
 question, accidental headline adoption and attaching every topic ticker.
 `node --test evals/alva-skill-docs/durable-agent.test.mjs` passed 5 tests.
 
@@ -44,6 +48,14 @@ regression contract; static checks do not prove a model will call the tool.
 The own-view branch names only unambiguous assets; unclear asset identity asks
 one question rather than assuming every ticker or the background asset.
 No API, dependency, schema, migration or deployment change.
+
+Task589 adds guards for numbered viewpoints, explicit assets in each view,
+the two exact localized labels and number-to-case action mapping. The final
+amendment passed the same commands above: 149/149 cases and 2063/2063 checks,
+217/217 mutation regressions, and 5/5 Durable Agent tests. This includes the new
+numbered-view mutation and preserved third-button, asset-identity and preview
+guards. All six review passes were repeated against the complete final net diff;
+no actionable findings remain. Static policy checks do not prove live output.
 
 ## 8. Remaining work
 
