@@ -7,7 +7,7 @@ description: >-
   explicit Thesis publication or maintenance, and requested Thesis rewriting.
 metadata:
   author: alva
-  version: v1.46.1
+  version: v1.47.1
 ---
 
 # Alva
@@ -35,7 +35,7 @@ Use the tools exposed by the current runtime. In a managed Sandbox:
   files. Quote `~` paths so the gateway, not the local shell, resolves them.
 - Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following
   [jagent-runtime.md](references/jagent-runtime.md), unless using a self-contained
-  read-only [common recipe](references/data-skills.md#common-recipes). Do not assume Node.js,
+  read-only [common recipe](references/data-skills.md#common-recipes) or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume Node.js,
   shell, local files, or environment variables exist inside cloud scripts.
 - When available, channel `SpawnTask` handles heavy background work. A
   dispatched task is in progress, not a completed result.
@@ -173,7 +173,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | Remix, annotation, or an existing Playbook change | [remix-workflow.md](references/remix-workflow.md) or [annotation-edits.md](references/annotation-edits.md): preserve lineage and edit the generator |
 | Use or save a private personal method in an owner DM or Topic | [personal-skills.md](references/personal-skills.md) |
 | Remember, forget, inspect, or correct user context | [memory.md](references/memory.md): reuse supplied context, respect global/channel scope, read before writing, and honor corrections |
-| What a Thesis is, how it works after creation, or why a reminder/Today card relates to it | [Thesis product help](references/thesis-help.md): explain when asked; use existing Thesis/Signal reads and the notification's exact context for personal facts; no proactive introduction or resource changes |
+| What a Thesis is, how it works after creation, or why a reminder/Today card relates to it | [Thesis product help](references/thesis.md#explaining-thesis-and-notifications): explain when asked; use existing Thesis/Signal reads and the notification's exact context for personal facts; no proactive introduction or resource changes |
 | What can Alva do, or does it support a capability? | [request-routing.md](references/request-routing.md): capability help and current-catalog verification |
 
 ## Capabilities on Demand
@@ -199,7 +199,7 @@ Before first using runtime, ALFS, Feed, Automation, Playbook HTML, chart, or
 cron capabilities, read the corresponding section of
 [operational-pitfalls.md](references/operational-pitfalls.md) and reuse it for
 subsequent steps while applicable. Self-contained read-only common recipes need
-no extra runtime or pitfalls read; transformations, feeds and persistent scripts do.
+no extra runtime or pitfalls read, nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays); transformations, feeds and persistent scripts do.
 
 ## Completion Criteria
 

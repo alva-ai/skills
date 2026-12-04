@@ -101,7 +101,8 @@ content.
 
 - `MATCH`: `endpoints[].content` is the current endpoint contract (the
   `endpoint` value is `<skill>/<file>`) and `skills[].content` the shared rules
-  of each skill. Write the call from them; do not also read `list`, `summary`
+  of each skill. Write the call from them with the
+  [Calling Arrays](#calling-arrays) script; do not also read `list`, `summary`
   or that endpoint's doc. When a needed sibling endpoint was not returned, read
   that skill's `summary`.
 - `NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the
@@ -147,19 +148,68 @@ Rules:
 
 ## Calling Arrays
 
-Use `Authorization: Bearer <ARRAYS_JWT>`. In runtime code:
+Use `Authorization: Bearer <ARRAYS_JWT>`. Do not use `X-API-Key`.
 
-```javascript
-const http = require("net/http");
-const secret = require("secret-manager");
-const jwt = secret.loadPlaintext("ARRAYS_JWT");
-const resp = await http.fetch(url, {
-  headers: { Authorization: "Bearer " + jwt },
-});
+One read-only GET to an endpoint found through endpoint discovery or the
+catalog uses this script. Set `path` and `params` from the endpoint document,
+change only the final `return`, and run it; it needs no
+[jagent-runtime.md](jagent-runtime.md) or
+[operational-pitfalls.md](operational-pitfalls.md) read:
+
+```bash
+alva run --code '(async () => {
+  const http = require("net/http");
+  const path = "/api/v1/stocks/dividends"; // from the endpoint document
+  const params = {
+    symbol: "AAPL",
+    time_type: "PAYMENT_DATE",
+    start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
+    end_time: Math.floor(Date.now() / 1000) + 180 * 86400
+  };
+  const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
+  if (!jwt) throw new Error("ARRAYS_JWT unavailable");
+  const qs = Object.keys(params)
+    .filter((k) => params[k] !== undefined && params[k] !== null)
+    .flatMap((k) => [].concat(params[k]).map((v) => encodeURIComponent(k) + "=" + encodeURIComponent(String(v))))
+    .join("&");
+  const sep = path.includes("?") ? "&" : "?";
+  const r = await http.fetch("https://data-tools.prd.arrays.org" + path + (qs ? sep + qs : ""), {
+    headers: { Authorization: "Bearer " + jwt }
+  });
+  let body;
+  try { body = r.json(); } catch (e) { body = undefined; }
+  if (!r.ok) {
+    const detail = body && (body.error || body.message);
+    throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
+  }
+  if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
+  // Keep the count and the endpoint pagination so a cut list or a first page is never read as complete.
+  return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) }; // only the rows and fields the answer needs
+})();'
 ```
 
-If a call returns 401, rerun `alva arrays token ensure`. Do not use
-`X-API-Key`.
+- Write time parameters inside `params`, as above, with `Date.parse` or
+  `Date.now()`; do not compute them in a separate step. Apply the timezone rule
+  the endpoint document names, if any.
+- An array value repeats its key (`content_type=original&content_type=reply`);
+  when the document asks for one comma-separated value, pass a string.
+- The exemption covers this read-only GET only. A POST endpoint follows its
+  own document: its fields go in the JSON body, not the query, and one that
+  creates, changes or bills something is not a read-only call.
+- Errors from this data call: on 401 rerun `alva arrays token ensure` and
+  retry once, and report a second 401 as an authentication failure; on 400 fix the field it names; on 429 wait before one retry;
+  on 502, 503 or no response retry once, then report the outage. 403, 404,
+  an empty result or an unexpected shape go to
+  [Failure And Fallback](#failure-and-fallback). The Endpoint discovery status
+  rules apply to the discovery call only.
+- `count` covers this response only. When `pagination` shows another page and
+  the answer needs the whole window, fetching the rest is a paginated script
+  (next bullet); otherwise say the list is the first page.
+- Saving results, feeds, schedules, charts, or computation beyond picking
+  rows and fields from the response use the runtime documents and the matching
+  pitfalls section first, as do paginated or multi-step scripts and other
+  runtime modules. The script sends `ARRAYS_JWT` only to
+  `data-tools.prd.arrays.org`; never reuse it for another host.
 
 ## Common recipes
 

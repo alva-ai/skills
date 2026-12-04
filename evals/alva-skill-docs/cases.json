@@ -1627,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.46.1",
+        "version: v1.47.1",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -2600,6 +2600,40 @@
       ],
       "excludes": [
         "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.discovered-call",
+      "group": "target",
+      "target": "corpus",
+      "description": "A single read-only call to an endpoint from discovery or the catalog uses the Calling Arrays script with in-script times and needs no runtime or pitfalls read; other runtime work still reads them.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume",
+            "nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays);"
+          ]
+        },
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "Write the call from them with the\n  [Calling Arrays](#calling-arrays) script;",
+            "One read-only GET to an endpoint found through endpoint discovery or the\ncatalog uses this script.",
+            "it needs no\n[jagent-runtime.md](jagent-runtime.md) or\n[operational-pitfalls.md](operational-pitfalls.md) read:",
+            "start_time: Math.floor(Date.parse(\"2026-06-01T00:00:00Z\") / 1000),",
+            "do not compute them in a separate step.",
+            "its fields go in the JSON body, not the query",
+            "- Saving results, feeds, schedules, charts, or computation beyond picking\n  rows and fields from the response use the runtime documents and the matching\n  pitfalls section first,",
+            "The exemption covers this read-only GET only.",
+            "The script sends `ARRAYS_JWT` only to\n  `data-tools.prd.arrays.org`; never reuse it for another host.",
+            "paginated or multi-step scripts and other\n  runtime modules",
+            "return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) };",
+            "When `pagination` shows another page and\n  the answer needs the whole window, fetching the rest is a paginated script",
+            "An array value repeats its key",
+            "The Endpoint discovery status\n  rules apply to the discovery call only."
+          ]
+        }
       ]
     },
     {
