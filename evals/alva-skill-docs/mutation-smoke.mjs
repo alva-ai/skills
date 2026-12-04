@@ -614,6 +614,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.platform-errors"],
   },
   {
+    id: "limited-key-worked-around",
+    file: "references/api/error-responses.md",
+    remove: "not retry, and do not work around it with another command, direct HTTP or",
+    replacement: "retry it, or work around it with another command, direct HTTP or",
+    expectFailedCases: ["target.limited-api-keys"],
+  },
+  {
+    id: "bootstrap-limited-key-runs-scripts",
+    file: "BOOTSTRAP.md",
+    remove: "routine only reads, and no limited key can run scripts or deploy",
+    replacement: "routine only reads, and a limited key can still run scripts or deploy",
+    expectFailedCases: ["target.limited-api-keys"],
+  },
+  {
     id: "cli-v2-thesis-page-cursor",
     file: "references/thesis.md",
     remove: "pass `nextPageToken` to `--cursor` unchanged",

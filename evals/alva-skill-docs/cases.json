@@ -2186,6 +2186,54 @@
       ]
     },
     {
+      "id": "target.limited-api-keys",
+      "group": "target",
+      "target": "corpus",
+      "description": "A 403 from a key the user limited to chosen permissions is reported with the CLI's sign-in hint, never retried or worked around; runs and automations need a full-access key; BOOTSTRAP offers a limited sign-in only on request.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "Credits, platform errors (including keys limited to chosen permissions), and confirmed feedback"
+          ]
+        },
+        {
+          "file": "references/api/error-responses.md",
+          "includes": [
+            "## Keys limited to chosen permissions",
+            "- `INSUFFICIENT_PERMISSION` naming `requiredPermission`: the key lacks it.",
+            "- `API_KEY_SCOPE_DENIED` (as `code` or `reason`): the command does not accept",
+            "The user chose that limit; it is not an Alva issue to report as feedback.",
+            "not retry, and do not work around it with another command, direct HTTP or",
+            "Tell the user which permission is missing, or that the command",
+            "`hint`; it keeps the profile and endpoint.",
+            "holds `agent:invoke`, `automation:write` or `trading_limits:write`, so",
+            "`alva run`, `alva functions invoke`, and creating or changing deploys,",
+            "In its last 7 days every command prints a renewal command;"
+          ]
+        },
+        {
+          "file": "references/preflight.md",
+          "includes": [
+            "`API_KEY_SCOPE_DENIED`, here or on any later command, means the user limited",
+            "this key to chosen permissions: do not retry or work around it, and do not",
+            "sign in again unless the user asks; follow",
+            "[Keys limited to chosen permissions](api/error-responses.md#keys-limited-to-chosen-permissions)",
+            "- `_meta.key`: present for a key limited to chosen `permissions` or with an"
+          ]
+        },
+        {
+          "file": "BOOTSTRAP.md",
+          "includes": [
+            "- The user asks for a limited or read-only connection → add `--read-only` (or",
+            "`alva auth login --agent \"<your product name>\" --read-only`",
+            "routine only reads, and no limited key can run scripts or deploy",
+            "or `API_KEY_SCOPE_DENIED` is that limit"
+          ]
+        }
+      ]
+    },
+    {
       "id": "target.cli-v2-shapes",
       "group": "target",
       "target": "corpus",

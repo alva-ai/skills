@@ -51,3 +51,30 @@ them. `INSUFFICIENT_PERMISSION` does not change on retry: a sandbox run's
 credential or a runtime key never holds `trading_limits:write`, so raising or
 lifting a trading risk limit must be done by the user in Alva. Report it
 instead of retrying.
+
+## Keys limited to chosen permissions
+
+A user can limit a key to chosen permissions: `alva auth login --read-only`,
+`alva auth login --permissions <a,b>`, or a key made that way in Alva's
+Settings. `alva whoami` shows a signed-in key's limits in `_meta.key`.
+Outside a managed Sandbox, these 403s mean the user's key is limited:
+
+- `INSUFFICIENT_PERMISSION` naming `requiredPermission`: the key lacks it.
+- `API_KEY_SCOPE_DENIED` (as `code` or `reason`): the command does not accept
+  limited keys yet.
+
+The user chose that limit; it is not an Alva issue to report as feedback. Do
+not retry, and do not work around it with another command, direct HTTP or
+another key. Tell the user which permission is missing, or that the command
+needs a full-access key, and give them the sign-in command the CLI printed in
+`hint`; it keeps the profile and endpoint. Without a `hint`, that command is
+`alva auth login --permissions` with the key's permissions plus the missing
+one, or `alva auth login` alone for a full-access key. A limited key never
+holds `agent:invoke`, `automation:write` or `trading_limits:write`, so
+`alva run`, `alva functions invoke`, and creating or changing deploys,
+automations, schedules or alerts need a full-access key: `alva auth login`
+without `--read-only` or `--permissions`.
+
+A limited key expires, after 90 days unless the user chose another lifetime
+(at most 365 days). In its last 7 days every command prints a renewal command;
+pass it on to the user.
