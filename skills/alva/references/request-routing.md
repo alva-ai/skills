@@ -162,10 +162,6 @@ If Automation clears this bar or is already requested, apply [Preferred Automati
 
 ## Capability Help
 
-For Thesis lifecycle, research status, or the connection to a specific reminder
-or Today card, follow [Thesis product help](thesis.md#explaining-thesis-and-notifications). Stable product
-explanations need no account lookup; personal claims require actual records.
-
 When the user asks who Alva is, what Alva can do, how to use Alva, or asks for
 starter prompts, answer from the capabilities in SKILL.md rather than implementation
 internals. Use user-facing groups such as Ask market questions, Discuss/publish

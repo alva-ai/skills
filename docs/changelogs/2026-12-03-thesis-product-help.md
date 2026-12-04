@@ -1,21 +1,23 @@
-# Explain Thesis and its notifications when asked
+# Thesis notification facts and retained context
 
 ## 1–3. Context, behavior and design
 
-Primary design: Backend `docs/changelogs/2026-12-03-thesis-help-context.md` (related PR to be linked). Alan approved on-demand Thesis lifecycle explanation using actual user evidence and minimal notification source linkage; he explicitly rejected proactive introductions after creation. Reuse existing Thesis commands and ALFS reads. A general product question needs no personal read; a personal question needs actual state, and a past notification needs its frozen context rather than today's follows.
+Primary design: Backend `docs/changelogs/2026-12-03-thesis-help-context.md`, [PR4138](https://github.com/alva-ai/alva-backend/pull/4138). Existing `references/thesis.md` already covers Thesis definition, publication, managed research, Signals, watchpoints, returns, maintenance, permissions and consent. Alan originally approved on-demand explanations and minimal notification linkage, rejected unsolicited introductions, then clarified on Dec4 that this Skill change should add only missing facts in the existing reference, leaving answer synthesis to the model.
+
+The original separate help reference was consolidated into `thesis.md`, then its duplicate explanations and answer procedures were removed after a complete read. The final addition is a factual subsection under Thesis tracking: the relation between research, reminders and Today, plus the existing notification view and its optional run-context fields. No independent help route or reference remains.
 
 ## 4–6. Implementation, verification and decisions
 
-Add a discoverable route and a section in the existing `references/thesis.md` for product explanation, live Thesis/research/Signal/version/watchpoint reads, and optional Backend alerts.json context pointers. Keep missing/legacy context explicit; never fabricate ranking reasons, follow relationships, automatic edits or phone delivery. Do not mutate user resources to explain them. Existing documentation eval and relative-link verification; no E2E/paid model evaluation requested. Backend deploy precedes full pointer availability; fallback to supplied content and existing facts remains safe.
+Retain existing Thesis instructions and routes unchanged. Add `Notifications and Today` under `Thesis tracking`, covering nonexclusive content sources, notification records, owner-scoped optional `context`, Today/Immediate material locations and fields, and retention/selection/delivery limits. Backend deploy supplies the optional mapping. Reuse existing ALFS reads; no new command, account scan, write or generated answer.
+
+Keep the Skill version and pinned assertion at v1.47.1 after additive sync of main's v1.46.0 and v1.47.0 releases. Verification uses the existing doc eval, durable-agent/recipe tests, mutation smoke, relative-link check, diff check and secret scan. No Makefile/lint target exists. E2E Required: no; no paid model evaluation requested.
 
 ## 7. Outcome and evidence
 
-Implemented the requested explanation route within `references/thesis.md`; the initially separate `thesis-help.md` was consolidated there on Dec4 at Alan’s request. Reused existing commands rather than duplicating APIs. Personal answers use actual Thesis/version/evidence and exact owner notification context. Missing context, mutable files, incomplete selection reasons and phone-delivery uncertainty are explicit. No unsolicited creation introduction or user-resource mutations.
+Compared the complete reference against every proposed addition. Removed repeated definitions, research/Signal/watchpoint reads, version/pagination/status explanations, consent guidance, sample answers and answer workflows. The only product-document addition is the 32-line factual subsection; existing routes are unchanged. Version metadata and its existing assertion remain aligned.
 
-Verification: `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva` PASS after Dec4 main sync (150 cases, 2070 structural checks); `node --test evals/alva-skill-docs/durable-agent.test.mjs evals/alva-skill-docs/recipe-scripts.test.mjs` PASS (21 tests); `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva` PASS after Dec4 sync (222/222 mutations); 149 local Markdown links/anchors checked after main sync; `git diff --check` PASS. Initial publication advanced v1.45.0 → v1.45.1. On Dec4, first sync with main’s Arrays route-order release v1.46.0 advanced this change to v1.46.1. Main then advanced to v1.47.0 (discovered-endpoint call script) during validation; a second sync retains both upstream releases and advances this change to v1.47.1 with the pinned-version case aligned. No Makefile/lint target in this repository; no invented linter. Six main-agent net-diff review passes completed with no unresolved finding. E2E Required: no.
-
-Merge Backend first for exact context availability; existing content/current-fact fallback tolerates older responses. Related PR links are recorded in the PR descriptions.
+Final reduced-tree verification: `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva` PASS (150 cases, 2070 structural checks); `node --test evals/alva-skill-docs/durable-agent.test.mjs evals/alva-skill-docs/recipe-scripts.test.mjs` PASS (21 tests); `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva` PASS (222/222 mutations). 144 local Markdown links/anchors, `git diff --check`, and staged/range/PR-body secret scans passed. Six main-agent complete net-diff review passes found no unresolved issue. No migration or deployment change.
 
 ## 8. Remaining work
 
-No release authorized. Prompt behavior is documented and structurally checked; not measured with live model calls.
+Finish current-head publication checks. Static checks do not measure model answer quality. Notification material can be absent or mutable, and Today does not retain every ranking reason. No release authorized.
