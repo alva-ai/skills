@@ -166,7 +166,7 @@
           "file": "references/search.md",
           "includes": [
             "Use the runtime's exposed web search tool for open-web research",
-            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
+            "choose the route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
             "never call an endpoint the catalog does not list",
             "when the catalog lists a live-search endpoint, use it per its current contract",
             "follow its cursor only when more evidence is needed",
@@ -1627,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.45.0",
+        "version: v1.46.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -2461,6 +2461,8 @@
           "includes": [
             "## Common recipes",
             "https://data-tools.prd.arrays.org",
+            "`*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are\nminor units, so divide by 100",
+            "symbol=AVGO\",\"recent_days\":1,\"next_days\":30",
             "never a source-page URL",
             "if (!r.ok)",
             "Array.isArray(body.data)",
@@ -2598,6 +2600,41 @@
       ],
       "excludes": [
         "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.route-order",
+      "group": "target",
+      "target": "corpus",
+      "description": "Arrays data takes the first route that covers it: the recipe index, then endpoint discovery, then the catalog only where discovery sends it; skill ids are never guessed, and X routing and guessed-id recovery follow the same order.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "Take the first route that covers the need:",
+            "Find the need in the index below and call that recipe",
+            "For any other Arrays data, call [endpoint\n   discovery](#endpoint-discovery) first.",
+            "Do not guess a skill id or endpoint\n   file from memory, and do not start from `alva data-skills list`.",
+            "only where an endpoint discovery result below sends you there. After a call\n   fails, follow [Failure And Fallback](#failure-and-fallback).",
+            "| Company, industry or market news | [11](#11-company-and-market-news) |",
+            "| Index, commodity-futures and FX levels (VIX, gold and oil futures, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |",
+            "| Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |",
+            "| US-listed stock market cap, P/E and other valuation or technical metrics (ETFs: technical only) | [8](#8-stock-market-and-valuation-metrics) |",
+            "| US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |",
+            "A row covers only the market, venue, price basis and window it names; state\nthat basis in the answer",
+            "a plain gold price from recipe 12 is the futures\nprice",
+            "a basis the user explicitly asks\nfor that the recipe's contract does not provide, such as Coinbase BTC/USD or\nspot gold.",
+            "| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |",
+            "recover the correct one through endpoint\n   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)\n   sends you to the catalog."
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "A known post URL goes straight to\n[recipe 10](data-skills.md#10-x-post-by-url).",
+            "([endpoint discovery](data-skills.md#endpoint-discovery) first;\n`alva data-skills summary` and the endpoint doc for the File it lists only as\nits fallback)"
+          ]
+        }
       ]
     },
     {
