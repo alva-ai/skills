@@ -266,7 +266,10 @@ leave the flag off for backtests and indicators. `data` is newest first; `price_
 with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
 `symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
 intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
-`session`; its bars are split-adjusted in the local quote currency. Its
+`session`; its bars are split-adjusted in the local quote currency. Read each
+bar's `quote_currency`: `*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are
+minor units, so divide by 100 for GBP, ILS or ZAR before quoting or converting
+the price. Its
 weekly and monthly bars follow the exchange's local calendar (the June 2026
 `0700.HK` bar opens at `2026-05-31T16:00:00Z`), and a window that cuts a bar
 drops it. Put both ends on local period boundaries: from local midnight at the
@@ -512,7 +515,7 @@ statements; consensus is recipe 9). US listings, 2025-01-01 to about 30 days
 ahead.
 
 ```json
-{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","recent_days":1,"next_days":7}]}
+{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","recent_days":1,"next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","recent_days":1,"next_days":7}]}
 ```
 
 The window filters whole UTC dates, and on a US evening the current UTC date

@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 149/149
 
-Checks: 2052/2052 (100.00%)
+Checks: 2054/2054 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-67/67 cases, 1161/1161 checks
+67/67 cases, 1163/1163 checks
 
 ### PASS target.personal-skill-files
 
@@ -817,6 +817,9 @@ Six read-only recipes remove rediscovery while preserving credentials, source co
 - [x] SKILL.md includes Self-contained read-only common recipes need no extra runtime or pitfalls read
 - [x] references/data-skills.md includes ## Common recipes
 - [x] references/data-skills.md includes https://data-tools.prd.arrays.org
+- [x] references/data-skills.md includes `*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are
+minor units, so divide by 100
+- [x] references/data-skills.md includes symbol=AVGO","recent_days":1,"next_days":30
 - [x] references/data-skills.md includes never a source-page URL
 - [x] references/data-skills.md includes if (!r.ok)
 - [x] references/data-skills.md includes Array.isArray(body.data)

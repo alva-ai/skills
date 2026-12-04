@@ -2461,6 +2461,8 @@
           "includes": [
             "## Common recipes",
             "https://data-tools.prd.arrays.org",
+            "`*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are\nminor units, so divide by 100",
+            "symbol=AVGO\",\"recent_days\":1,\"next_days\":30",
             "never a source-page URL",
             "if (!r.ok)",
             "Array.isArray(body.data)",

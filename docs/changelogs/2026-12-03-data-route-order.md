@@ -47,12 +47,18 @@ are spread over 500 lines.
   discovery first, with the
   `summary` → endpoint doc path only as its fallback.
 
+- Recipe 1, non-US kline: read each bar's `quote_currency`; `*.L` (GBp),
+  `*.TA` (ILA) and `*.JO` (ZAc) are minor units, divide by 100 (the Arrays
+  endpoint doc's first warning; without it 72.5 GBp is quoted as £72.50).
+- Recipe 13: the AVGO example adds `"recent_days":1`, matching the rule below
+  it, so a report after today's US close is not filtered out on a US evening.
+
 ## Evals
 
 - New case `target.route-order`; six mutations (catalog-first wording, a
   dropped index row, the basis rule removed, X catalog as an equal choice, an
   X post URL sent through discovery, guessed id back to `list`) each fail it.
-- Doc eval 149/149 (2052/2052 checks); mutation smoke 210/210; recipe script
+- Doc eval 149/149 (2054/2054 checks); mutation smoke 212/212; recipe script
   tests 11/11.
 
 ## Release

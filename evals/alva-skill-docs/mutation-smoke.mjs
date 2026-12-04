@@ -216,6 +216,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.route-order"],
   },
   {
+    id: "recipe-non-us-minor-units",
+    file: "references/data-skills.md",
+    remove: " Read each\nbar's `quote_currency`: `*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are\nminor units, so divide by 100 for GBP, ILS or ZAR before quoting or converting\nthe price.",
+    replacement: "",
+    expectFailedCases: ["target.common-recipes"],
+  },
+  {
+    id: "recipe-earnings-avgo-no-recent-day",
+    file: "references/data-skills.md",
+    remove: "symbol=AVGO\",\"recent_days\":1,\"next_days\":30",
+    replacement: "symbol=AVGO\",\"next_days\":30",
+    expectFailedCases: ["target.common-recipes"],
+  },
+  {
     id: "route-order-guessed-id-lists",
     file: "references/data-skills.md",
     remove: "recover the correct one through endpoint\n   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)\n   sends you to the catalog.",
