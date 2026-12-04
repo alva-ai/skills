@@ -21,8 +21,10 @@ calling a discovered endpoint, only a four-line fragment.
   read; saving results, feeds, schedules, charts or further computation still
   read them first.
   The script repeats the key for an array value, drops empty values, joins
-  onto a path that already has a query, and returns `{ count, rows }` so a
-  cut list is not read as complete.
+  onto a path that already has a query, and returns
+  `{ count, pagination, rows }` so a cut list or a first page is not read as
+  complete; when more pages exist and the answer needs them, fetching the rest
+  is a paginated script.
 - The exemption covers that read-only GET only: a POST follows its own
   document (fields in the JSON body; one that creates, changes or bills is not
   a read-only call); paginated or multi-step scripts and other runtime modules
@@ -38,11 +40,12 @@ calling a discovered endpoint, only a four-line fragment.
 
 ## Evals
 
-- New case `target.discovered-call`; eight mutations (runtime read required
+- New case `target.discovered-call`; ten mutations (runtime read required
   again, `SKILL.md` exemption dropped, `MATCH` no longer pointing at the
   script, times computed in a separate step, feeds exempted, POST exempted,
-  discovery status rules reused for data calls, JWT host limit dropped) each
-  fail it. Doc eval 150/150, mutation smoke 220/220, recipe script tests 15/15.
+  discovery status rules reused for data calls, JWT host limit dropped,
+  pagination dropped, first page taken as complete) each fail it. Doc eval
+  150/150, mutation smoke 222/222, recipe script tests 16/16.
 - `recipe-scripts.test.mjs` runs the new script against the fake runtime (URL,
   query parameters, in-script times, auth header, 400/502/bad-shape errors);
   the script extractor no longer needs a trailing `--args`.

@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 150/150
 
-Checks: 2069/2069 (100.00%)
+Checks: 2070/2070 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-68/68 cases, 1178/1178 checks
+68/68 cases, 1179/1179 checks
 
 ### PASS target.personal-skill-files
 
@@ -963,7 +963,9 @@ catalog uses this script.
   `data-tools.prd.arrays.org`; never reuse it for another host.
 - [x] references/data-skills.md includes paginated or multi-step scripts and other
   runtime modules
-- [x] references/data-skills.md includes return { count: body.data.length, rows: body.data.slice(0, 20) };
+- [x] references/data-skills.md includes return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) };
+- [x] references/data-skills.md includes When `pagination` shows another page and
+  the answer needs the whole window, fetching the rest is a paginated script
 - [x] references/data-skills.md includes An array value repeats its key
 - [x] references/data-skills.md includes The Endpoint discovery status
   rules apply to the discovery call only.

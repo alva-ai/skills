@@ -183,8 +183,8 @@ alva run --code '(async () => {
     throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
   }
   if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
-  // Keep the count so a cut list is never read as complete.
-  return { count: body.data.length, rows: body.data.slice(0, 20) }; // only the rows and fields the answer needs
+  // Keep the count and the endpoint pagination so a cut list or a first page is never read as complete.
+  return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) }; // only the rows and fields the answer needs
 })();'
 ```
 
@@ -202,6 +202,9 @@ alva run --code '(async () => {
   an empty result or an unexpected shape go to
   [Failure And Fallback](#failure-and-fallback). The Endpoint discovery status
   rules apply to the discovery call only.
+- `count` covers this response only. When `pagination` shows another page and
+  the answer needs the whole window, fetching the rest is a paginated script
+  (next bullet); otherwise say the list is the first page.
 - Saving results, feeds, schedules, charts, or computation beyond picking
   rows and fields from the response use the runtime documents and the matching
   pitfalls section first, as do paginated or multi-step scripts and other

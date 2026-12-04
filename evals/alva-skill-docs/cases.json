@@ -2628,7 +2628,8 @@
             "The exemption covers this read-only GET only.",
             "The script sends `ARRAYS_JWT` only to\n  `data-tools.prd.arrays.org`; never reuse it for another host.",
             "paginated or multi-step scripts and other\n  runtime modules",
-            "return { count: body.data.length, rows: body.data.slice(0, 20) };",
+            "return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) };",
+            "When `pagination` shows another page and\n  the answer needs the whole window, fetching the rest is a paginated script",
             "An array value repeats its key",
             "The Endpoint discovery status\n  rules apply to the discovery call only."
           ]

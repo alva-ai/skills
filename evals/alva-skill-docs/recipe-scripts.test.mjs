@@ -326,6 +326,15 @@ test("Arrays call script sends the documented GET and returns the data rows", as
   assert.equal(calls[0].init.method, undefined);
 });
 
+test("Arrays call script passes the endpoint's pagination through", async () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({ id: i }));
+  const more = { has_more: true, next_cursor: "c2" };
+  const page = await run(arraysCall, {}, () => response(200, { success: true, data: rows, pagination: more })).result;
+  assert.deepEqual(page.pagination, more);
+  const last = await run(arraysCall, {}, () => response(200, { success: true, data: rows, pagination: { has_more: false } })).result;
+  assert.deepEqual(last.pagination, { has_more: false });
+});
+
 test("Arrays call script reports the status and detail of a failed call", async () => {
   const { result } = run(arraysCall, {}, () =>
     response(400, { code: "VALIDATION_ERROR", message: "Parameter validation failed" }),

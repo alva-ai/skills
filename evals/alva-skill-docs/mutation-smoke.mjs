@@ -230,6 +230,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.common-recipes"],
   },
   {
+    id: "discovered-call-drops-pagination",
+    file: "references/data-skills.md",
+    remove: "count: body.data.length, pagination: body.pagination, rows:",
+    replacement: "count: body.data.length, rows:",
+    expectFailedCases: ["target.discovered-call"],
+  },
+  {
+    id: "discovered-call-first-page-complete",
+    file: "references/data-skills.md",
+    remove: "When `pagination` shows another page and\n  the answer needs the whole window, fetching the rest is a paginated script",
+    replacement: "The first page answers the request",
+    expectFailedCases: ["target.discovered-call"],
+  },
+  {
     id: "discovered-call-reads-runtime",
     file: "references/data-skills.md",
     remove: "it needs no\n[jagent-runtime.md](jagent-runtime.md) or\n[operational-pitfalls.md](operational-pitfalls.md) read:",
