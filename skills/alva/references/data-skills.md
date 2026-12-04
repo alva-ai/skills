@@ -101,7 +101,8 @@ content.
 
 - `MATCH`: `endpoints[].content` is the current endpoint contract (the
   `endpoint` value is `<skill>/<file>`) and `skills[].content` the shared rules
-  of each skill. Write the call from them; do not also read `list`, `summary`
+  of each skill. Write the call from them with the
+  [Calling Arrays](#calling-arrays) script; do not also read `list`, `summary`
   or that endpoint's doc. When a needed sibling endpoint was not returned, read
   that skill's `summary`.
 - `NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the
@@ -147,19 +148,55 @@ Rules:
 
 ## Calling Arrays
 
-Use `Authorization: Bearer <ARRAYS_JWT>`. In runtime code:
+Use `Authorization: Bearer <ARRAYS_JWT>`. Do not use `X-API-Key`.
 
-```javascript
-const http = require("net/http");
-const secret = require("secret-manager");
-const jwt = secret.loadPlaintext("ARRAYS_JWT");
-const resp = await http.fetch(url, {
-  headers: { Authorization: "Bearer " + jwt },
-});
+One read-only GET to an endpoint found through endpoint discovery or the
+catalog uses this script. Set `path` and `params` from the endpoint document,
+change only the final `return`, and run it; it needs no
+[jagent-runtime.md](jagent-runtime.md) or
+[operational-pitfalls.md](operational-pitfalls.md) read:
+
+```bash
+alva run --code '(async () => {
+  const http = require("net/http");
+  const path = "/api/v1/stocks/dividends"; // from the endpoint document
+  const params = {
+    symbol: "AAPL",
+    time_type: "PAYMENT_DATE",
+    start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
+    end_time: Math.floor(Date.now() / 1000) + 180 * 86400
+  };
+  const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
+  if (!jwt) throw new Error("ARRAYS_JWT unavailable");
+  const qs = Object.keys(params)
+    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(String(params[k])))
+    .join("&");
+  const r = await http.fetch("https://data-tools.prd.arrays.org" + path + (qs ? "?" + qs : ""), {
+    headers: { Authorization: "Bearer " + jwt }
+  });
+  let body;
+  try { body = r.json(); } catch (e) { body = undefined; }
+  if (!r.ok) {
+    const detail = body && (body.error || body.message);
+    throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
+  }
+  if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
+  return body.data.slice(0, 20); // only the rows and fields the answer needs
+})();'
 ```
 
-If a call returns 401, rerun `alva arrays token ensure`. Do not use
-`X-API-Key`.
+- Write time parameters inside `params`, as above, with `Date.parse` or
+  `Date.now()`; do not compute them in a separate step. Apply the timezone rule
+  the endpoint document names, if any.
+- A POST endpoint adds `method: "POST"`, a `Content-Type: application/json`
+  header and a JSON `body`, as in the endpoint discovery script.
+- If a call returns 401, rerun `alva arrays token ensure` and retry once. For
+  other errors follow the status rules under
+  [Endpoint discovery](#endpoint-discovery) and
+  [Failure And Fallback](#failure-and-fallback).
+- Saving results, feeds, schedules, charts, or computation beyond picking
+  rows and fields from the response use the runtime documents and the matching
+  pitfalls section first.
 
 ## Common recipes
 

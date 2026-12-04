@@ -7,7 +7,7 @@ description: >-
   explicit Thesis publication or maintenance, and requested Thesis rewriting.
 metadata:
   author: alva
-  version: v1.46.0
+  version: v1.47.0
 ---
 
 # Alva
@@ -36,7 +36,7 @@ Use the tools exposed by the current runtime. In a managed Sandbox:
   files. Quote `~` paths so the gateway, not the local shell, resolves them.
 - Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following
   [jagent-runtime.md](references/jagent-runtime.md), unless using a self-contained
-  read-only [common recipe](references/data-skills.md#common-recipes). Do not assume Node.js,
+  read-only [common recipe](references/data-skills.md#common-recipes) or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume Node.js,
   shell, local files, or environment variables exist inside cloud scripts.
 - When available, channel `SpawnTask` handles heavy background work. A
   dispatched task is in progress, not a completed result.
@@ -199,7 +199,7 @@ Before first using runtime, ALFS, Feed, Automation, Playbook HTML, chart, or
 cron capabilities, read the corresponding section of
 [operational-pitfalls.md](references/operational-pitfalls.md) and reuse it for
 subsequent steps while applicable. Self-contained read-only common recipes need
-no extra runtime or pitfalls read; transformations, feeds and persistent scripts do.
+no extra runtime or pitfalls read, nor does the [Arrays call script](references/data-skills.md#calling-arrays); transformations, feeds and persistent scripts do.
 
 ## Completion Criteria
 

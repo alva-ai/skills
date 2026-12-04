@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 149/149
+Cases: 150/150
 
-Checks: 2054/2054 (100.00%)
+Checks: 2063/2063 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-67/67 cases, 1163/1163 checks
+68/68 cases, 1172/1172 checks
 
 ### PASS target.personal-skill-files
 
@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.46.0
+- [x] version: v1.47.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -938,6 +938,25 @@ or that endpoint's doc
 discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
 `UNSUPPORTED` in the catalog
 - [x] references/search.md includes [endpoint discovery](data-skills.md#endpoint-discovery)
+
+### PASS target.discovered-call
+
+A single read-only call to an endpoint from discovery or the catalog uses the Calling Arrays script with in-script times and needs no runtime or pitfalls read; other runtime work still reads them.
+
+- [x] SKILL.md includes or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume
+- [x] SKILL.md includes nor does the [Arrays call script](references/data-skills.md#calling-arrays);
+- [x] references/data-skills.md includes Write the call from them with the
+  [Calling Arrays](#calling-arrays) script;
+- [x] references/data-skills.md includes One read-only GET to an endpoint found through endpoint discovery or the
+catalog uses this script.
+- [x] references/data-skills.md includes it needs no
+[jagent-runtime.md](jagent-runtime.md) or
+[operational-pitfalls.md](operational-pitfalls.md) read:
+- [x] references/data-skills.md includes start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
+- [x] references/data-skills.md includes do not compute them in a separate step.
+- [x] references/data-skills.md includes A POST endpoint adds `method: "POST"`
+- [x] references/data-skills.md includes use the runtime documents and the matching
+  pitfalls section first.
 
 ### PASS target.route-order
 
