@@ -6,7 +6,7 @@ the runtime contract changes. Do not save these constraints for debugging.
 
 | Before you... | Read |
 | --- | --- |
-| Write or run jagent code | [Runtime](#runtime) |
+| Write or run jagent code (not a common recipe or the Arrays call script) | [Runtime](#runtime) |
 | Touch ALFS paths, grants, feed paths, or public reads | [ALFS And Feed Paths](#alfs-and-feed-paths) |
 | Wrap a new endpoint in feed logic | [Data And Runtime Debugging](#data-and-runtime-debugging) |
 | Build or edit playbook HTML/charts | [Chart And HTML](#chart-and-html) |

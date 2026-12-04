@@ -11,7 +11,9 @@ const doc = readFileSync(
 );
 
 function extractScript(marker) {
-  const blocks = [...doc.matchAll(/alva run --code '([\s\S]*?)' --args/gu)].map((m) => m[1]);
+  // Shell single quotes cannot appear inside these scripts, so a script ends at
+  // the next quote whether or not `--args` follows.
+  const blocks = [...doc.matchAll(/alva run --code '([^']*)'/gu)].map((m) => m[1]);
   const found = blocks.filter((b) => b.includes(marker));
   assert.equal(found.length, 1, `expected one script containing ${marker}`);
   return found[0];
@@ -19,6 +21,7 @@ function extractScript(marker) {
 
 const discovery = extractScript("/api/v1/alva/endpoint-docs");
 const shared = extractScript("Array.isArray(args.queries)");
+const arraysCall = extractScript("// from the endpoint document");
 
 function response(status, body, { badJson = false } = {}) {
   return {
@@ -304,4 +307,67 @@ test("recipe 11-14 examples call known endpoints with accepted parameters", asyn
   ]) {
     assert.ok(seen.has(path), `no example calls ${path}`);
   }
+});
+
+test("Arrays call script sends the documented GET and returns the data rows", async () => {
+  const rows = Array.from({ length: 25 }, (_, i) => ({ symbol: "AAPL", date: `2026-01-${i + 1}` }));
+  const { result, calls } = run(arraysCall, {}, () => response(200, { success: true, data: rows }));
+  const out = await result;
+  assert.equal(out.count, 25);
+  assert.equal(out.rows.length, 20);
+  assert.equal(calls.length, 1);
+  const url = new URL(calls[0].url);
+  assert.equal(url.origin + url.pathname, "https://data-tools.prd.arrays.org/api/v1/stocks/dividends");
+  assert.equal(url.searchParams.get("symbol"), "AAPL");
+  assert.equal(url.searchParams.get("time_type"), "PAYMENT_DATE");
+  assert.equal(url.searchParams.get("start_time"), String(Date.parse("2026-06-01T00:00:00Z") / 1000));
+  assert.equal(url.searchParams.get("end_time"), String(NOW + 180 * 86400));
+  assert.equal(calls[0].init.headers.Authorization, "Bearer test-jwt");
+  assert.equal(calls[0].init.method, undefined);
+});
+
+test("Arrays call script passes the endpoint's pagination through", async () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({ id: i }));
+  const more = { has_more: true, next_cursor: "c2" };
+  const page = await run(arraysCall, {}, () => response(200, { success: true, data: rows, pagination: more })).result;
+  assert.deepEqual(page.pagination, more);
+  const last = await run(arraysCall, {}, () => response(200, { success: true, data: rows, pagination: { has_more: false } })).result;
+  assert.deepEqual(last.pagination, { has_more: false });
+});
+
+test("Arrays call script reports the status and detail of a failed call", async () => {
+  const { result } = run(arraysCall, {}, () =>
+    response(400, { code: "VALIDATION_ERROR", message: "Parameter validation failed" }),
+  );
+  await assert.rejects(result, /Arrays HTTP 400 "Parameter validation failed"/);
+  const bad = run(arraysCall, {}, () => response(502, undefined, { badJson: true }));
+  await assert.rejects(bad.result, /^Error: Arrays HTTP 502$/);
+  const shape = run(arraysCall, {}, () => response(200, { success: true }));
+  await assert.rejects(shape.result, /Unexpected Arrays response/);
+});
+
+test("Arrays call script repeats the key for an array parameter", async () => {
+  const code = arraysCall.replace(
+    'symbol: "AAPL",',
+    'symbol: "AAPL", content_type: ["original", "reply"],',
+  );
+  assert.notEqual(code, arraysCall);
+  const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+  await result;
+  const url = new URL(calls[0].url);
+  assert.deepEqual(url.searchParams.getAll("content_type"), ["original", "reply"]);
+  assert.equal(url.searchParams.get("symbol"), "AAPL");
+});
+
+test("Arrays call script drops empty parameters and joins onto a path query", async () => {
+  const code = arraysCall
+    .replace('"/api/v1/stocks/dividends"', '"/api/v1/stocks/dividends?limit=5"')
+    .replace('symbol: "AAPL",', 'symbol: "AAPL", cursor: undefined, page: null,');
+  const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+  assert.deepEqual(await result, { count: 0, rows: [] });
+  const url = new URL(calls[0].url);
+  assert.equal(url.searchParams.get("limit"), "5");
+  assert.equal(url.searchParams.get("symbol"), "AAPL");
+  assert.equal(url.searchParams.has("cursor"), false);
+  assert.equal(url.searchParams.has("page"), false);
 });
