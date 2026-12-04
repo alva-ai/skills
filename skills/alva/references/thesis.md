@@ -345,16 +345,14 @@ still applies; where they differ, this section decides in an onboarding turn.
   First, explain the topic in two or three short sentences and explicitly name
   its investment assets by ticker. Explain which may benefit or come under
   pressure, and why, only when the card supports that relationship. The topic
-  headline is background, not an investment position: a risk to Bitcoin can
-  be an opportunity for security providers such as NET, LAES and ARQQ. Do not
-  treat a headline's mention of Bitcoin as a request to publish a BTC Thesis.
+  headline is background, not an investment position. Distinguish the story's
+  background subject from the assets the user's investment view concerns.
   When the relationship is unclear, say so rather than inventing a beneficiary.
   Then show exactly two investment viewpoints numbered `1.` and `2.`: view 1
   gives a bullish case and view 2 a bearish case about the same named assets.
   Each numbered view must explicitly name its investment assets and direction,
   with the corresponding reason, so its target is clear without guessing from
-  the headline. A bearish view of the security providers is not a bearish
-  view of Bitcoin. Reserve 1 and 2 for these viewpoints, not the introduction.
+  the headline. Reserve 1 and 2 for these viewpoints, not the introduction.
   End with a localized invitation such as “你更认同观点 1 还是观点 2？也可以直接写下
   自己的想法。” / "Which view do you agree with, 1 or 2? You can also write
   your own view directly."
