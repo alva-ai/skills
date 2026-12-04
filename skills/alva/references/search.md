@@ -240,10 +240,16 @@ repeating a search already completed with the exposed native tool.
 
 ## Twitter/X
 
-Choose the X route from the current `arrays-data-api-social-feeds` Data Skill
-catalog (`alva data-skills summary`, then the endpoint doc for the File it
-lists), and call through [Data Skills](data-skills.md#calling-arrays). Reuse
+A known post URL goes straight to
+[recipe 10](data-skills.md#10-x-post-by-url). For other X requests that need an
+Arrays endpoint, choose the route from the current `arrays-data-api-social-feeds` Data Skill
+documents ([endpoint discovery](data-skills.md#endpoint-discovery) first;
+`alva data-skills summary` and the endpoint doc for the File it lists only as
+its fallback),
+and call through [Data Skills](data-skills.md#calling-arrays). Reuse
 documentation already read; never call an endpoint the catalog does not list.
+Recipe 10 already states the `by-url` contract; use it without reading the
+catalog first.
 
 **The user's own connected X account.** For who they follow or what they
 posted, use `alva x following` or `alva x posts`. Each call reads one live page
@@ -255,8 +261,7 @@ quotes without a type label. Neither returns their profile, bio, follower
 count or bookmarks; for an account's stored profile, use the catalog's
 `entities/handle` lookup when the handle is known. If the read reports missing
 credentials or scope, ask the user to reconnect X in Alva. To see what the
-accounts they follow are saying, read those handles through the routes below;
-to have a Thesis's research read them, see [My sources](thesis.md#my-sources).
+accounts they follow are saying, read those handles through the routes below.
 Keep these personal reads out of group channels.
 
 1. **Post-content or topic search, including posts that link
@@ -287,6 +292,7 @@ the original before citing its contents.
 
 ### News
 
+- **Arrays feeds first**: news about a company, ticker, industry or market topic starts with [recipe 11](data-skills.md#11-company-and-market-news). For what those feeds do not cover, use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script
 - **Search**: `getSerperSearch` with `type:"news"` or `searchBrave` with a `freshness` filter; add the other when coverage is insufficient
 - **Enrich**: Optional — `scrapeUrl` for full article text
 - **Free source page**: for a wire story from the `arrays-data-api-news` Data Skill, its catalog lists a source-links endpoint that gives the publisher's own page or another free page reporting the same event. A substitute is a different article about the event, not a copy: cite it as such, and read the story text from the wire feed

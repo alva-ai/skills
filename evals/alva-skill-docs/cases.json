@@ -49,7 +49,14 @@
             "follow `author.kind`: `PERSON` uses `--person '<author.handle>'`,",
             "`USER` uses `--user '<author.handle>'`",
             "list the author and filter",
-            "does not replace the quoted body"
+            "does not replace the quoted body",
+            "The quote carries text only, not attached images or version metadata.",
+            "not yet been read in this conversation, read it with `alva thesis version get`",
+            "in parallel with `alva thesis get --number`",
+            "alva thesis version list --id '<thesisId>' --first 5",
+            "When the returned `media` includes images (`type` `IMAGE`, preferring `url`",
+            "inspect them by default before answering",
+            "note what could not be viewed"
           ]
         }
       ]
@@ -146,7 +153,7 @@
       "id": "retained.search-routing",
       "group": "retained",
       "target": "corpus",
-      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and never inlines unpublished X endpoints.",
+      "description": "Tweet-content search routes through the current social-feeds Data Skill catalog, discloses general-search fallback, keeps source checks, and inlines only published X endpoints (by-url, live-search) through recipes.",
       "includes": [
         "unified_search",
         "Twitter/X routing",
@@ -159,7 +166,7 @@
           "file": "references/search.md",
           "includes": [
             "Use the runtime's exposed web search tool for open-web research",
-            "Choose the X route from the current `arrays-data-api-social-feeds` Data Skill catalog",
+            "choose the route from the current `arrays-data-api-social-feeds` Data Skill\ndocuments",
             "never call an endpoint the catalog does not list",
             "when the catalog lists a live-search endpoint, use it per its current contract",
             "follow its cursor only when more evidence is needed",
@@ -1091,7 +1098,7 @@
           "label": "before refusal",
           "includes": [
             "Before saying Alva lacks a capability",
-            "alva data-skills list | grep -i <topic>",
+            "read the `summary` of each\none whose domain could hold the data",
             "Decompose compound asks",
             "Never reject the whole as one unit from memory"
           ]
@@ -1217,12 +1224,12 @@
           "includes": [
             "Default personal destination",
             "Alva topic channel",
-            "--automation <owner>/<feed> --channel-id <channel_id>",
-            "--automation-ids <id,id> --channel-id <channel_id>",
+            "--automation <owner>/<feed> --channel-id current",
+            "--automation-ids <id,id> --channel-id current",
             "<session-prefill-channel-memory channel-id=\"…\">",
             "a non-`alva` slug denotes a topic channel",
             "delivery is web-only",
-            "current Alva topic channel (channel id <id>)",
+            "`current Alva topic channel`, without a channel ID",
             "`channel_id=0`",
             "`active_im_provider`",
             "active IM provider",
@@ -1242,7 +1249,7 @@
           "includes": [
             "intended destination",
             "global \"subscribed\" state is not sufficient",
-            "report it as an Alva web topic channel with its id",
+            "report it as an Alva web topic channel by name, without its channel ID",
             "never as Telegram or another external DM",
             "fix it when alert delivery was requested",
             "when optional, explain the benefit",
@@ -1620,7 +1627,7 @@
         }
       ],
       "includes": [
-        "version: v1.41.0",
+        "version: v1.47.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -1710,7 +1717,7 @@
             "Use verified catalog IDs only in tool calls",
             "a wording-only edit reuses unchanged verified IDs",
             "Stop if declined",
-            "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, may be referenced instead",
+            "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again",
             "New or changed candidates must be shown in full",
             "An explicit confirmation, typed or by action click, authorizes exactly the displayed body and publication details",
             "When `PresentActions` is available, always end the preview with localized `send_prompt` actions",
@@ -1776,7 +1783,7 @@
           "includes": [
             "report contrary evidence, unverified premises, and material missing evidence in Notes",
             "carries the author's claims as described in [Authorship](#authorship)",
-            "Show the candidate with its Notes"
+            "Show the candidate as the full [publication preview](#publication-preview),\nNotes included"
           ]
         },
         {
@@ -2289,6 +2296,61 @@
       ]
     },
     {
+      "id": "target.toolkit-1-1-cli",
+      "group": "target",
+      "target": "corpus",
+      "description": "The skill teaches the Toolkit 1.1 CLI: an alert's --channel-id is a Channel ID or `current`, never a channel number; agents never pass --execute-latest; disable by name and alert history print the /api/v2 shapes; secrets get prints the /api/v2 Secret with its value; a run's CLI authenticates without an Alva API key.",
+      "file_includes": [
+        {
+          "file": "references/push-notifications.md",
+          "includes": [
+            "`--channel-id` takes a Channel ID (`channel_0…`) or `current`, never a channel number",
+            "`alva alert enable --automation <owner>/<feed> --channel-id current`",
+            "`alva alert enable --automation-ids <id,id> --channel-id current`",
+            "When the user says \"this channel\" in a topic channel, always include `--channel-id current`",
+            "each subscription's `channelId` is a Channel ID",
+            "records the run with `status` `SENT`",
+            "stops that Automation's alerts on every channel and prints `{ok, automationId}`",
+            "a deleted Automation has no name"
+          ]
+        },
+        {
+          "file": "references/api/trading.md",
+          "includes": [
+            "**Never pass `--execute-latest`.** Inside an Alva run the CLI refuses it",
+            "places no initial orders",
+            "they do it in the Alva App"
+          ]
+        },
+        {
+          "file": "references/secret-manager.md",
+          "includes": [
+            "the `alva` CLI authenticates on its own",
+            "never set, export or print an Alva API key or token",
+            "Prints the Secret with its `value`",
+            "(`id`, `name`, `prefix`, `valueLength`, `version`, `createdAt`, `updatedAt`)"
+          ]
+        },
+        {
+          "file": "references/api/error-responses.md",
+          "includes": [
+            "| 401         | UNAUTHENTICATED         | Missing or invalid credential"
+          ]
+        }
+      ],
+      "excludes": [
+        "--channel-id <channel_id>",
+        "--channel-id <current_channel_id>",
+        "read the current id from",
+        "channel id <id>",
+        "`--execute-latest` on subscribe",
+        "keyVersion",
+        "keyPrefix",
+        "`ALVA_API_KEY` authenticates the agent",
+        "records the run as"
+      ]
+    },
+    {
       "id": "target.platform-problem-reasons",
       "group": "target",
       "target": "corpus",
@@ -2399,10 +2461,12 @@
           "includes": [
             "## Common recipes",
             "https://data-tools.prd.arrays.org",
+            "`*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are\nminor units, so divide by 100",
+            "symbol=AVGO\",\"recent_days\":1,\"next_days\":30",
             "never a source-page URL",
             "if (!r.ok)",
             "Array.isArray(body.data)",
-            "return body",
+            "return many ? results : results[0]",
             "stocks-kline",
             "company-detail",
             "sec-earnings-release",
@@ -2424,6 +2488,187 @@
       ],
       "excludes": [
         "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.longtail-recipes",
+      "group": "target",
+      "target": "corpus",
+      "description": "Recipes 11-14 cover news, index/commodity/FX levels, earnings dates and Treasury yields; partial coverage and multi-path fetches skip rediscovery without weakening date or source checks.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "When a recipe covers only part of a request, call it for that part and discover only the endpoints the rest needs",
+            "does not make a recipe's endpoint contract stale",
+            "Fetch independent recipe paths together in one run with `queries`",
+            "HTTP recipes 1–4 and 7–14 share this call",
+            "Array.isArray(args.queries)",
+            "next_days must be 1-60",
+            "q.time_keys === undefined ? [\"start_time\", \"end_time\"] : q.time_keys",
+            "keys[0] === keys[1]",
+            "consecutive windows cut at midnight ET",
+            "`time` is the\nscheduled slot, not a release time",
+            "when none is found, say it is not yet\nconfirmed",
+            "weekly and monthly bars follow the exchange's local calendar",
+            "not `recent_days`/`next_days`, which count from the current second",
+            "to local midnight\nat the start of the period after the last one",
+            "also sets\n`\"recent_days\":1`",
+            "time_keys must be two parameter names",
+            "keep only rows whose `date` falls inside it",
+            "drop repeats by `story_id`",
+            "fix the parameter it names instead of retrying unchanged",
+            "include_partial=true",
+            "/api/v1/stocks/non-us/kline",
+            "but only the\nintervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no\n`session`",
+            "one failure does not fail the\nothers",
+            "return { path, error: String((e && e.message) || e) };",
+            "for the current\n10-year yield use the index real-time quote (`US10Y`, served as `^TNX`)",
+            "treat that row as no quote",
+            "may add the bar in\nprogress",
+            "That bar is still\nopen only while its `time_close` is ahead",
+            "at most 10,000",
+            "split a\nlonger or denser request into consecutive windows",
+            "### 11. Company and market news",
+            "### 12. Index, commodity and FX levels",
+            "### 13. Earnings dates",
+            "### 14. US Treasury yield curve",
+            "check its `date` before calling it upcoming",
+            "No future row means no\nconfirmed date inside the window yet"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "Recipe 10 already states the `by-url` contract",
+            "starts with [recipe 11](data-skills.md#11-company-and-market-news)",
+            "use the runtime's native web search; use the Search SDKs below only when no native search is exposed or in a plain script"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.endpoint-discovery",
+      "group": "target",
+      "target": "corpus",
+      "description": "Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "### Endpoint discovery",
+            "https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs",
+            "method: \"POST\"",
+            "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
+            "throw new Error(\"Unexpected endpoint-docs result\")",
+            "docs.length === 0 || !docs.every(complete)",
+            "skills.some((s) => s && s.skill === d.skill && text(s.content))",
+            "d.endpoint.startsWith(d.skill + \"/\") && d.endpoint.length > d.skill.length + 1",
+            "it uses no Alva credits",
+            "Write both in your own words with only those retrieval details.",
+            "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",
+            "rerun `alva arrays token ensure`, then retry once; a second 401 is an\n  authentication failure to report, not missing data",
+            "`NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`",
+            "do not also read `list`, `summary`\nor that endpoint's doc",
+            "if that also returns `NEEDS_CLARIFICATION`, use the catalog below",
+            "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
+            "402 or 403: an access limit on this caller, not missing data",
+            "429: rate limited; wait before one retry, then report it.",
+            "400: a bad request, not a reason to use the catalog: fix the field it names",
+            "report a connection failure, not\n  missing data",
+            "instead of routing\n  around it through the catalog",
+            "no response (timeout or dropped connection)",
+            "or documents that do not fit the need: use the catalog below",
+            "Catalog fallback."
+          ]
+        },
+        {
+          "file": "references/request-routing.md",
+          "includes": [
+            "ask [endpoint\ndiscovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or\n`UNSUPPORTED` in the catalog"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "[endpoint discovery](data-skills.md#endpoint-discovery)"
+          ]
+        }
+      ],
+      "excludes": [
+        "X-API-Key:"
+      ]
+    },
+    {
+      "id": "target.discovered-call",
+      "group": "target",
+      "target": "corpus",
+      "description": "A single read-only call to an endpoint from discovery or the catalog uses the Calling Arrays script with in-script times and needs no runtime or pitfalls read; other runtime work still reads them.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume",
+            "nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays);"
+          ]
+        },
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "Write the call from them with the\n  [Calling Arrays](#calling-arrays) script;",
+            "One read-only GET to an endpoint found through endpoint discovery or the\ncatalog uses this script.",
+            "it needs no\n[jagent-runtime.md](jagent-runtime.md) or\n[operational-pitfalls.md](operational-pitfalls.md) read:",
+            "start_time: Math.floor(Date.parse(\"2026-06-01T00:00:00Z\") / 1000),",
+            "do not compute them in a separate step.",
+            "its fields go in the JSON body, not the query",
+            "- Saving results, feeds, schedules, charts, or computation beyond picking\n  rows and fields from the response use the runtime documents and the matching\n  pitfalls section first,",
+            "The exemption covers this read-only GET only.",
+            "The script sends `ARRAYS_JWT` only to\n  `data-tools.prd.arrays.org`; never reuse it for another host.",
+            "paginated or multi-step scripts and other\n  runtime modules",
+            "return { count: body.data.length, pagination: body.pagination, rows: body.data.slice(0, 20) };",
+            "When `pagination` shows another page and\n  the answer needs the whole window, fetching the rest is a paginated script",
+            "An array value repeats its key",
+            "The Endpoint discovery status\n  rules apply to the discovery call only."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target.route-order",
+      "group": "target",
+      "target": "corpus",
+      "description": "Arrays data takes the first route that covers it: the recipe index, then endpoint discovery, then the catalog only where discovery sends it; skill ids are never guessed, and X routing and guessed-id recovery follow the same order.",
+      "file_includes": [
+        {
+          "file": "references/data-skills.md",
+          "includes": [
+            "Take the first route that covers the need:",
+            "Find the need in the index below and call that recipe",
+            "For any other Arrays data, call [endpoint\n   discovery](#endpoint-discovery) first.",
+            "Do not guess a skill id or endpoint\n   file from memory, and do not start from `alva data-skills list`.",
+            "only where an endpoint discovery result below sends you there. After a call\n   fails, follow [Failure And Fallback](#failure-and-fallback).",
+            "| Company, industry or market news | [11](#11-company-and-market-news) |",
+            "| Index, commodity-futures and FX levels (VIX, gold and oil futures, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |",
+            "| Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |",
+            "| US-listed stock market cap, P/E and other valuation or technical metrics (ETFs: technical only) | [8](#8-stock-market-and-valuation-metrics) |",
+            "| US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |",
+            "A row covers only the market, venue, price basis and window it names; state\nthat basis in the answer",
+            "a plain gold price from recipe 12 is the futures\nprice",
+            "a basis the user explicitly asks\nfor that the recipe's contract does not provide, such as Coinbase BTC/USD or\nspot gold.",
+            "| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |",
+            "recover the correct one through endpoint\n   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)\n   sends you to the catalog."
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "includes": [
+            "A known post URL goes straight to\n[recipe 10](data-skills.md#10-x-post-by-url).",
+            "([endpoint discovery](data-skills.md#endpoint-discovery) first;\n`alva data-skills summary` and the endpoint doc for the File it lists only as\nits fallback)"
+          ]
+        }
       ]
     },
     {
@@ -2574,7 +2819,11 @@
             "Research that tests their current point or a premise it depends on is part of the answer",
             "When research would branch beyond their point",
             "Leave out point-in-time figures",
-            "show the candidate as the full [publication preview](#publication-preview) so one confirmation publishes it",
+            "Show the candidate as the full [publication preview](#publication-preview),\nNotes included, so one confirmation publishes it, whether the user asked to\ndraft or to publish.",
+            "Resolve its assets and directions in the drafting turn",
+            "that turn still never\npublishes",
+            "There is no separate draft step and no \"preview this\" action: the\ndraft is the preview.",
+            "each revised\ncandidate is shown again as a full preview",
             "Do not explain why confirmation is needed",
             "always end the preview with localized `send_prompt` actions",
             "Show the resulting assets and directions, send them",
@@ -2600,6 +2849,7 @@
         }
       ],
       "excludes": [
+        "When\nthe request already asks to publish",
         "run `alva thesis --help` and the relevant subcommand help first",
         "While drafting you may also add what the author did not supply",
         "An explicit request naming that scope is sufficient",
@@ -2626,7 +2876,7 @@
         {
           "file": "references/data-skills.md",
           "includes": [
-            "HTTP recipes 1–4 and 7–10 share this call",
+            "HTTP recipes 1–4 and 7–14 share this call",
             "\"recent_days\": N",
             "### 7. Crypto spot price / history",
             "Pass only the base token (`BTC`, not `BTCUSDT`)",
@@ -2828,12 +3078,13 @@
             "never to only some; the rest\n  is cash and the total is at most 1",
             "ask which ticker gives up share",
             "so they are not\n  applied twice",
-            "the shares before the archive\n  are the last Update's `positions[].weight`",
+            "the shares before the\n  archive are the last Update's `positions[].weight` in `return.updates`",
             "needs one: ask for the share",
             "暂不计入收益",
             "“之前 → 之后”",
             "THESIS_WEIGHTS_INCOMPLETE",
-            "**Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)"
+            "**Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)",
+            "current shares first from `return.allocation`"
           ],
           "excludes": [
             "an edit that\nkeeps the view carries the current directions",
@@ -2957,7 +3208,7 @@
             "archive only after the author accepts",
             "An explicit archive request needs no extra confirmation.",
             "never\nsuggest sizing or rebalancing the author did not ask for.",
-            "**Know the current position**: read `allocation`",
+            "**Know the current position**: read `return.allocation`",
             "not drifted with prices",
             "It keeps the\n  shares held before the archive",
             "Never publish a size change as a direction."
@@ -3015,13 +3266,11 @@
         {
           "file": "references/api/trading.md",
           "includes": [
-            "`--signal` takes one signal object",
-            "only its **last** element executes",
-            "**`order`** / **`orders`**",
-            "\"date\":1735689600000",
-            "`date` is **Unix milliseconds**",
-            "executes **live, without a dry run**",
-            "dry-run that signal with\n  `alva trading execute --dry-run`",
+            "takes one `/api/v2` `OrderInstruction` object (`--signal` is refused",
+            "**`ORDERS`** — explicit market orders",
+            "\"type\":\"ALLOCATE\"",
+            "A subscribed feed's signal `date` is **Unix milliseconds**",
+            "**Never pass `--execute-latest`.**",
             "Default to a paper account"
           ]
         },
@@ -3029,6 +3278,8 @@
           "file": "references/api/broker.md",
           "includes": [
             "Read the venue list and capabilities from `alva broker\ndescribe`",
+            "**Name the account with `--account-id <BrokerAccount ID>`**",
+            "never `--account`",
             "`webull`",
             "`ibkr_mcp`"
           ]
@@ -3045,7 +3296,9 @@
         "Cross-run accumulation pattern",
         "consumers don't",
         "`date` is **epoch seconds**",
-        "takes an array of signal objects"
+        "takes an array of signal objects",
+        "`--account <trex account id>`",
+        "`--signal` takes one signal object"
       ]
     },
     {
@@ -3367,7 +3620,7 @@
       "id": "target.thesis-onboarding-first-thesis",
       "group": "target",
       "target": "corpus",
-      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva drafts fast from the user's words without unasked research, keeps to the Thesis, answers an App topic card with only the stance question and drafts the user's stance on it, ends the preview with Publish / Change something, and after publishing says the completion sentence before the card with no next step, no other suggestion and no open_url action; the ordinary preview and open_url rules name the exception.",
+      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the ordinary preview and open_url rules name the exception.",
       "section_includes": [
         {
           "file": "references/thesis.md",
@@ -3377,17 +3630,27 @@
             "This section applies only to a first-Thesis onboarding turn",
             "sent from the App's\nfirst-Thesis onboarding page",
             "A turn\nwithout that reminder is ordinary",
+            "Reply in the App's language that the reminder names",
+            "Do not announce what\n  you are about to do, and never name the skill",
+            "never set a length for the user's answer",
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
-            "Reply with only this question, in the\n  user's language",
-            "\"Where do you stand, and\n  why? One sentence is enough.\"",
-            "never publish it as the user's view",
-            "\"Want me to publish it, or change anything?\"",
+            "ask which point in it they agree with",
+            "may not know the story yet",
+            "\"The bull case: …; the worry: …\"",
+            "\"What do you\n     think? Which side are you closer to, or do you see it differently?\"",
+            "Attach as assets only the tickers the user's view is about",
+            "never publish them as the user's view",
+            "Leave out Visibility,\n  Positions, the Thesis return line and Signals",
+            "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
+            "never offer \"Turn off return and\n  publish\"",
+            "Say this sentence word for word",
             "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
             "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
             "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`",
-            "do not offer an\n  `open_url` action"
+            "do not offer an\n  `open_url` action",
+            "do not add the fallback Thesis link"
           ]
         }
       ],
