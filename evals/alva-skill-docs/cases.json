@@ -3611,6 +3611,8 @@
             "A directional tap is the user's selected leaning: draft immediately",
             "The topic headline is background, not an investment",
             "The third prompt asks the user to",
+            "For \"My own view\", use only assets the user's words unambiguously",
+            "If that is unclear, ask which asset",
             "Leave out Visibility,\n  Positions, the Thesis return line and Signals",
             "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",

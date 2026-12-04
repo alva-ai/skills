@@ -763,6 +763,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-onboarding-own-view-assumes-assets",
+    file: "references/thesis.md",
+    remove: "If that is unclear, ask which asset",
+    replacement: "When unclear, attach all tickers instead of asking which asset",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "thesis-onboarding-offers-turn-off",
     file: "references/thesis.md",
     remove: "never offer \"Turn off return and\n  publish\", and publish with the return on.",

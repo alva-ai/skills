@@ -32,15 +32,17 @@ App companion: https://github.com/alva-ai/frontend-monorepo/pull/5902
 ## 7. Outcome and evidence
 
 `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva`
-passed 149 cases / 2058 checks.
+passed 149 cases / 2060 checks.
 `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva`
-passed all 215 mutations, including dropped stance buttons, an extra required
+passed all 216 mutations, including dropped stance buttons, an extra required
 question, accidental headline adoption and attaching every topic ticker.
 `node --test evals/alva-skill-docs/durable-agent.test.mjs` passed 5 tests.
 
 Six review passes covered scope, architecture, test quality, security and
 compatibility, operations, and documentation. This changes guidance and its
 regression contract; static checks do not prove a model will call the tool.
+The own-view branch names only unambiguous assets; unclear asset identity asks
+one question rather than assuming every ticker or the background asset.
 No API, dependency, schema, migration or deployment change.
 
 ## 8. Remaining work

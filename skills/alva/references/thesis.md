@@ -373,7 +373,10 @@ still applies; where they differ, this section decides in an onboarding turn.
   Then draft from the answer: the user's stance and reason are the Thesis.
   Attach as assets only the tickers the user's selected case or own view is
   about; when the answer names none, use the assets explicitly named by that
-  case. The summary and the two sides are other people's discussion; never
+  case. For "My own view", use only assets the user's words unambiguously
+  refer to in the current discussion. If that is unclear, ask which asset
+  they mean; do not default to every topic ticker or its background asset.
+  The summary and the two sides are other people's discussion; never
   publish them as the user's view before they choose, and put them in the
   body only as far as the user takes them up.
 - Preview. Show the full candidate body and one line with each asset's
