@@ -840,15 +840,18 @@ by default) and their own sources (`mine`, off by default). The channels,
 kinds and limits are in `alva thesis --help`.
 
 1. Read it with `alva thesis sources get --id '<thesis id>'`; `mySources` is
-   how many accounts the author's own list holds.
+   how many accounts the author's own list shows, including ones still in
+   screening or review. Research reads only the accepted ones.
 2. Map the request: "only earnings calls" is `--alva filings` (with
    `--mine none` if `mine` is on), "also read the accounts I follow" is
    `--mine x`, "only my accounts" is `--alva none --mine x`.
-3. Say the result and its reach; turning `mine` on reads only posts from then
-   on, never earlier ones. For example “之后这条 thesis 也会读你自己的 X
-   来源（目前 12 个），只读从现在起的新帖，不会补以前的。” / "From now on this
-   thesis also reads your own X sources (12 now), new posts only." Wait for
-   confirmation.
+3. Say the result and its reach: turning `mine` on reads only posts from then
+   on, never earlier ones, and only accounts Alva accepted; before turning
+   every Alva channel off, say research may find nothing until some are
+   accepted. For example “之后这条 thesis 也会读你自己的 X 来源（列表里 12
+   个，通过审核的才会读），只读从现在起的新帖，不会补以前的。” / "From now
+   on this thesis also reads your own X sources (12 in your list; only
+   accepted ones are read), new posts only." Wait for confirmation.
 4. Write it with `alva thesis sources set --id '<thesis id>'
    [--alva '<channels>|none'] [--mine x|none]`, passing only what changes.
 
