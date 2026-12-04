@@ -962,7 +962,8 @@ for that the recipe's contract does not provide, such as Coinbase BTC/USD or
 spot gold.
 - [x] references/data-skills.md includes | SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |
 - [x] references/data-skills.md includes recover the correct one through endpoint
-   discovery, or `list` when discovery cannot answer.
+   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)
+   sends you to the catalog.
 - [x] references/search.md includes A known post URL goes straight to
 [recipe 10](data-skills.md#10-x-post-by-url).
 - [x] references/search.md includes ([endpoint discovery](data-skills.md#endpoint-discovery) first;

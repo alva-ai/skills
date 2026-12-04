@@ -218,7 +218,7 @@ const MUTATIONS = [
   {
     id: "route-order-guessed-id-lists",
     file: "references/data-skills.md",
-    remove: "recover the correct one through endpoint\n   discovery, or `list` when discovery cannot answer.",
+    remove: "recover the correct one through endpoint\n   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)\n   sends you to the catalog.",
     replacement: "rerun `list` and recover the correct id.",
     expectFailedCases: ["target.route-order"],
   },

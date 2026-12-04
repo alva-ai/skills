@@ -2623,7 +2623,7 @@
             "a plain gold price from recipe 12 is the futures\nprice",
             "a basis the user explicitly asks\nfor that the recipe's contract does not provide, such as Coinbase BTC/USD or\nspot gold.",
             "| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |",
-            "recover the correct one through endpoint\n   discovery, or `list` when discovery cannot answer."
+            "recover the correct one through endpoint\n   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)\n   sends you to the catalog."
           ]
         },
         {

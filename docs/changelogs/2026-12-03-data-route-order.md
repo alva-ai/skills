@@ -40,7 +40,8 @@ are spread over 500 lines.
 - The catalog limit applies to choosing a route; after a failed call,
   Failure And Fallback still reads the same skill's `summary` directly.
 - Failure And Fallback step 2: a guessed skill id is recovered through
-  endpoint discovery, or `list` when discovery cannot answer.
+  endpoint discovery; `list` only where discovery's status rules send you to
+  the catalog, so 402/403 and repeated 401/429 keep their own handling.
 - `references/search.md`, Twitter/X: a known post URL goes straight to
   recipe 10; other X requests that need an Arrays endpoint use endpoint
   discovery first, with the

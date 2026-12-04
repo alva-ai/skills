@@ -653,7 +653,8 @@ the requested data convention:
 
 1. Re-check `summary` for a semantically equivalent endpoint in the same skill.
 2. If the skill id was guessed, recover the correct one through endpoint
-   discovery, or `list` when discovery cannot answer.
+   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)
+   sends you to the catalog.
 3. If the error is Pro-gated or subscription-gated, say which module is
    unavailable and offer two paths: the user upgrades or provides access, or
    supplies a data source for you to wire. Do not route around an access gate
