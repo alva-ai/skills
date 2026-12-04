@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 150/150
 
-Checks: 2063/2063 (100.00%)
+Checks: 2069/2069 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-68/68 cases, 1172/1172 checks
+68/68 cases, 1178/1178 checks
 
 ### PASS target.personal-skill-files
 
@@ -944,7 +944,7 @@ discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
 A single read-only call to an endpoint from discovery or the catalog uses the Calling Arrays script with in-script times and needs no runtime or pitfalls read; other runtime work still reads them.
 
 - [x] SKILL.md includes or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume
-- [x] SKILL.md includes nor does the [Arrays call script](references/data-skills.md#calling-arrays);
+- [x] SKILL.md includes nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays);
 - [x] references/data-skills.md includes Write the call from them with the
   [Calling Arrays](#calling-arrays) script;
 - [x] references/data-skills.md includes One read-only GET to an endpoint found through endpoint discovery or the
@@ -954,9 +954,19 @@ catalog uses this script.
 [operational-pitfalls.md](operational-pitfalls.md) read:
 - [x] references/data-skills.md includes start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
 - [x] references/data-skills.md includes do not compute them in a separate step.
-- [x] references/data-skills.md includes A POST endpoint adds `method: "POST"`
-- [x] references/data-skills.md includes use the runtime documents and the matching
-  pitfalls section first.
+- [x] references/data-skills.md includes its fields go in the JSON body, not the query
+- [x] references/data-skills.md includes - Saving results, feeds, schedules, charts, or computation beyond picking
+  rows and fields from the response use the runtime documents and the matching
+  pitfalls section first,
+- [x] references/data-skills.md includes The exemption covers this read-only GET only.
+- [x] references/data-skills.md includes The script sends `ARRAYS_JWT` only to
+  `data-tools.prd.arrays.org`; never reuse it for another host.
+- [x] references/data-skills.md includes paginated or multi-step scripts and other
+  runtime modules
+- [x] references/data-skills.md includes return { count: body.data.length, rows: body.data.slice(0, 20) };
+- [x] references/data-skills.md includes An array value repeats its key
+- [x] references/data-skills.md includes The Endpoint discovery status
+  rules apply to the discovery call only.
 
 ### PASS target.route-order
 

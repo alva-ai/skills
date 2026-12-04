@@ -20,15 +20,29 @@ calling a discovered endpoint, only a four-line fragment.
   for POST endpoints, 401 and other errors. It needs no runtime or pitfalls
   read; saving results, feeds, schedules, charts or further computation still
   read them first.
+  The script repeats the key for an array value, drops empty values, joins
+  onto a path that already has a query, and returns `{ count, rows }` so a
+  cut list is not read as complete.
+- The exemption covers that read-only GET only: a POST follows its own
+  document (fields in the JSON body; one that creates, changes or bills is not
+  a read-only call); paginated or multi-step scripts and other runtime modules
+  still read the runtime documents; `ARRAYS_JWT` goes only to
+  `data-tools.prd.arrays.org`.
+- Errors from the data call have their own rules (401 retry once then report,
+  400 fix, 429 one wait-and-retry, 502/503/no response retry once then report;
+  403/404/empty/unexpected shape go to Failure And Fallback). The Endpoint
+  discovery status rules apply to the discovery call only.
 - Endpoint discovery `MATCH`: write the call with that script.
-- `SKILL.md`: the runtime-document and pitfalls exemptions name the Arrays call
-  script beside the common recipes.
+- `SKILL.md` and the `operational-pitfalls.md` table: the runtime-document and
+  pitfalls exemptions name the Arrays call script beside the common recipes.
 
 ## Evals
 
-- New case `target.discovered-call`; four mutations (runtime read required
+- New case `target.discovered-call`; eight mutations (runtime read required
   again, `SKILL.md` exemption dropped, `MATCH` no longer pointing at the
-  script, times computed in a separate step) each fail it.
+  script, times computed in a separate step, feeds exempted, POST exempted,
+  discovery status rules reused for data calls, JWT host limit dropped) each
+  fail it. Doc eval 150/150, mutation smoke 220/220, recipe script tests 15/15.
 - `recipe-scripts.test.mjs` runs the new script against the fake runtime (URL,
   query parameters, in-script times, auth header, 400/502/bad-shape errors);
   the script extractor no longer needs a trailing `--args`.

@@ -199,7 +199,7 @@ Before first using runtime, ALFS, Feed, Automation, Playbook HTML, chart, or
 cron capabilities, read the corresponding section of
 [operational-pitfalls.md](references/operational-pitfalls.md) and reuse it for
 subsequent steps while applicable. Self-contained read-only common recipes need
-no extra runtime or pitfalls read, nor does the [Arrays call script](references/data-skills.md#calling-arrays); transformations, feeds and persistent scripts do.
+no extra runtime or pitfalls read, nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays); transformations, feeds and persistent scripts do.
 
 ## Completion Criteria
 

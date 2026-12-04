@@ -169,9 +169,11 @@ alva run --code '(async () => {
   const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
   if (!jwt) throw new Error("ARRAYS_JWT unavailable");
   const qs = Object.keys(params)
-    .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(String(params[k])))
+    .filter((k) => params[k] !== undefined && params[k] !== null)
+    .flatMap((k) => [].concat(params[k]).map((v) => encodeURIComponent(k) + "=" + encodeURIComponent(String(v))))
     .join("&");
-  const r = await http.fetch("https://data-tools.prd.arrays.org" + path + (qs ? "?" + qs : ""), {
+  const sep = path.includes("?") ? "&" : "?";
+  const r = await http.fetch("https://data-tools.prd.arrays.org" + path + (qs ? sep + qs : ""), {
     headers: { Authorization: "Bearer " + jwt }
   });
   let body;
@@ -181,22 +183,30 @@ alva run --code '(async () => {
     throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
   }
   if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
-  return body.data.slice(0, 20); // only the rows and fields the answer needs
+  // Keep the count so a cut list is never read as complete.
+  return { count: body.data.length, rows: body.data.slice(0, 20) }; // only the rows and fields the answer needs
 })();'
 ```
 
 - Write time parameters inside `params`, as above, with `Date.parse` or
   `Date.now()`; do not compute them in a separate step. Apply the timezone rule
   the endpoint document names, if any.
-- A POST endpoint adds `method: "POST"`, a `Content-Type: application/json`
-  header and a JSON `body`, as in the endpoint discovery script.
-- If a call returns 401, rerun `alva arrays token ensure` and retry once. For
-  other errors follow the status rules under
-  [Endpoint discovery](#endpoint-discovery) and
-  [Failure And Fallback](#failure-and-fallback).
+- An array value repeats its key (`content_type=original&content_type=reply`);
+  when the document asks for one comma-separated value, pass a string.
+- The exemption covers this read-only GET only. A POST endpoint follows its
+  own document: its fields go in the JSON body, not the query, and one that
+  creates, changes or bills something is not a read-only call.
+- Errors from this data call: on 401 rerun `alva arrays token ensure` and
+  retry once, and report a second 401 as an authentication failure; on 400 fix the field it names; on 429 wait before one retry;
+  on 502, 503 or no response retry once, then report the outage. 403, 404,
+  an empty result or an unexpected shape go to
+  [Failure And Fallback](#failure-and-fallback). The Endpoint discovery status
+  rules apply to the discovery call only.
 - Saving results, feeds, schedules, charts, or computation beyond picking
   rows and fields from the response use the runtime documents and the matching
-  pitfalls section first.
+  pitfalls section first, as do paginated or multi-step scripts and other
+  runtime modules. The script sends `ARRAYS_JWT` only to
+  `data-tools.prd.arrays.org`; never reuse it for another host.
 
 ## Common recipes
 

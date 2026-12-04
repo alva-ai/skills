@@ -313,7 +313,8 @@ test("Arrays call script sends the documented GET and returns the data rows", as
   const rows = Array.from({ length: 25 }, (_, i) => ({ symbol: "AAPL", date: `2026-01-${i + 1}` }));
   const { result, calls } = run(arraysCall, {}, () => response(200, { success: true, data: rows }));
   const out = await result;
-  assert.equal(out.length, 20);
+  assert.equal(out.count, 25);
+  assert.equal(out.rows.length, 20);
   assert.equal(calls.length, 1);
   const url = new URL(calls[0].url);
   assert.equal(url.origin + url.pathname, "https://data-tools.prd.arrays.org/api/v1/stocks/dividends");
@@ -334,4 +335,30 @@ test("Arrays call script reports the status and detail of a failed call", async 
   await assert.rejects(bad.result, /^Error: Arrays HTTP 502$/);
   const shape = run(arraysCall, {}, () => response(200, { success: true }));
   await assert.rejects(shape.result, /Unexpected Arrays response/);
+});
+
+test("Arrays call script repeats the key for an array parameter", async () => {
+  const code = arraysCall.replace(
+    'symbol: "AAPL",',
+    'symbol: "AAPL", content_type: ["original", "reply"],',
+  );
+  assert.notEqual(code, arraysCall);
+  const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+  await result;
+  const url = new URL(calls[0].url);
+  assert.deepEqual(url.searchParams.getAll("content_type"), ["original", "reply"]);
+  assert.equal(url.searchParams.get("symbol"), "AAPL");
+});
+
+test("Arrays call script drops empty parameters and joins onto a path query", async () => {
+  const code = arraysCall
+    .replace('"/api/v1/stocks/dividends"', '"/api/v1/stocks/dividends?limit=5"')
+    .replace('symbol: "AAPL",', 'symbol: "AAPL", cursor: undefined, page: null,');
+  const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+  assert.deepEqual(await result, { count: 0, rows: [] });
+  const url = new URL(calls[0].url);
+  assert.equal(url.searchParams.get("limit"), "5");
+  assert.equal(url.searchParams.get("symbol"), "AAPL");
+  assert.equal(url.searchParams.has("cursor"), false);
+  assert.equal(url.searchParams.has("page"), false);
 });
