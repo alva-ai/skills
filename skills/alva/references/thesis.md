@@ -348,29 +348,30 @@ still applies; where they differ, this section decides in an onboarding turn.
   headline is background, not an investment position. Distinguish the story's
   background subject from the assets the user's investment view concerns.
   When the relationship is unclear, say so rather than inventing a beneficiary.
-  Then show exactly two investment viewpoints numbered `1.` and `2.`: view 1
-  gives a bullish case and view 2 a bearish case about the same named assets.
-  Each numbered view must explicitly name its investment assets and direction,
-  with the corresponding reason, so its target is clear without guessing from
-  the headline. Reserve 1 and 2 for these viewpoints, not the introduction.
-  End with a localized invitation such as “你更认同观点 1 还是观点 2？也可以直接写下
-  自己的想法。” / "Which view do you agree with, 1 or 2? You can also write
+  Then show exactly two opposing investment viewpoints about the same named
+  assets, with localized headings “看多观点” / "Bull case" and “看空观点” /
+  "Bear case". Each case must explicitly name its investment assets and
+  direction, with the corresponding reason, so its target is clear without
+  guessing from the headline.
+  End with a localized invitation such as “你更认同看多观点还是看空观点？也可以直接写下
+  自己的想法。” / "Which case do you agree with? You can also write
   your own view directly."
   Then call `PresentActions` with exactly two localized `send_prompt`
-  choices: “认同1” / "Agree with view 1" and “认同2” / "Agree with view 2".
-  Each prompt must include the matching view number, its explicit investment
-  assets and direction, and the corresponding case just explained, asking to
-  draft that view. The button numbered 1 must select view 1 and the button
-  numbered 2 must select view 2. They must not attach the topic's background
-  asset by accident or claim agreement with facts the explanation never gave.
+  choices: “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case".
+  Each prompt must include its matching bull or bear case, explicit investment
+  assets and direction, and the corresponding reason just explained, asking to
+  draft that view. The bull-case button must select the bull case and the
+  bear-case button must select the bear case. They must not attach the topic's
+  background asset by accident or claim agreement with facts the explanation
+  never gave.
   Do not offer a third "My own view" button: invite the user to type their
   own view in the body instead. Use the runtime's presentation tool when
   available, not a numbered text list in place of the buttons. If it is
   unavailable, explain the choices in text without claiming buttons were shown.
-  A numbered-view tap is the user's selected leaning: draft immediately from
+  A case-choice tap is the user's selected leaning: draft immediately from
   that choice, without another question asking them to explain why. Do not
-  research or invent additional convictions. Keep the path topic → numbered
-  view → preview → Publish usable by tapping alone when presentation is available.
+  research or invent additional convictions. Keep the path topic → selected
+  case → preview → Publish usable by tapping alone when presentation is available.
   If the user says they have no view, ask once which side they lean toward.
   Then draft from the answer: the user's stance and reason are the Thesis.
   Attach as assets only the tickers the user's selected case or own view is
