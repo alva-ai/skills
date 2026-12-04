@@ -6,13 +6,45 @@ and Twitter/X data from Arrays.
 
 ## Discovery Pipeline
 
-Use the common recipes below when they cover the request; no catalog, endpoint
-or runtime-document read is needed for those self-contained read-only calls.
+Take the first route that covers the need:
+
+1. **Recipe.** Find the need in the index below and call that recipe; no
+   catalog, endpoint or runtime-document read is needed for those
+   self-contained read-only calls.
+2. **Endpoint discovery.** For any other Arrays data, call [endpoint
+   discovery](#endpoint-discovery) first. Do not guess a skill id or endpoint
+   file from memory, and do not start from `alva data-skills list`.
+3. **Catalog.** When choosing a route, read `list`, `summary` or `endpoint`
+   only where an endpoint discovery result below sends you there. After a call
+   fails, follow [Failure And Fallback](#failure-and-fallback).
+
 When a recipe covers only part of a request, call it for that part and
 discover only the endpoints the rest needs; another part needing discovery
 does not make a recipe's endpoint contract stale. Fetch independent recipe
-paths together in one run with `queries`. Otherwise fetch the current endpoint
-contract before first use and reuse applicable details already read.
+paths together in one run with `queries`. Reuse endpoint details already read.
+
+| Need | Recipe |
+| --- | --- |
+| Stock or ETF price: latest, intraday or history (US and non-US) | [1](#1-us-equity-price--history) |
+| Company name, sector, exchange, profile | [2](#2-company-identity--profile) |
+| SEC earnings-release document and actual release date for a reported fiscal period | [3](#3-sec-earnings-release) |
+| Earnings call transcript | [4](#4-earnings-call-transcript) |
+| Web search or reading a source URL from a script | [5](#5-web-search), [6](#6-read-a-source-url) |
+| Crypto spot price or history on Binance, in USDT | [7](#7-crypto-spot-price--history) |
+| US-listed stock market cap, P/E and other valuation or technical metrics (ETFs: technical only) | [8](#8-stock-market-and-valuation-metrics) |
+| Consensus estimates, guidance, forward P/E | [9](#9-consensus-estimates-and-forward-pe) |
+| An X post by its URL | [10](#10-x-post-by-url) |
+| Company, industry or market news | [11](#11-company-and-market-news) |
+| Index, commodity-futures and FX levels (VIX, gold and oil futures, EUR/USD, live US10Y) | [12](#12-index-commodity-and-fx-levels) |
+| US earnings report dates, 2025 to about 30 days ahead | [13](#13-earnings-dates) |
+| Daily US Treasury yield curve | [14](#14-us-treasury-yield-curve) |
+
+A row covers only the market, venue, price basis and window it names; state
+that basis in the answer (a plain gold price from recipe 12 is the futures
+price). Anything else starts at endpoint discovery: reported revenue, CPI,
+dividends, insider trades, a non-US P/E, or a basis the user explicitly asks
+for that the recipe's contract does not provide, such as Coinbase BTC/USD or
+spot gold.
 
 ### Endpoint discovery
 
@@ -234,7 +266,10 @@ leave the flag off for backtests and indicators. `data` is newest first; `price_
 with a dotted suffix (`0700.HK`) use `/api/v1/stocks/non-us/kline` with
 `symbol`, `start_time`, `end_time`, `interval` and `limit`, but only the
 intervals `1min` `5min` `15min` `30min` `1h` `4h` `1d` `1w` `1m` and no
-`session`; its bars are split-adjusted in the local quote currency. Its
+`session`; its bars are split-adjusted in the local quote currency. Read each
+bar's `quote_currency`: `*.L` (`GBp`), `*.TA` (`ILA`) and `*.JO` (`ZAc`) are
+minor units, so divide by 100 for GBP, ILS or ZAR before quoting or converting
+the price. Its
 weekly and monthly bars follow the exchange's local calendar (the June 2026
 `0700.HK` bar opens at `2026-05-31T16:00:00Z`), and a window that cuts a bar
 drops it. Put both ends on local period boundaries: from local midnight at the
@@ -480,7 +515,7 @@ statements; consensus is recipe 9). US listings, 2025-01-01 to about 30 days
 ahead.
 
 ```json
-{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","recent_days":1,"next_days":7}]}
+{"queries":[{"path":"/api/v1/stocks/earnings-calendar?symbol=NVDA&limit=2"},{"path":"/api/v1/stocks/earnings-calendar?symbol=AVGO","recent_days":1,"next_days":30},{"path":"/api/v1/stocks/earnings-calendar?sort_order=asc&limit=1000","recent_days":1,"next_days":7}]}
 ```
 
 The window filters whole UTC dates, and on a US evening the current UTC date
@@ -620,7 +655,9 @@ When an endpoint returns 403, 404, empty or irrelevant data, or cannot establish
 the requested data convention:
 
 1. Re-check `summary` for a semantically equivalent endpoint in the same skill.
-2. If the skill id was guessed, rerun `list` and recover the correct id.
+2. If the skill id was guessed, recover the correct one through endpoint
+   discovery; use `list` only where [Endpoint discovery](#endpoint-discovery)
+   sends you to the catalog.
 3. If the error is Pro-gated or subscription-gated, say which module is
    unavailable and offer two paths: the user upgrades or provides access, or
    supplies a data source for you to wire. Do not route around an access gate
