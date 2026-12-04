@@ -737,8 +737,29 @@ const MUTATIONS = [
   {
     id: "thesis-onboarding-attaches-every-topic-ticker",
     file: "references/thesis.md",
-    remove: "Attach as assets only the tickers the user's view is about",
+    remove: "Attach as assets only the tickers the user's selected case or own view is",
     replacement: "Attach every ticker on the card as an asset",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
+    id: "thesis-onboarding-omits-stance-buttons",
+    file: "references/thesis.md",
+    remove: "Then call `PresentActions` with exactly three localized `send_prompt`",
+    replacement: "Ask for a typed reply instead of presenting",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
+    id: "thesis-onboarding-direction-adds-another-question",
+    file: "references/thesis.md",
+    remove: "A directional tap is the user's selected leaning: draft immediately",
+    replacement: "After a directional tap ask the user to type a reason before drafting",
+    expectFailedCases: ["target.thesis-onboarding-first-thesis"],
+  },
+  {
+    id: "thesis-onboarding-headline-becomes-user-position",
+    file: "references/thesis.md",
+    remove: "The topic headline is background, not an investment",
+    replacement: "The topic headline is the user's investment",
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
