@@ -794,6 +794,9 @@ discussion until they ask for the Thesis to change.
   false`; `true` resumes them. The return is unaffected.
 - **Show only some kinds of Signals** ("no technicals", "only major"):
   follow [Signal settings](#signal-settings); research continues.
+- **Change where research looks** ("only earnings calls", "also read the
+  accounts I follow", "add these accounts"): follow
+  [Research sources](#research-sources).
 - **Not have a return**: possible only while `tracking` is `UNSET`, through
   the turn-off action in a preview; otherwise say the setting is permanent.
 - **Bring back an archived Thesis**: an Update with `--archived false`, per
@@ -829,6 +832,31 @@ hidden Signals are still found and come back when the setting widens.
 If the read is refused because the user is not the author, say that only the
 author decides which Signals that Thesis shows; in the app, Not interested on
 a Signal hides it for the user alone.
+
+## Research sources
+
+The author chooses where a Thesis's research looks: Alva's channels (all on
+by default) and their own sources (`mine`, off by default). The channels,
+kinds and limits are in `alva thesis --help`.
+
+1. Read it with `alva thesis sources get --id '<thesis id>'`; `mySources` is
+   how many accounts the author's own list holds.
+2. Map the request: "only earnings calls" is `--alva filings` (with
+   `--mine none` if `mine` is on), "also read the accounts I follow" is
+   `--mine x`, "only my accounts" is `--alva none --mine x`.
+3. Say the result and its reach; turning `mine` on reads only posts from then
+   on, never earlier ones. For example “之后这条 thesis 也会读你自己的 X
+   来源（目前 12 个），只读从现在起的新帖，不会补以前的。” / "From now on this
+   thesis also reads your own X sources (12 now), new posts only." Wait for
+   confirmation.
+4. Write it with `alva thesis sources set --id '<thesis id>'
+   [--alva '<channels>|none'] [--mine x|none]`, passing only what changes.
+
+If `mine` is wanted but `mySources` is 0, or the user asks to add accounts,
+ask them to sync their X follows or add the accounts in the Alva app, where
+Alva screens and reviews them; the CLI cannot. Never promise that a given
+account is read. If the read is refused because the user is not the author,
+say that only the author decides where that Thesis looks.
 
 ## Conditions and rebalances
 
