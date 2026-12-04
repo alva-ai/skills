@@ -13,7 +13,7 @@ In `references/thesis.md`, Onboarding first Thesis now explains the evidenced
 relationship to the actual named assets, distinguishes the background asset
 from beneficiaries, and requires two opposing views numbered 1 and 2 after
 analysis, each naming its investment assets and direction. Exactly two localized
-presentation actions follow: Agree with 1 and Agree with 2 (认同1/认同2 in
+presentation actions follow: Agree with view 1 and Agree with view 2 (认同1/认同2 in
 Chinese). Each prompt carries the matching number, exact assets, direction and
 previously explained case. The body invites directly typed views without a third
 button. The task589 amendment is limited to the first-Thesis onboarding turn;
@@ -50,12 +50,22 @@ one question rather than assuming every ticker or the background asset.
 No API, dependency, schema, migration or deployment change.
 
 Task589 adds guards for numbered viewpoints, explicit assets in each view,
-the two exact localized labels and number-to-case action mapping. The final
-amendment passed the same commands above: 149/149 cases and 2063/2063 checks,
+the two exact localized labels and number-to-case action mapping. The numbered-view
+amendment before the English-label follow-up passed the same commands above: 149/149 cases and 2063/2063 checks,
 217/217 mutation regressions, and 5/5 Durable Agent tests. This includes the new
 numbered-view mutation and preserved third-button, asset-identity and preview
 guards. All six review passes were repeated against the complete final net diff;
 no actionable findings remain. Static policy checks do not prove live output.
+
+Copy follow-up (Alan, Dec4 07:12UTC): keep 1/2 and Chinese 认同1/认同2; use
+Agree with view 1 / Agree with view 2 in English. Only the canonical labels,
+matching existing documentation guard and companion reminder/card prompt change.
+Recheck the documentation evaluation; the 217-mutation and Durable Agent suites
+above are prior-head evidence and are not repeated locally for this mechanical
+label edit. The updated documentation evaluation passed 149/149 cases and
+2063/2063 checks. Six review passes confirmed number-to-view mapping, existing
+onboarding scope, asset identity and preview confirmation remain unchanged.
+Current-head CI is monitored separately.
 
 ## 8. Remaining work
 

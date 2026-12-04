@@ -3605,7 +3605,7 @@
             "may not know the story yet",
             "two investment viewpoints numbered `1.` and `2.`",
             "Each numbered view must explicitly name its investment assets and direction",
-            "“认同1” / \"Agree with 1\" and “认同2” / \"Agree with 2\"",
+            "“认同1” / \"Agree with view 1\" and “认同2” / \"Agree with view 2\"",
             "Each prompt must include the matching view number",
             "\"Which view do you agree with, 1 or 2? You can also write\n  your own view directly.\"",
             "Attach as assets only the tickers the user's selected case or own view is",

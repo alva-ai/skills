@@ -359,7 +359,7 @@ still applies; where they differ, this section decides in an onboarding turn.
   自己的想法。” / "Which view do you agree with, 1 or 2? You can also write
   your own view directly."
   Then call `PresentActions` with exactly two localized `send_prompt`
-  choices: “认同1” / "Agree with 1" and “认同2” / "Agree with 2".
+  choices: “认同1” / "Agree with view 1" and “认同2” / "Agree with view 2".
   Each prompt must include the matching view number, its explicit investment
   assets and direction, and the corresponding case just explained, asking to
   draft that view. The button numbered 1 must select view 1 and the button
