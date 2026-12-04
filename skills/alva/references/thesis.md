@@ -1005,6 +1005,38 @@ private visibility, and obtain publication consent through Create. For a price
 alert, trading setup or custom recurring check, use the matching alert/Automation
 route; do not turn every monitoring request into Thesis publication.
 
+### Notifications and Today
+
+Thesis research can contribute evidence to immediate reminders and Today;
+Signals and notifications are not one-to-one. Today also includes watchlist
+company news, other authors' Theses, and discovery recommendations. A
+recommendation does not establish that the recipient follows its author or
+Thesis.
+
+`alva fs read --path '~/channels/alva/alerts.json'` returns the channel's newest
+500 notification records, with `id`, `notification_event_id`, `event_time`
+(UTC), `event_type` and `message`. This is a read-only, bounded view, not a
+complete history or proof of phone delivery or reading.
+
+For the channel's owner, a mapped notification also has optional `context`:
+`kind` (`today` or `immediate`), `run_id`, `checkpoint_path`, and, for a Today
+card group, `deck_id` when available. `deck_id` identifies the card group,
+not a Thesis. Membership alone does not expose another owner's context.
+The returned `checkpoint_path` locates the existing run's material:
+
+| Kind | File | Recorded material |
+|------|------|-------------------|
+| `today` | `~/agents/daily-brief/runs/<run_id>/checkpoint.json` | Final `draft.deck`, reviewed candidates/material, and `readerContext` (JSON text) |
+| `immediate` | `~/agents/immediate-<channelId>/runs/<run_id>/draft.json` | `input` (JSON text), `reader`, and `draft.decisions`; a decision's delivery ID identifies its input candidate |
+
+File fields vary by runner version. The recorded reader context describes the
+relationship at generation time; current follows or holdings can differ.
+Reviewed candidates need not appear in the final message. Immediate decisions
+may record `reason`; Today does not record every ranking or exclusion reason.
+These workspace files may be missing, incomplete or changed. Missing `context`
+also occurs for legacy, unsupported or unmapped notifications; it does not
+establish that nothing was sent. A path or draft alone is not a delivery receipt.
+
 ## Quoted Thesis context
 
 For `<reply_to context-type="thesis" thesis-id="123" author-version-id="456">…</reply_to>`,
