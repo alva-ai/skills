@@ -261,7 +261,9 @@ quotes without a type label. Neither returns their profile, bio, follower
 count or bookmarks; for an account's stored profile, use the catalog's
 `entities/handle` lookup when the handle is known. If the read reports missing
 credentials or scope, ask the user to reconnect X in Alva. To see what the
-accounts they follow are saying, read those handles through the routes below.
+accounts they follow are saying, read those handles through the routes below;
+to have a Thesis's research read them, see
+[Research sources](thesis.md#research-sources).
 Keep these personal reads out of group channels.
 
 1. **Post-content or topic search, including posts that link

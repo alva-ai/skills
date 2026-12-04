@@ -7,7 +7,7 @@ description: >-
   explicit Thesis publication or maintenance, and requested Thesis rewriting.
 metadata:
   author: alva
-  version: v1.47.0
+  version: v1.49.0
 ---
 
 # Alva
@@ -36,7 +36,7 @@ Use the tools exposed by the current runtime. In a managed Sandbox:
   files. Quote `~` paths so the gateway, not the local shell, resolves them.
 - Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following
   [jagent-runtime.md](references/jagent-runtime.md), unless using a self-contained
-  read-only [common recipe](references/data-skills.md#common-recipes). Do not assume Node.js,
+  read-only [common recipe](references/data-skills.md#common-recipes) or [Arrays call script](references/data-skills.md#calling-arrays). Do not assume Node.js,
   shell, local files, or environment variables exist inside cloud scripts.
 - When available, channel `SpawnTask` handles heavy background work. A
   dispatched task is in progress, not a completed result.
@@ -159,7 +159,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | A watchpoint's condition, a rebalance Alva proposed or published, or who decides rebalances | [Conditions and rebalances](references/thesis.md#conditions-and-rebalances): list the waiting proposals before answering one; never suggest `auto` or `yolo` unprompted |
 | Check an existing Thesis, new evidence, or follow an investment viewpoint | [Thesis tracking](references/thesis.md#thesis-tracking): use platform research and Signals; a check changes no Thesis, and publishing a new viewpoint or an Update requires consent |
 | What's worth reading in For You, or discuss a recommended card | [For You](references/request-routing.md#for-you): read the relevant stream, preserve the card's version, and discuss within the retrieved scope |
-| Explicit Thesis publication, guided drafting, update, maintenance (including which Signals it shows), polishing, or a request to close or delete one | [thesis.md](references/thesis.md): Alva cannot close or delete a Thesis or Update; decline per [Closing or deleting](references/thesis.md#closing-or-deleting-a-thesis) and offer archive or a new Update; preserve selected original text and author claims, put your assessment and optional additions in Notes, draft only when needed, rewrite only when requested, resolve assets and directions, and after creation or an Update return the `<thesis-preview>` block naming the published Update |
+| Explicit Thesis publication, guided drafting, update, maintenance (including which Signals it shows and where its research looks), polishing, or a request to close or delete one | [thesis.md](references/thesis.md): Alva cannot close or delete a Thesis or Update; decline per [Closing or deleting](references/thesis.md#closing-or-deleting-a-thesis) and offer archive or a new Update; preserve selected original text and author claims, put your assessment and optional additions in Notes, draft only when needed, rewrite only when requested, resolve assets and directions, and after creation or an Update return the `<thesis-preview>` block naming the published Update |
 | Company analysis, earnings interpretation, move attribution, past-hour tracking, investor focus, or catalysts | Use the smallest sufficient source set; read [ticker-read.md](references/ticker-read.md) before source selection. Start with `alva/company-anomaly-read` for intraday/hourly tracking, not a simple latest-price lookup |
 | GEX, dealer gamma, gamma flip, call/put walls, vanna, or charm | Fetch the current `alva/gex` Skillhub blueprint and follow its methodology rather than hand-computing from raw chains |
 | FinTwit / KOL social posts, profiles, rankings, or track record (published Thesis lists use the reading route above) | [fintwit.md](references/fintwit.md): structured Platform Data, snapshot date, read-only account and ticker queries |
@@ -199,7 +199,7 @@ Before first using runtime, ALFS, Feed, Automation, Playbook HTML, chart, or
 cron capabilities, read the corresponding section of
 [operational-pitfalls.md](references/operational-pitfalls.md) and reuse it for
 subsequent steps while applicable. Self-contained read-only common recipes need
-no extra runtime or pitfalls read; transformations, feeds and persistent scripts do.
+no extra runtime or pitfalls read, nor does the read-only [Arrays call script](references/data-skills.md#calling-arrays); transformations, feeds and persistent scripts do.
 
 ## Completion Criteria
 

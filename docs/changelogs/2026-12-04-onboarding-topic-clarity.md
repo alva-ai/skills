@@ -1,4 +1,4 @@
-# Onboarding topic clarity and clickable stance selection (v1.47.0)
+# Onboarding topic clarity and clickable stance selection (v1.49.0)
 
 Local record. Primary: alva-backend
 `docs/changelogs/2026-12-04-onboarding-topic-clarity.md`.

@@ -823,6 +823,9 @@ discussion until they ask for the Thesis to change.
   false`; `true` resumes them. The return is unaffected.
 - **Show only some kinds of Signals** ("no technicals", "only major"):
   follow [Signal settings](#signal-settings); research continues.
+- **Change where research looks** ("only earnings calls", "also read the
+  accounts I follow", "add these accounts"): follow
+  [Research sources](#research-sources).
 - **Not have a return**: possible only while `tracking` is `UNSET`, through
   the turn-off action in a preview; otherwise say the setting is permanent.
 - **Bring back an archived Thesis**: an Update with `--archived false`, per
@@ -858,6 +861,34 @@ hidden Signals are still found and come back when the setting widens.
 If the read is refused because the user is not the author, say that only the
 author decides which Signals that Thesis shows; in the app, Not interested on
 a Signal hides it for the user alone.
+
+## Research sources
+
+The author chooses where a Thesis's research looks: Alva's channels (all on
+by default) and their own sources (`mine`, off by default). The channels,
+kinds and limits are in `alva thesis --help`.
+
+1. Read it with `alva thesis sources get --id '<thesis id>'`; `mySources` is
+   how many accounts the author's own list shows, including ones still in
+   screening or review. Research reads only the accepted ones.
+2. Map the request: "only earnings calls" is `--alva filings` (with
+   `--mine none` if `mine` is on), "also read the accounts I follow" is
+   `--mine x`, "only my accounts" is `--alva none --mine x`.
+3. Say the result and its reach: turning `mine` on reads only posts from then
+   on, never earlier ones, and only accounts Alva accepted; before turning
+   every Alva channel off, say research may find nothing until some are
+   accepted. For example “之后这条 thesis 也会读你自己的 X 来源（列表里 12
+   个，通过审核的才会读），只读从现在起的新帖，不会补以前的。” / "From now
+   on this thesis also reads your own X sources (12 in your list; only
+   accepted ones are read), new posts only." Wait for confirmation.
+4. Write it with `alva thesis sources set --id '<thesis id>'
+   [--alva '<channels>|none'] [--mine x|none]`, passing only what changes.
+
+If `mine` is wanted but `mySources` is 0, or the user asks to add accounts,
+ask them to sync their X follows or add the accounts in the Alva app, where
+Alva screens and reviews them; the CLI cannot. Never promise that a given
+account is read. If the read is refused because the user is not the author,
+say that only the author decides where that Thesis looks.
 
 ## Conditions and rebalances
 
@@ -1033,6 +1064,38 @@ For an unpublished view the user wants to follow, offer a Thesis, including
 private visibility, and obtain publication consent through Create. For a price
 alert, trading setup or custom recurring check, use the matching alert/Automation
 route; do not turn every monitoring request into Thesis publication.
+
+### Notifications and Today
+
+Thesis research can contribute evidence to immediate reminders and Today;
+Signals and notifications are not one-to-one. Today also includes watchlist
+company news, other authors' Theses, and discovery recommendations. A
+recommendation does not establish that the recipient follows its author or
+Thesis.
+
+`alva fs read --path '~/channels/alva/alerts.json'` returns the channel's newest
+500 notification records, with `id`, `notification_event_id`, `event_time`
+(UTC), `event_type` and `message`. This is a read-only, bounded view, not a
+complete history or proof of phone delivery or reading.
+
+For the channel's owner, a mapped notification also has optional `context`:
+`kind` (`today` or `immediate`), `run_id`, `checkpoint_path`, and, for a Today
+card group, `deck_id` when available. `deck_id` identifies the card group,
+not a Thesis. Membership alone does not expose another owner's context.
+The returned `checkpoint_path` locates the existing run's material:
+
+| Kind | File | Recorded material |
+|------|------|-------------------|
+| `today` | `~/agents/daily-brief/runs/<run_id>/checkpoint.json` | Final `draft.deck`, reviewed candidates/material, and `readerContext` (JSON text) |
+| `immediate` | `~/agents/immediate-<channelId>/runs/<run_id>/draft.json` | `input` (JSON text), `reader`, and `draft.decisions`; a decision's delivery ID identifies its input candidate |
+
+File fields vary by runner version. The recorded reader context describes the
+relationship at generation time; current follows or holdings can differ.
+Reviewed candidates need not appear in the final message. Immediate decisions
+may record `reason`; Today does not record every ranking or exclusion reason.
+These workspace files may be missing, incomplete or changed. Missing `context`
+also occurs for legacy, unsupported or unmapped notifications; it does not
+establish that nothing was sent. A path or draft alone is not a delivery receipt.
 
 ## Quoted Thesis context
 
