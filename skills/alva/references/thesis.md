@@ -314,8 +314,8 @@ Alva's Thesis openings in the App and on the web offer options Alva answers
 itself: personal starters such as "Talk about NVDA" or "Update your PLTR
 view", I have a view, and Show me what's hot. You never see those replies.
 The user's next message then carries a system reminder that starts “This
-message follows a Thesis start option the user tapped in the App.” and says
-what they tapped. Treat it as context for the message; when the message is
+message follows a Thesis start option the user tapped.” and says what they
+tapped. Treat it as context for the message; when the message is
 about something else, answer that instead.
 
 - A new Thesis: the message is the user's view; draft it as in

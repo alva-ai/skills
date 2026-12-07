@@ -3790,7 +3790,7 @@
           "heading": "Thesis start",
           "label": "Thesis start rules",
           "includes": [
-            "“This\nmessage follows a Thesis start option the user tapped in the App.”",
+            "“This\nmessage follows a Thesis start option the user tapped.”",
             "when the message is\nabout something else, answer that instead",
             "draft a Thesis about that ticker from it, and when the reason\n  is missing, ask for it once",
             "read it with `alva thesis get --number 'N'`",
