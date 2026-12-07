@@ -75,6 +75,42 @@
       ]
     },
     {
+      "id": "target.thesis-remix",
+      "group": "target",
+      "target": "corpus",
+      "description": "A Thesis Remix routes to the Thesis reference, copies the view with new-Thesis defaults, keeps authorship, and publishes with the source's opaque id.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "[Remix](references/thesis.md#remix), not a Playbook remix"
+          ]
+        },
+        {
+          "file": "references/request-routing.md",
+          "includes": [
+            "([Remix](thesis.md#remix)), not a Playbook remix"
+          ]
+        },
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "A Remix of Thesis N, written by someone else",
+            "A request to write their own Thesis\nfrom it is a [Remix](#remix).",
+            "A Thesis of the user's own is not\n   remixed: offer an Update instead",
+            "\"Use as is\" goes straight to the publication preview",
+            "the weights only while the assets and directions are\n   unchanged. Images are not copied.",
+            "add no claim of your own",
+            "adds one line naming the source",
+            "`--remixed-from '<source id>'`: the source's `id`, never its number.",
+            "A source that has since turned private or\nbeen deleted still publishes.",
+            "`THESIS_REMIX_OWN`",
+            "`THESIS_REMIX_SOURCE_NOT_FOUND`"
+          ]
+        }
+      ]
+    },
+    {
       "id": "retained.platform-panorama",
       "group": "retained",
       "target": "skill",
