@@ -15,8 +15,8 @@ const MUTATIONS = [
   {
     id: "discovery-400-uses-catalog",
     file: "references/data-skills.md",
-    remove: "- 400: a bad request, not a reason to use the catalog: fix the field it names",
-    replacement: "- 400: use the catalog below; the field it names",
+    remove: "`Arrays HTTP 400`: a bad request, not a reason to use the catalog: check",
+    replacement: "`Arrays HTTP 400`: use the catalog below; check",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -36,8 +36,8 @@ const MUTATIONS = [
   {
     id: "discovery-429-uses-catalog",
     file: "references/data-skills.md",
-    remove: "- 429: rate limited; wait before one retry, then report it.",
-    replacement: "- 429: use the catalog below.",
+    remove: "`Arrays HTTP 429`: rate limited; wait before one retry, then report it.",
+    replacement: "`Arrays HTTP 429`: use the catalog below.",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -57,8 +57,8 @@ const MUTATIONS = [
   {
     id: "discovery-403-uses-catalog",
     file: "references/data-skills.md",
-    remove: "instead of routing",
-    replacement: "or use the catalog, rather than routing",
+    remove: "instead\n  of routing",
+    replacement: "or use the catalog, rather\n  than routing",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -83,20 +83,6 @@ const MUTATIONS = [
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
-    id: "discovery-skill-prefix-unchecked",
-    file: "references/data-skills.md",
-    remove: "d.endpoint.startsWith(d.skill + \"/\") && d.endpoint.length > d.skill.length + 1 &&",
-    replacement: "",
-    expectFailedCases: ["target.endpoint-discovery"],
-  },
-  {
-    id: "discovery-skill-docs-unchecked",
-    file: "references/data-skills.md",
-    remove: "!docs.every(complete)",
-    replacement: "docs.some((d) => !d)",
-    expectFailedCases: ["target.endpoint-discovery"],
-  },
-  {
     id: "recipes-macro-placeholder-as-price",
     file: "references/data-skills.md",
     remove: "treat that row as no quote",
@@ -104,10 +90,73 @@ const MUTATIONS = [
     expectFailedCases: ["target.longtail-recipes"],
   },
   {
+    id: "arrays-call-path-unguarded",
+    file: "references/data-skills.md",
+    remove: "  if (typeof path !== \"string\" || !path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");\n",
+    replacement: "",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-match-header-wrong",
+    file: "references/data-skills.md",
+    remove: "`MATCH: <skill>/<file>, ...`",
+    replacement: "`result: MATCH`",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-shared-rules-header-wrong",
+    file: "references/data-skills.md",
+    remove: "each `## Shared rules of <skill>` section",
+    replacement: "each `skills[].content` entry",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-502-dropped",
+    file: "references/data-skills.md",
+    remove: "`Arrays HTTP 502` or `503`, ",
+    replacement: "",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-400-context-ignored",
+    file: "references/data-skills.md",
+    remove: "check\n  both the query and `--context`",
+    replacement: "fix\n  the query",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-platform-error-retried",
+    file: "references/data-skills.md",
+    remove: "access failure: report it and stop, with no manual refresh or catalog\n  lookup.",
+    replacement: "access failure: run `alva arrays token ensure` and retry, or use the\n  catalog.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-400-resent-unchanged",
+    file: "references/data-skills.md",
+    remove: "and do not resend them unchanged.",
+    replacement: "and resend them unchanged once.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-clarification-never-asks",
+    file: "references/data-skills.md",
+    remove: "if the user's request itself is ambiguous, ask the\n  user. Otherwise restate the query once",
+    replacement: "restate the query until it matches",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-no-match-list-only",
+    file: "references/data-skills.md",
+    remove: "read the `summary` of each skill whose domain\n  could hold it",
+    replacement: "check that no skill name contains the data",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
     id: "discovery-401-stops",
     file: "references/data-skills.md",
-    remove: "then retry once; a second 401 is an",
-    replacement: "then stop; a second 401 is an",
+    remove: "is a credential failure to\n  report, not missing data: do not refresh again",
+    replacement: "is missing data: refresh again",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -115,13 +164,6 @@ const MUTATIONS = [
     file: "references/data-skills.md",
     remove: "- `NO_MATCH` or `UNSUPPORTED`: confirm",
     replacement: "- `NO_MATCH`: confirm",
-    expectFailedCases: ["target.endpoint-discovery"],
-  },
-  {
-    id: "discovery-bad-200-is-match",
-    file: "references/data-skills.md",
-    remove: "throw new Error(\"Unexpected endpoint-docs result\");",
-    replacement: "return { result: \"MATCH\", endpoints: [], skills: [] };",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -148,8 +190,8 @@ const MUTATIONS = [
   {
     id: "discovery-dropped",
     file: "references/data-skills.md",
-    remove: "/api/v1/alva/endpoint-docs",
-    replacement: "/api/v1/skills",
+    remove: "alva data-skills discover \"NVDA",
+    replacement: "alva data-skills list \"NVDA",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -176,8 +218,8 @@ const MUTATIONS = [
   {
     id: "discovery-error-no-fallback",
     file: "references/data-skills.md",
-    remove: "response, or documents that do not fit the need: use the catalog below. If",
-    replacement: "response, or documents that do not fit the need: stop. If",
+    remove: "documents that do not fit the need:\n  use the catalog below. If",
+    replacement: "documents that do not fit the need:\n  stop. If",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -386,8 +428,8 @@ const MUTATIONS = [
   {
     id: "search-401-treated-as-blocked",
     file: "references/search.md",
-    remove: "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays),",
-    replacement: "An Arrays 401 means the route is blocked; switch route as above,",
+    remove: "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)\n",
+    replacement: "An Arrays 401 means the route is blocked; switch route as above\n",
     expectFailedCases: ["issue710.find-original-document"],
   },
   {
