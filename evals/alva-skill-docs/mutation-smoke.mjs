@@ -821,7 +821,7 @@ const MUTATIONS = [
   {
     id: "thesis-actions-scoped-to-preview",
     file: "references/thesis.md",
-    remove: "always end the preview with localized\n`send_prompt` actions:",
+    remove: "always end the preview with exactly two\nlocalized `send_prompt` actions:",
     replacement: "send localized `send_prompt` actions before the final reply:",
     expectFailedCases: ["target.thesis-create-preview-card", "target.useful-next-step-actions"],
   },
@@ -842,7 +842,7 @@ const MUTATIONS = [
   {
     id: "thesis-onboarding-topic-skips-the-introduction",
     file: "references/thesis.md",
-    remove: "The user picked it because it looks\n  interesting and may not know the story yet.",
+    remove: "The\n  user picked it because it looks interesting and may not know the story\n  yet.",
     replacement: "The user already knows the story; ask for their stance at once.",
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
@@ -889,10 +889,45 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-start-lists-topics-in-prose",
+    file: "references/thesis.md",
+    remove: "call\n`ShowMarketTopics` instead of listing topics in prose,",
+    replacement: "list a few current topics in prose,",
+    expectFailedCases: ["target.thesis-start"],
+  },
+  {
+    id: "thesis-start-ignores-the-message",
+    file: "references/thesis.md",
+    remove: "when the message is\nabout something else, answer that instead.",
+    replacement: "follow it whatever the message says.",
+    expectFailedCases: ["target.thesis-start"],
+  },
+  {
+    id: "thesis-preview-shows-default-visibility",
+    file: "references/thesis.md",
+    remove: "- **Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
+    replacement: "- **Visibility** (public by default).",
+    expectFailedCases: ["target.thesis-start"],
+  },
+  {
+    id: "thesis-preview-hides-public-images",
+    file: "references/thesis.md",
+    remove: ", or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
+    replacement: ".",
+    expectFailedCases: ["target.thesis-start"],
+  },
+  {
+    id: "thesis-created-preview-recaps-settings",
+    file: "references/thesis.md",
+    remove: "do not restate the visibility, positions, Signals or other settings, and\noffer no link action.",
+    replacement: "restate the visibility, positions and Signals, and offer the Thesis link.",
+    expectFailedCases: ["target.thesis-create-preview-card", "target.thesis-onboarding-first-thesis"],
+  },
+  {
     id: "thesis-onboarding-offers-turn-off",
     file: "references/thesis.md",
-    remove: "never offer \"Turn off return and\n  publish\", and publish with the return on.",
-    replacement: "add \"Turn off return and publish\" when `askSwitch` is true.",
+    remove: "and publish\n  with the return on.",
+    replacement: "and add \"Turn off return and publish\" when `askSwitch` is true.",
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
@@ -1605,8 +1640,8 @@ const MUTATIONS = [
   {
     id: "thesis-preview-shows-summary",
     file: "references/thesis.md",
-    remove: "- **Visibility** (public by default).",
-    replacement: "- **Summary** you propose, and **visibility** (public by default).",
+    remove: "- **Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
+    replacement: "- **Summary** you propose, and **visibility**, only when private.",
     expectFailedCases: ["target.thesis-summary"],
   },
   {
