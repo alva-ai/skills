@@ -21,11 +21,12 @@ catalog before saying the data is missing.
 B3: Error rules key on the command's messages. The command renews the
 Arrays token and retries once on its own, so `Arrays HTTP 401` or
 `ARRAYS_JWT unavailable` is a credential failure to report, with no second
-refresh; `search.md` keeps the manual refresh for data calls only. A 400 means
+refresh, as is an Alva platform error printed while it renews the token;
+`search.md` keeps the manual refresh for data calls only. A 400 means
 checking both the query and `--context`. 402/403 and 429 keep their rules;
 502/503, `Arrays request failed without a response`,
 `Unexpected endpoint-docs response` or unfitting documents use the catalog.
-B4: The Calling Arrays script refuses a `path` that does not start with
+B4: The Calling Arrays script refuses a `path` that is not a string starting with
 `/api/v1/` before reading `ARRAYS_JWT`, so a path missing its leading `/`
 cannot send the JWT to another host (same guard as sdk-monorepo #651).
 
@@ -35,7 +36,7 @@ The endpoint-docs call, its response checks and the credential handling
 move into the CLI, where toolkit-ts #243 tests them (the JWT stays in Jagent;
 only documents return). The skill's discovery script tests and the three
 mutations on its checks are removed; the eval needles follow the new text.
-`data-skills.md` shrinks from 36,870 to 35,295 characters.
+`data-skills.md` shrinks from 36,870 to 35,389 characters.
 
 Risk: the command exists only from Toolkit CLI 1.2.0. This release must pin
 CLI ≥ 1.2.0 (sdk-monorepo `skills/skill/cli.json`) before it reaches a
@@ -44,7 +45,7 @@ sandbox. PRD additionally waits for alva-gateway #1586 and alva-backend
 
 ## 4. Verification
 
-Eval 150/150 (2080 checks), mutation smoke 229/229, eval tests 19/19.
+Eval 150/150 (2084 checks), mutation smoke 233/233, eval tests 19/19.
 The command on PRD (built CLI, test account): "NVDA insider sales over the
 last 90 days" → MATCH insider-transactions in 1.9–2.7 s; "VIX latest level"
 → MATCH macro-index-real-time; "weather forecast for Paris tomorrow" →

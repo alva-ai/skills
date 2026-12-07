@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 150/150
 
-Checks: 2070/2070 (100.00%)
+Checks: 2084/2084 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-68/68 cases, 1179/1179 checks
+68/68 cases, 1193/1193 checks
 
 ### PASS target.personal-skill-files
 
@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.47.0
+- [x] version: v1.50.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -900,40 +900,54 @@ confirmed date inside the window yet
 
 ### PASS target.endpoint-discovery
 
-Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.
+Data outside the recipes is found with one `alva data-skills discover` command (model-selected endpoint documents plus skill rules); each result and error has a next step, and the list/summary/endpoint catalog stays as the fallback.
 
 - [x] excludes X-API-Key:
 - [x] references/data-skills.md includes ### Endpoint discovery
-- [x] references/data-skills.md includes https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs
-- [x] references/data-skills.md includes method: "POST"
-- [x] references/data-skills.md includes meta.result_type || (docs.length > 0 ? "MATCH" : "")
-- [x] references/data-skills.md includes throw new Error("Unexpected endpoint-docs result")
-- [x] references/data-skills.md includes docs.length === 0 || !docs.every(complete)
-- [x] references/data-skills.md includes skills.some((s) => s && s.skill === d.skill && text(s.content))
-- [x] references/data-skills.md includes d.endpoint.startsWith(d.skill + "/") && d.endpoint.length > d.skill.length + 1
+- [x] references/data-skills.md includes alva data-skills discover "NVDA insider sales over the last 90 days"
 - [x] references/data-skills.md includes it uses no Alva credits
+- [x] references/data-skills.md includes `--context "<text>"`
 - [x] references/data-skills.md includes Write both in your own words with only those retrieval details.
 - [x] references/data-skills.md includes Do not paste
 the user's whole message, quote it, or include other private conversation
 content.
-- [x] references/data-skills.md includes rerun `alva arrays token ensure`, then retry once; a second 401 is an
-  authentication failure to report, not missing data
+- [x] references/data-skills.md includes each `## Endpoint` section is the current
+  endpoint contract
+- [x] references/data-skills.md includes renews the Arrays token and retries once on its own; an error
+  with `Arrays HTTP 401` or `ARRAYS_JWT unavailable` is a credential failure to
+  report, not missing data: do not refresh again or use the catalog
 - [x] references/data-skills.md includes `NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`
 - [x] references/data-skills.md includes do not also read `list`, `summary`
-or that endpoint's doc
+  or that endpoint's doc
 - [x] references/data-skills.md includes if that also returns `NEEDS_CLARIFICATION`, use the catalog below
 - [x] references/data-skills.md includes confirm with `alva data-skills list` before
   saying Arrays lacks the data
-- [x] references/data-skills.md includes 402 or 403: an access limit on this caller, not missing data
-- [x] references/data-skills.md includes 429: rate limited; wait before one retry, then report it.
-- [x] references/data-skills.md includes 400: a bad request, not a reason to use the catalog: fix the field it names
-- [x] references/data-skills.md includes report a connection failure, not
-  missing data
-- [x] references/data-skills.md includes instead of routing
-  around it through the catalog
-- [x] references/data-skills.md includes no response (timeout or dropped connection)
-- [x] references/data-skills.md includes or documents that do not fit the need: use the catalog below
+- [x] references/data-skills.md includes `Arrays HTTP 402` or `403`: an access limit on this caller, not missing data
+- [x] references/data-skills.md includes `Arrays HTTP 429`: rate limited; wait before one retry, then report it.
+- [x] references/data-skills.md includes `Arrays HTTP 400`: a bad request, not a reason to use the catalog: check
+  both the query and `--context`
+- [x] references/data-skills.md includes `Arrays request failed without a response`
+- [x] references/data-skills.md includes `Unexpected endpoint-docs response`, or documents that do not fit the need:
+  use the catalog below
+- [x] references/data-skills.md includes report a
+  connection failure, not missing data
+- [x] references/data-skills.md includes instead
+  of routing around it through the catalog
 - [x] references/data-skills.md includes Catalog fallback.
+- [x] references/data-skills.md includes if (typeof path !== "string" || !path.startsWith("/api/v1/")) throw new Error("path must start with /api/v1/");
+- [x] references/data-skills.md includes `MATCH: <skill>/<file>, ...`
+- [x] references/data-skills.md includes each `## Shared rules of <skill>` section the rules of
+  that skill
+- [x] references/data-skills.md includes `Arrays HTTP 502` or `503`, `Arrays request failed without a response`
+- [x] references/data-skills.md includes So is an
+  Alva platform error printed while it renews the token.
+- [x] references/data-skills.md includes shorten or
+  drop the one at fault, and do not resend them unchanged.
+- [x] references/data-skills.md includes `NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the
+  user. Otherwise restate the query once with the instrument, measure and
+  window
+- [x] references/data-skills.md includes read the `summary` of each skill whose domain
+  could hold it
 - [x] references/request-routing.md includes ask [endpoint
 discovery](data-skills.md#endpoint-discovery), and confirm a `NO_MATCH` or
 `UNSUPPORTED` in the catalog
@@ -1674,11 +1688,23 @@ without that reminder is ordinary
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes ask which point in it they agree with
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes may not know the story yet
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "The bull case: …; the worry: …"
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "What do you
-     think? Which side are you closer to, or do you see it differently?"
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Attach as assets only the tickers the user's view is about
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never publish them as the user's view
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes two opposing investment viewpoints about the same named
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “看多观点” / "Bull case" and “看空观点” /
+  "Bear case"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Each case must explicitly name its investment assets and
+  direction
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Each prompt must include its matching bull or bear case
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Which case do you agree with? You can also write
+  your own view directly."
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Attach as assets only the tickers the user's selected case or own view is
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes publish them as the user's view before they choose
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Then call `PresentActions` with exactly two localized `send_prompt`
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A case-choice tap is the user's selected leaning: draft immediately
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes headline is background, not an investment
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not offer a third "My own view" button
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes For a directly typed view, use only assets the user's words unambiguously
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes If that is unclear, ask which asset
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Leave out Visibility,
   Positions, the Thesis return line and Signals
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to

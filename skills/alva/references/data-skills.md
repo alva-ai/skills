@@ -80,7 +80,8 @@ content.
   [Failure And Fallback](#failure-and-fallback).
 - The command renews the Arrays token and retries once on its own; an error
   with `Arrays HTTP 401` or `ARRAYS_JWT unavailable` is a credential failure to
-  report, not missing data: do not refresh again or use the catalog.
+  report, not missing data: do not refresh again or use the catalog. So is an
+  Alva platform error printed while it renews the token.
 - `Arrays HTTP 402` or `403`: an access limit on this caller, not missing data;
   report it as in [Failure And Fallback](#failure-and-fallback) step 3 instead
   of routing around it through the catalog.
@@ -133,7 +134,7 @@ alva run --code '(async () => {
     start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
     end_time: Math.floor(Date.now() / 1000) + 180 * 86400
   };
-  if (!path.startsWith("/api/v1/")) throw new Error("path must start with /api/v1/");
+  if (typeof path !== "string" || !path.startsWith("/api/v1/")) throw new Error("path must start with /api/v1/");
   const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
   if (!jwt) throw new Error("ARRAYS_JWT unavailable");
   const qs = Object.keys(params)

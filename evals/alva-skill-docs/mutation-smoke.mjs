@@ -92,7 +92,7 @@ const MUTATIONS = [
   {
     id: "arrays-call-path-unguarded",
     file: "references/data-skills.md",
-    remove: "  if (!path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");\n",
+    remove: "  if (typeof path !== \"string\" || !path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");\n",
     replacement: "",
     expectFailedCases: ["target.endpoint-discovery"],
   },
@@ -122,6 +122,34 @@ const MUTATIONS = [
     file: "references/data-skills.md",
     remove: "check\n  both the query and `--context`",
     replacement: "fix\n  the query",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-renew-failure-retried",
+    file: "references/data-skills.md",
+    remove: "So is an\n  Alva platform error printed while it renews the token.",
+    replacement: "Rerun it after\n  an Alva platform error printed while it renews the token.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-400-resent-unchanged",
+    file: "references/data-skills.md",
+    remove: "and do not resend them unchanged.",
+    replacement: "and resend them unchanged once.",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-clarification-never-asks",
+    file: "references/data-skills.md",
+    remove: "if the user's request itself is ambiguous, ask the\n  user. Otherwise restate the query once",
+    replacement: "restate the query until it matches",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-no-match-list-only",
+    file: "references/data-skills.md",
+    remove: "read the `summary` of each skill whose domain\n  could hold it",
+    replacement: "check that no skill name contains the data",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {

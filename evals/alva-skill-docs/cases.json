@@ -2592,10 +2592,14 @@
             "report a\n  connection failure, not missing data",
             "instead\n  of routing around it through the catalog",
             "Catalog fallback.",
-            "if (!path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");",
+            "if (typeof path !== \"string\" || !path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");",
             "`MATCH: <skill>/<file>, ...`",
             "each `## Shared rules of <skill>` section the rules of\n  that skill",
-            "`Arrays HTTP 502` or `503`, `Arrays request failed without a response`"
+            "`Arrays HTTP 502` or `503`, `Arrays request failed without a response`",
+            "So is an\n  Alva platform error printed while it renews the token.",
+            "shorten or\n  drop the one at fault, and do not resend them unchanged.",
+            "`NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the\n  user. Otherwise restate the query once with the instrument, measure and\n  window",
+            "read the `summary` of each skill whose domain\n  could hold it"
           ]
         },
         {

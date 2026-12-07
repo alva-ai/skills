@@ -255,13 +255,13 @@ test("Arrays call script passes the endpoint's pagination through", async () => 
 });
 
 test("Arrays call script sends nothing for a path outside /api/v1/", async () => {
-  for (const bad of ["api/v1/stocks/dividends", ".evil.example/api/v1/x", "//evil.example/api/v1/x"]) {
+  for (const bad of ["api/v1/stocks/dividends", ".evil.example/api/v1/x", "//evil.example/api/v1/x", null]) {
     const code = arraysCall.replace('"/api/v1/stocks/dividends"', JSON.stringify(bad));
     const { result, calls, secretReads } = run(code, {}, () => response(200, { data: [] }));
-    await assert.rejects(result, /path must start with \/api\/v1\//u, bad);
+    await assert.rejects(result, /path must start with \/api\/v1\//u, String(bad));
     // Neither the JWT read nor a request happens before the guard.
-    assert.equal(secretReads.length, 0, bad);
-    assert.equal(calls.length, 0, bad);
+    assert.equal(secretReads.length, 0, String(bad));
+    assert.equal(calls.length, 0, String(bad));
   }
 });
 
