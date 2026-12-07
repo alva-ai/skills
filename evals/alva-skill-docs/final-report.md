@@ -939,8 +939,9 @@ content.
 - [x] references/data-skills.md includes each `## Shared rules of <skill>` section the rules of
   that skill
 - [x] references/data-skills.md includes `Arrays HTTP 502` or `503`, `Arrays request failed without a response`
-- [x] references/data-skills.md includes So is an
-  Alva platform error printed while it renews the token.
+- [x] references/data-skills.md includes An Alva platform error (`error.status: 401` or `403` in the output) is an
+  access failure: report it and stop, with no manual refresh or catalog
+  lookup.
 - [x] references/data-skills.md includes shorten or
   drop the one at fault, and do not resend them unchanged.
 - [x] references/data-skills.md includes `NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the

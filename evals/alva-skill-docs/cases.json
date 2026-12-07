@@ -2596,7 +2596,7 @@
             "`MATCH: <skill>/<file>, ...`",
             "each `## Shared rules of <skill>` section the rules of\n  that skill",
             "`Arrays HTTP 502` or `503`, `Arrays request failed without a response`",
-            "So is an\n  Alva platform error printed while it renews the token.",
+            "An Alva platform error (`error.status: 401` or `403` in the output) is an\n  access failure: report it and stop, with no manual refresh or catalog\n  lookup.",
             "shorten or\n  drop the one at fault, and do not resend them unchanged.",
             "`NEEDS_CLARIFICATION`: if the user's request itself is ambiguous, ask the\n  user. Otherwise restate the query once with the instrument, measure and\n  window",
             "read the `summary` of each skill whose domain\n  could hold it"

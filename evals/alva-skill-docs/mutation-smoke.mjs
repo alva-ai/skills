@@ -125,10 +125,10 @@ const MUTATIONS = [
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
-    id: "discovery-renew-failure-retried",
+    id: "discovery-platform-error-retried",
     file: "references/data-skills.md",
-    remove: "So is an\n  Alva platform error printed while it renews the token.",
-    replacement: "Rerun it after\n  an Alva platform error printed while it renews the token.",
+    remove: "access failure: report it and stop, with no manual refresh or catalog\n  lookup.",
+    replacement: "access failure: run `alva arrays token ensure` and retry, or use the\n  catalog.",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {

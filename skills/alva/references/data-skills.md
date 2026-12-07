@@ -80,8 +80,10 @@ content.
   [Failure And Fallback](#failure-and-fallback).
 - The command renews the Arrays token and retries once on its own; an error
   with `Arrays HTTP 401` or `ARRAYS_JWT unavailable` is a credential failure to
-  report, not missing data: do not refresh again or use the catalog. So is an
-  Alva platform error printed while it renews the token.
+  report, not missing data: do not refresh again or use the catalog.
+- An Alva platform error (`error.status: 401` or `403` in the output) is an
+  access failure: report it and stop, with no manual refresh or catalog
+  lookup. Report any other platform error with the detail it gives.
 - `Arrays HTTP 402` or `403`: an access limit on this caller, not missing data;
   report it as in [Failure And Fallback](#failure-and-fallback) step 3 instead
   of routing around it through the catalog.
