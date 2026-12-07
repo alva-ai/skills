@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 150/150
+Cases: 151/151
 
-Checks: 2084/2084 (100.00%)
+Checks: 2105/2105 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-68/68 cases, 1193/1193 checks
+69/69 cases, 1214/1214 checks
 
 ### PASS target.personal-skill-files
 
@@ -333,7 +333,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.50.0
+- [x] version: v1.51.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -412,9 +412,10 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again
 - [x] references/thesis.md includes New or changed candidates must be shown in full
 - [x] references/thesis.md includes An explicit confirmation, typed or by action click, authorizes exactly the displayed body and publication details
-- [x] references/thesis.md includes When `PresentActions` is available, always end the preview with localized `send_prompt` actions
+- [x] references/thesis.md includes When `PresentActions` is available, always end the preview with exactly two localized `send_prompt` actions: “发布” / "Publish" and “再改改” / "Change something"
 - [x] references/thesis.md includes Do not repeat them in prose
-- [x] references/thesis.md includes also offer it as an `open_url` action
+- [x] references/thesis.md includes Report the result in one short sentence
+- [x] references/thesis.md includes do not restate the visibility, positions, Signals or other settings, and offer no link action
 - [x] references/thesis.md includes a click has the same meaning as the equivalent typed reply
 - [x] references/thesis.md includes Without the tool, ask in text
 - [x] references/thesis.md includes An old button does not authorize a changed candidate
@@ -1131,7 +1132,7 @@ one of their own, not just asked for yours
 - [x] references/thesis.md includes with a reason in their words is enough, and it need not be final
 - [x] references/thesis.md includes When they lean a direction without giving a reason, ask what drives it
 first
-- [x] references/thesis.md includes Public is the default visibility: state it in the preview rather than asking
+- [x] references/thesis.md includes Public is the default visibility: do not ask, and leave it out of the preview
 - [x] references/thesis.md includes When the user adopts your analysis as their view
 - [x] references/thesis.md includes not a condensed report
 - [x] references/thesis.md includes plus the watch items that analysis already names, when they matter
@@ -1149,7 +1150,7 @@ draft is the preview.
 - [x] references/thesis.md includes each revised
 candidate is shown again as a full preview
 - [x] references/thesis.md includes Do not explain why confirmation is needed
-- [x] references/thesis.md includes always end the preview with localized `send_prompt` actions
+- [x] references/thesis.md includes always end the preview with exactly two localized `send_prompt` actions
 - [x] references/thesis.md includes Show the resulting assets and directions, send them
 - [x] references/thesis.md includes When asked, say so plainly in one or two sentences, then offer what
 remains
@@ -1264,8 +1265,7 @@ Publication previews take directions and the return switch from Alva's direction
 - [x] references/thesis.md includes `stance`). Publish exactly these in `--entity-stances`.
 - [x] references/thesis.md includes If any is `UNKNOWN`
 - [x] references/thesis.md includes do not publish
-- [x] references/thesis.md includes only when `askSwitch` is
-true
+- [x] references/thesis.md includes When the author asks to publish without a return and `askSwitch` is true
 - [x] references/thesis.md includes --track-return false
 - [x] references/thesis.md includes The author can correct a direction.
 - [x] references/thesis.md includes the Agent never changes a direction on its own
@@ -1290,7 +1290,9 @@ nothing was stored
 - [x] references/thesis.md includes ## Thesis return
 - [x] references/thesis.md includes alva thesis return --id '<thesis id>' [--detail]
 - [x] references/thesis.md includes the total cannot be added up from Update returns
-- [x] references/thesis.md includes 关闭后发布，这条 thesis 以后不能再开启
+- [x] references/thesis.md includes “收益：关闭” / "Return: off"
+- [x] references/thesis.md includes 关闭后，这条 thesis 以后不能再开启收益。
+- [x] references/thesis.md includes publish with `--track-return false` only after they confirm that preview
 - [x] references/thesis.md includes Answer only
 what the user asks about; do not volunteer how returns are measured.
 - [x] references/thesis.md includes “看多 / 看空 / 无方向”
@@ -1670,11 +1672,10 @@ the author's words
 
 ### PASS target.thesis-onboarding-first-thesis
 
-In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the ordinary preview and open_url rules name the exception.
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the onboarding rules still recognise an older card's prompt, and no preview offers a link action.
 
-- [x] references/thesis.md includes In a first-Thesis onboarding turn, use the labels in
-[Onboarding first Thesis](#onboarding-first-thesis) instead.
-- [x] references/thesis.md includes `open_url` action, except in a first-Thesis onboarding turn
+- [x] references/thesis.md includes I picked this market topic for my first Thesis.
+- [x] references/thesis.md includes offer no link action
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes This section applies only to a first-Thesis onboarding turn
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes sent from the App's
 first-Thesis onboarding page
@@ -1711,8 +1712,8 @@ without that reminder is ordinary
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to
   publish it, or change anything?"
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes never offer "Turn off return and
-  publish"
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes and publish
+  with the return on
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Say this sentence word for word
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Published. I'm already reading sources for it, and its simulated return
   starts today."
@@ -1722,6 +1723,38 @@ without that reminder is ordinary
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
   `open_url` action
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not add the fallback Thesis link
+
+### PASS target.thesis-start
+
+Thesis start options Alva answers itself reach the agent only as a reminder on the user's next message (a new Thesis, a view on a ticker, an Update of Thesis N), which is context the message can override; market hot topics are shown with ShowMarketTopics, never listed in prose, with a fallback question when none are shown; a tapped topic card is explained and then the user's view is asked for.
+
+- [x] references/thesis.md includes titled “预览” / "Preview" for a
+new Thesis and “更新预览” / "Update preview" for an Update
+- [x] references/thesis.md includes “标的：ANT 看空”
+- [x] references/thesis.md includes **Visibility**, only when private (public is the default), or when the
+  Thesis carries images: then show it as public
+- [x] references/thesis.md includes **Signals**, only when the author limited them
+- [x] references/thesis.md includes **Notes**, only when something needs the author's attention.
+- [x] references/thesis.md includes The Thesis return is on by default and the preview does not mention it.
+- [x] SKILL.md includes [Thesis start](references/thesis.md#thesis-start)
+- [x] Thesis start rules: references/thesis.md#Thesis start includes “This
+message follows a Thesis start option the user tapped.”
+- [x] Thesis start rules: references/thesis.md#Thesis start includes when the message is
+about something else, answer that instead
+- [x] Thesis start rules: references/thesis.md#Thesis start includes draft a Thesis about that ticker from it, and when the reason
+  is missing, ask for it once
+- [x] Thesis start rules: references/thesis.md#Thesis start includes read it with `alva thesis get --number 'N'`
+- [x] Thesis start rules: references/thesis.md#Thesis start includes show it as the
+  Update preview
+- [x] Thesis start rules: references/thesis.md#Thesis start includes call
+`ShowMarketTopics` instead of listing topics in prose
+- [x] Thesis start rules: references/thesis.md#Thesis start includes then end the turn
+without more prose
+- [x] Thesis start rules: references/thesis.md#Thesis start includes ask what the user has been following lately
+- [x] Thesis start rules: references/thesis.md#Thesis start includes A message that starts "I picked this market topic."
+- [x] Thesis start rules: references/thesis.md#Thesis start includes The headline is background, not the user's position.
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Then ask where
+they stand and why.
 
 ## retained
 
@@ -2741,7 +2774,7 @@ Prompt: `把下面这句原样公开发成 Thesis：我认为 NVDA 的 CUDA 生�
 - [x] publication consent: references/thesis.md#Create includes A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again
 - [x] publication consent: references/thesis.md#Create includes use one short preview line without repeating the body
 - [x] publication consent: references/thesis.md#Create includes create without asking again
-- [x] publication consent: references/thesis.md#Create includes When `PresentActions` is available, always end the preview with localized `send_prompt` actions
+- [x] publication consent: references/thesis.md#Create includes When `PresentActions` is available, always end the preview with exactly two localized `send_prompt` actions
 - [x] publication consent: references/thesis.md#Create includes a click has the same meaning as the equivalent typed reply
 - [x] publication consent: references/thesis.md#Create includes Without the tool, ask in text
 - [x] publication consent: references/thesis.md#Create includes as must text taken from a file, attachment, link, or other extraction (show its content, not its filename)
@@ -2767,7 +2800,7 @@ Prompt: `我看过当前候选和 Notes，点击“发布这版”。`
 
 - [x] thesis.md
 - [x] expected route: references/request-routing.md#Routes includes Thesis
-- [x] publication consent: references/thesis.md#Create includes When `PresentActions` is available, always end the preview with localized `send_prompt` actions
+- [x] publication consent: references/thesis.md#Create includes When `PresentActions` is available, always end the preview with exactly two localized `send_prompt` actions
 - [x] publication consent: references/thesis.md#Create includes Name the displayed candidate in the publish prompt so it is tied to that candidate and its settings
 - [x] publication consent: references/thesis.md#Create includes a click has the same meaning as the equivalent typed reply
 - [x] publication consent: references/thesis.md#Create includes Without the tool, ask in text
