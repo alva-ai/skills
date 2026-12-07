@@ -23,7 +23,8 @@ Local record. Primary: alva-backend
 
 - B8 (every creation and Update): body; one line with each asset and its
   direction; positions as today; Notes only when needed; Visibility and
-  Signals only when not default; no Thesis return line and no turn-off
+  Signals only when not default (Visibility is shown as public whenever the
+  Thesis carries images, which the image upload requires to be confirmed); no Thesis return line and no turn-off
   action; only 发布 / 再改改; the preview is 预览 for a new Thesis and 更新预览
   for an Update. When the user asks for no return, show a preview marked as
   not counting the return, say it cannot be turned on later, and publish

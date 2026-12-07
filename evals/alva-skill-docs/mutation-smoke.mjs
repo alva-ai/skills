@@ -863,8 +863,15 @@ const MUTATIONS = [
   {
     id: "thesis-preview-shows-default-visibility",
     file: "references/thesis.md",
-    remove: "- **Visibility**, only when private (public is the default).",
+    remove: "- **Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
     replacement: "- **Visibility** (public by default).",
+    expectFailedCases: ["target.thesis-start"],
+  },
+  {
+    id: "thesis-preview-hides-public-images",
+    file: "references/thesis.md",
+    remove: ", or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
+    replacement: ".",
     expectFailedCases: ["target.thesis-start"],
   },
   {
@@ -1591,7 +1598,7 @@ const MUTATIONS = [
   {
     id: "thesis-preview-shows-summary",
     file: "references/thesis.md",
-    remove: "- **Visibility**, only when private (public is the default).",
+    remove: "- **Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public, since images are uploaded\n  publicly.",
     replacement: "- **Summary** you propose, and **visibility**, only when private.",
     expectFailedCases: ["target.thesis-summary"],
   },

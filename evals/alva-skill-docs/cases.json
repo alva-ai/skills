@@ -3810,7 +3810,7 @@
           "includes": [
             "titled “预览” / \"Preview\" for a\nnew Thesis and “更新预览” / \"Update preview\" for an Update",
             "“标的：ANT 看空”",
-            "**Visibility**, only when private (public is the default).",
+            "**Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public",
             "**Signals**, only when the author limited them",
             "**Notes**, only when something needs the author's attention.",
             "The Thesis return is on by default and the preview does not mention it."

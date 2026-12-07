@@ -602,7 +602,9 @@ author needs to decide on; defaults go unsaid:
   direction, never long/short or 看涨/看跌.
 - **Positions:** each long or short with its share and the cash, per
   [Positions](#positions).
-- **Visibility**, only when private (public is the default).
+- **Visibility**, only when private (public is the default), or when the
+  Thesis carries images: then show it as public, since images are uploaded
+  publicly.
 - **Signals**, only when the author limited them: the kinds and minimum
   importance they chose, in plain words, for example “Signals：只显示基本面和宏观，重要及以上” /
   "Signals: fundamentals and macro only, notable and above".
