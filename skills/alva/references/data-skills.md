@@ -49,59 +49,25 @@ spot gold.
 ### Endpoint discovery
 
 For data the recipes do not cover, including US equity prices outside recipe
-1's parameters, ask Arrays which endpoints answer the need. One read-only call
-returns the selected endpoints' current documents and their skills' shared
-rules; it uses no Alva credits:
+1's parameters, ask Arrays which endpoints answer the need. One read-only
+command returns the selected endpoints' current documents and their skills'
+shared rules; it uses no Alva credits:
 
 ```bash
-alva run --code '(async () => {
-  const http = require("net/http");
-  const { query, context } = require("env").args;
-  if (typeof query !== "string" || !query.trim()) throw new Error("Send a query");
-  const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
-  if (!jwt) throw new Error("ARRAYS_JWT unavailable");
-  const r = await http.fetch("https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + jwt, "Content-Type": "application/json" },
-    body: JSON.stringify(context ? { query, context } : { query })
-  });
-  let body;
-  try { body = r.json(); } catch (e) { body = undefined; }
-  if (!r.ok) {
-    const detail = body && (body.error || body.message);
-    throw new Error("Arrays HTTP " + r.status + (detail ? " " + JSON.stringify(detail).slice(0, 300) : ""));
-  }
-  if (!body || !Array.isArray(body.data)) throw new Error("Unexpected Arrays response");
-  const meta = body.metadata || {};
-  const docs = body.data;
-  const skills = Array.isArray(meta.skill_documents) ? meta.skill_documents : [];
-  const result = meta.result_type || (docs.length > 0 ? "MATCH" : "");
-  const text = (v) => typeof v === "string" && v.trim() !== "";
-  const complete = (d) => d && text(d.skill) && text(d.endpoint) && text(d.content) &&
-    d.endpoint.startsWith(d.skill + "/") && d.endpoint.length > d.skill.length + 1 &&
-    skills.some((s) => s && s.skill === d.skill && text(s.content));
-  if (result === "MATCH" ? docs.length === 0 || !docs.every(complete)
-      : !["NO_MATCH", "NEEDS_CLARIFICATION", "UNSUPPORTED"].includes(result) || docs.length > 0) {
-    throw new Error("Unexpected endpoint-docs result");
-  }
-  return {
-    result,
-    endpoints: docs.map((d) => ({ endpoint: d.endpoint, content: d.content })),
-    skills: skills.map((s) => ({ skill: s.skill, content: s.content }))
-  };
-})();' --args '{"query":"NVDA insider sales over the last 90 days"}'
+alva data-skills discover "NVDA insider sales over the last 90 days"
 ```
 
-`query` states the data needed in one sentence: what, for which instrument or
-entity, over which window. Several needs may share one query. Optional
-`context` adds detail the query leaves out; omit it when the query is enough.
+The query states the data needed in one sentence: what, for which instrument
+or entity, over which window. Several needs may share one query. Optional
+`--context "<text>"` adds detail the query leaves out; omit it when the query
+is enough.
 Write both in your own words with only those retrieval details. Do not paste
 the user's whole message, quote it, or include other private conversation
 content.
 
-- `MATCH`: `endpoints[].content` is the current endpoint contract (the
-  `endpoint` value is `<skill>/<file>`) and `skills[].content` the shared rules
-  of each skill. Write the call from them with the
+- `MATCH: <skill>/<file>, ...`: each `## Endpoint` section is the current
+  endpoint contract and each `## Shared rules of <skill>` section the rules of
+  that skill. Write the call from them with the
   [Calling Arrays](#calling-arrays) script; do not also read `list`, `summary`
   or that endpoint's doc. When a needed sibling endpoint was not returned, read
   that skill's `summary`.
@@ -112,19 +78,20 @@ content.
   saying Arrays lacks the data: read the `summary` of each skill whose domain
   could hold it (VIX is in macro, not under its own name), then follow
   [Failure And Fallback](#failure-and-fallback).
-- 401: rerun `alva arrays token ensure`, then retry once; a second 401 is an
-  authentication failure to report, not missing data.
-- 402 or 403: an access limit on this caller, not missing data; report it as
-  in [Failure And Fallback](#failure-and-fallback) step 3 instead of routing
-  around it through the catalog.
-- 429: rate limited; wait before one retry, then report it.
-- 400: a bad request, not a reason to use the catalog: fix the field it names
-  (`query` and `context` are each capped at 16,384 bytes) and do not resend
-  it unchanged.
-- 502, 503, no response (timeout or dropped connection), an unexpected
-  response, or documents that do not fit the need: use the catalog below. If
-  the catalog cannot be reached either, report a connection failure, not
-  missing data.
+- The command renews the Arrays token and retries once on its own; an error
+  with `Arrays HTTP 401` is an authentication failure to report, not missing
+  data.
+- `Arrays HTTP 402` or `403`: an access limit on this caller, not missing data;
+  report it as in [Failure And Fallback](#failure-and-fallback) step 3 instead
+  of routing around it through the catalog.
+- `Arrays HTTP 429`: rate limited; wait before one retry, then report it.
+- `Arrays HTTP 400`: a bad request, not a reason to use the catalog: fix the
+  query (the query and `--context` are each capped at 16,384 bytes) and do not
+  resend it unchanged.
+- `Arrays HTTP 502` or `503`, `Arrays request failed without a response`,
+  `Unexpected endpoint-docs response`, or documents that do not fit the need:
+  use the catalog below. If the catalog cannot be reached either, report a
+  connection failure, not missing data.
 
 Catalog fallback. Reuse applicable listings and summaries; refresh after an
 environment change or a contract mismatch:
@@ -166,6 +133,7 @@ alva run --code '(async () => {
     start_time: Math.floor(Date.parse("2026-06-01T00:00:00Z") / 1000),
     end_time: Math.floor(Date.now() / 1000) + 180 * 86400
   };
+  if (!path.startsWith("/api/v1/")) throw new Error("path must start with /api/v1/");
   const jwt = require("secret-manager").loadPlaintext("ARRAYS_JWT");
   if (!jwt) throw new Error("ARRAYS_JWT unavailable");
   const qs = Object.keys(params)

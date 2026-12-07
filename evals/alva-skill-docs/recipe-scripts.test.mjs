@@ -19,7 +19,6 @@ function extractScript(marker) {
   return found[0];
 }
 
-const discovery = extractScript("/api/v1/alva/endpoint-docs");
 const shared = extractScript("Array.isArray(args.queries)");
 const arraysCall = extractScript("// from the endpoint document");
 
@@ -65,97 +64,11 @@ function run(code, args, fetchImpl) {
   return { result, calls };
 }
 
-test("discovery keeps endpoint and skill documents on a MATCH", async () => {
-  const { result, calls } = run(discovery, { query: "NVDA insider sales over the last 90 days" }, () =>
-    response(200, {
-      data: [
-        {
-          endpoint: "arrays-data-api-insider/insider-trades",
-          skill: "arrays-data-api-insider",
-          name: "insider-trades",
-          description: "Insider trades",
-          content: "GET /api/v1/insider/trades",
-        },
-      ],
-      metadata: {
-        skill_documents: [{ skill: "arrays-data-api-insider", description: "d", content: "shared rules" }],
-      },
-    }),
-  );
-  const out = await result;
-  assert.equal(out.result, "MATCH");
-  assert.deepEqual(out.endpoints, [
-    { endpoint: "arrays-data-api-insider/insider-trades", content: "GET /api/v1/insider/trades" },
-  ]);
-  assert.deepEqual(out.skills, [{ skill: "arrays-data-api-insider", content: "shared rules" }]);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].init.method, "POST");
-  assert.deepEqual(JSON.parse(calls[0].init.body), { query: "NVDA insider sales over the last 90 days" });
-});
-
-test("discovery passes NO_MATCH through without documents", async () => {
-  const { result } = run(discovery, { query: "weather in Paris" }, () =>
-    response(200, { data: [], metadata: { result_type: "NO_MATCH" } }),
-  );
-  const out = await result;
-  assert.equal(out.result, "NO_MATCH");
-  assert.deepEqual(out.endpoints, []);
-});
-
-test("discovery never reports a bad 200 response as a MATCH", async () => {
-  const bad = [
-    response(200, undefined, { badJson: true }),
-    response(200, { data: [] }),
-    response(200, { data: [], metadata: { result_type: "SOMETHING_NEW" } }),
-    response(200, { data: [], metadata: { result_type: "MATCH" } }),
-    response(200, { metadata: {} }),
-    // A MATCH must carry each endpoint's parent skill document.
-    response(200, {
-      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
-      metadata: {},
-    }),
-    response(200, {
-      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
-      metadata: { skill_documents: [{ skill: "other", content: "rules" }] },
-    }),
-    response(200, {
-      data: [
-        { endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" },
-        { endpoint: "a/c", skill: "a", name: "c", description: "" },
-      ],
-      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
-    }),
-    // Missing skill on both sides must not match by undefined === undefined.
-    response(200, {
-      data: [{ endpoint: "a/b", content: "doc" }],
-      metadata: { skill_documents: [{ content: "rules" }] },
-    }),
-    // The endpoint must name a file inside its skill.
-    response(200, {
-      data: [{ endpoint: "a/", skill: "a", name: "", description: "", content: "doc" }],
-      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
-    }),
-    // The endpoint must belong to the skill it names.
-    response(200, {
-      data: [{ endpoint: "x/b", skill: "a", name: "b", description: "", content: "doc" }],
-      metadata: { skill_documents: [{ skill: "a", content: "rules" }] },
-    }),
-    response(200, {
-      data: [{ endpoint: "a/b", skill: "a", name: "b", description: "", content: "doc" }],
-      metadata: { result_type: "NO_MATCH", skill_documents: [{ skill: "a", content: "rules" }] },
-    }),
-  ];
-  for (const r of bad) {
-    const { result } = run(discovery, { query: "VIX daily closes" }, () => r);
-    await assert.rejects(result, /Unexpected/u);
-  }
-});
-
-test("discovery reports the HTTP status on errors", async () => {
-  const { result } = run(discovery, { query: "VIX daily closes" }, () =>
-    response(401, { error: { code: "UNAUTHORIZED" } }),
-  );
-  await assert.rejects(result, /Arrays HTTP 401/u);
+test("discovery is the toolkit command, not an inline script", () => {
+  // The endpoint-docs call and its checks live in `alva data-skills discover`
+  // (toolkit-ts #243, tested there).
+  assert.match(doc, /alva data-skills discover "NVDA insider sales over the last 90 days"/u);
+  assert.doesNotMatch(doc, /\/api\/v1\/alva\/endpoint-docs/u);
 });
 
 test("a mixed batch keeps the successful entries", async () => {
@@ -333,6 +246,15 @@ test("Arrays call script passes the endpoint's pagination through", async () => 
   assert.deepEqual(page.pagination, more);
   const last = await run(arraysCall, {}, () => response(200, { success: true, data: rows, pagination: { has_more: false } })).result;
   assert.deepEqual(last.pagination, { has_more: false });
+});
+
+test("Arrays call script sends nothing for a path outside /api/v1/", async () => {
+  for (const bad of ["api/v1/stocks/dividends", ".evil.example/api/v1/x", "//evil.example/api/v1/x"]) {
+    const code = arraysCall.replace('"/api/v1/stocks/dividends"', JSON.stringify(bad));
+    const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+    await assert.rejects(result, /path must start with \/api\/v1\//u, bad);
+    assert.equal(calls.length, 0, bad);
+  }
 });
 
 test("Arrays call script reports the status and detail of a failed call", async () => {

@@ -9,8 +9,21 @@
       "target": "corpus",
       "description": "Personal methods use the owner ALFS directory and stay out of shared conversations.",
       "file_includes": [
-        { "file": "SKILL.md", "includes": ["(references/personal-skills.md)"] },
-        { "file": "references/personal-skills.md", "includes": ["~/skills/<slug>/SKILL.md", "enabled: false", "explicitly asks", "group or shared conversation"] }
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "(references/personal-skills.md)"
+          ]
+        },
+        {
+          "file": "references/personal-skills.md",
+          "includes": [
+            "~/skills/<slug>/SKILL.md",
+            "enabled: false",
+            "explicitly asks",
+            "group or shared conversation"
+          ]
+        }
       ]
     },
     {
@@ -1627,7 +1640,7 @@
         }
       ],
       "includes": [
-        "version: v1.49.0",
+        "version: v1.50.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
@@ -2554,35 +2567,32 @@
       "id": "target.endpoint-discovery",
       "group": "target",
       "target": "corpus",
-      "description": "Data outside the recipes is found with one Arrays endpoint-docs call (model-selected endpoint documents plus skill rules); each result type has a next step, and the list/summary/endpoint catalog stays as the fallback.",
+      "description": "Data outside the recipes is found with one `alva data-skills discover` command (model-selected endpoint documents plus skill rules); each result and error has a next step, and the list/summary/endpoint catalog stays as the fallback.",
       "file_includes": [
         {
           "file": "references/data-skills.md",
           "includes": [
             "### Endpoint discovery",
-            "https://data-tools.prd.arrays.org/api/v1/alva/endpoint-docs",
-            "method: \"POST\"",
-            "meta.result_type || (docs.length > 0 ? \"MATCH\" : \"\")",
-            "throw new Error(\"Unexpected endpoint-docs result\")",
-            "docs.length === 0 || !docs.every(complete)",
-            "skills.some((s) => s && s.skill === d.skill && text(s.content))",
-            "d.endpoint.startsWith(d.skill + \"/\") && d.endpoint.length > d.skill.length + 1",
+            "alva data-skills discover \"NVDA insider sales over the last 90 days\"",
             "it uses no Alva credits",
+            "`--context \"<text>\"`",
             "Write both in your own words with only those retrieval details.",
             "Do not paste\nthe user's whole message, quote it, or include other private conversation\ncontent.",
-            "rerun `alva arrays token ensure`, then retry once; a second 401 is an\n  authentication failure to report, not missing data",
+            "each `## Endpoint` section is the current\n  endpoint contract",
+            "renews the Arrays token and retries once on its own; an error\n  with `Arrays HTTP 401` is an authentication failure to report, not missing\n  data",
             "`NO_MATCH` or `UNSUPPORTED`: confirm with `alva data-skills list`",
-            "do not also read `list`, `summary`\nor that endpoint's doc",
+            "do not also read `list`, `summary`\n  or that endpoint's doc",
             "if that also returns `NEEDS_CLARIFICATION`, use the catalog below",
             "confirm with `alva data-skills list` before\n  saying Arrays lacks the data",
-            "402 or 403: an access limit on this caller, not missing data",
-            "429: rate limited; wait before one retry, then report it.",
-            "400: a bad request, not a reason to use the catalog: fix the field it names",
-            "report a connection failure, not\n  missing data",
-            "instead of routing\n  around it through the catalog",
-            "no response (timeout or dropped connection)",
-            "or documents that do not fit the need: use the catalog below",
-            "Catalog fallback."
+            "`Arrays HTTP 402` or `403`: an access limit on this caller, not missing data",
+            "`Arrays HTTP 429`: rate limited; wait before one retry, then report it.",
+            "`Arrays HTTP 400`: a bad request, not a reason to use the catalog: fix the\n  query",
+            "`Arrays request failed without a response`",
+            "`Unexpected endpoint-docs response`, or documents that do not fit the need:\n  use the catalog below",
+            "report a\n  connection failure, not missing data",
+            "instead\n  of routing around it through the catalog",
+            "Catalog fallback.",
+            "if (!path.startsWith(\"/api/v1/\")) throw new Error(\"path must start with /api/v1/\");"
           ]
         },
         {
