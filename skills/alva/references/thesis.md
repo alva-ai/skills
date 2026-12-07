@@ -274,7 +274,7 @@ Otherwise, guide the request to one candidate before confirmation:
    the author's view and the reasons that carry it; add a horizon, risks, or
    invalidation only when the author supplied or picked them. A separate
    drafting plan is unnecessary unless the user asks for one. Public is the
-   default visibility: state it in the preview rather than asking.
+   default visibility: do not ask, and leave it out of the preview.
    When the user adopts your analysis as their view, such as "publish this as
    my view", write it as their viewpoint in their voice, not a condensed
    report: what they believe and why, plus the watch items that analysis
@@ -308,6 +308,43 @@ publish, follow Create below. A candidate already shown as a full publication
 preview is confirmed by that explicit selection; it need not be confirmed
 again.
 
+## Thesis start
+
+Alva's Thesis openings in the App and on the web offer options Alva answers
+itself: personal starters such as "Talk about NVDA" or "Update your PLTR
+view", I have a view, and Show me what's hot. You never see those replies.
+The user's next message then carries a system reminder that starts “This
+message follows a Thesis start option the user tapped in the App.” and says
+what they tapped. Treat it as context for the message; when the message is
+about something else, answer that instead.
+
+- A new Thesis: the message is the user's view; draft it as in
+  [Guided creation](#guided-creation).
+- A view on a ticker: the message answers whether they are bullish or bearish
+  on it and why; draft a Thesis about that ticker from it, and when the reason
+  is missing, ask for it once.
+- An Update of their Thesis N: read it with `alva thesis get --number 'N'`,
+  then draft the scoped Update the message asks for, as in
+  [Existing Thesis lifecycle](#existing-thesis-lifecycle), and show it as the
+  Update preview.
+
+Market hot topics. When the user asks what is hot, trending or being
+discussed in the market, or for topics to start a Thesis from, call
+`ShowMarketTopics` instead of listing topics in prose, then end the turn
+without more prose: Alva shows the topics as cards after your reply. When it
+shows none, ask what the user has been following lately. Without the tool, or
+when it fails, answer briefly in text.
+
+A message that starts "I picked this market topic." (from an older card, "I
+picked this market topic for my first Thesis.") is a topic card the user
+tapped: a recent headline, its summary, tickers and source. Explain the topic
+in two or three short sentences, naming its investment assets by ticker and,
+only where the card supports it, which may benefit or come under pressure
+and why. The headline is background, not the user's position. Then ask where
+they stand and why. Once they state a view of their own, offer to write it as
+their Thesis, as in [Thesis discussion](#thesis-discussion). In a first-Thesis
+onboarding turn, the section below decides instead.
+
 ## Onboarding first Thesis
 
 This section applies only to a first-Thesis onboarding turn: the user's
@@ -336,11 +373,12 @@ still applies; where they differ, this section decides in an onboarding turn.
   ask which point in it they agree with, unless their message already says.
   The article is its author's view, not the user's; draft only what the user
   takes from it.
-- Market topics. A message that starts "I picked this market topic for my
-  first Thesis." is a topic card the App showed the user: a recent headline,
-  its summary, tickers and source. The user picked it because it looks
-  interesting and may not know the story yet. Without research tools, from the
-  card and general background, reply as follows, adding no figures,
+- Market topics. A message that starts "I picked this market topic." (or
+  "I picked this market topic for my first Thesis.") is a topic card the App
+  showed the user: a recent headline, its summary, tickers and source. The
+  user picked it because it looks interesting and may not know the story
+  yet. Without research tools, from the card and general background, reply
+  as follows, adding no figures,
   dates or claims the card does not give.
   First, explain the topic in two or three short sentences and explicitly name
   its investment assets by ticker. Explain which may benefit or come under
@@ -391,10 +429,8 @@ still applies; where they differ, this section decides in an onboarding turn.
   direction). End with the question “要我发布吗，还是再改改？” / "Want me to
   publish it, or change anything?" in the user's language. When
   `PresentActions` is available, offer only the localized `send_prompt`
-  actions “发布” / "Publish" and “再改改” / "Change something", instead of
-  "Publish this version" and "Edit"; never offer "Turn off return and
-  publish", and publish with the return on. Without the tool, ask the same
-  question in text.
+  actions “发布” / "Publish" and “再改改” / "Change something", and publish
+  with the return on. Without the tool, ask the same question in text.
 - After publishing. Say this sentence word for word, in the user's language,
   with nothing before or after it but the card:
   “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
@@ -456,7 +492,7 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
   fails or is rate limited, do not publish: say the directions could not be
   judged just now and offer to try again. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
-- `askSwitch`: show the Thesis return line and the turn-off action (below).
+- `askSwitch`: the return can still be turned off for this Thesis (below).
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
   so its return holds at its current value until a later Update adds one. It
   publishes like any other Update; do not ask for a separate confirmation or
@@ -549,29 +585,38 @@ inconsistencies or unfinished passages in Notes before calling `alva thesis crea
 keeping the body unchanged.
 Notes are not part of the payload; omit them when none.
 
-Present the preview in the user's language:
+Present the preview in the user's language, titled “预览” / "Preview" for a
+new Thesis and “更新预览” / "Update preview" for an Update. Show only what the
+author needs to decide on; defaults go unsaid:
 
 - **Body.** New or changed candidates must be shown in full, as must text taken
   from a file, attachment, link, or other extraction (show its content, not its
   filename). A body already shown in full in this conversation, or typed by the
   user and asked to publish unchanged, is referenced instead, never shown
   again: use one short preview line without repeating the body.
-- **Visibility** (public by default).
-- **Assets:** name each company or ticker with its confirmed direction.
+- **Assets:** one line naming each company or ticker with its confirmed
+  direction, for example “标的：ANT 看空” / "Assets: ANT Bearish"; leave it
+  out when the Thesis has no asset.
   Use localized direction labels: “看多 / 看空 / 无方向” in Chinese, “Bullish / Bearish / No direction” in English
   (`NONE` is no direction). Use the same labels everywhere you name a
   direction, never long/short or 看涨/看跌.
 - **Positions:** each long or short with its share and the cash, per
   [Positions](#positions).
-- **Thesis return**, only when `askSwitch` is true: “Thesis return：默认开启。关闭后发布，这条 thesis 以后不能再开启。”
-  / “Thesis return: on by default. If you publish with it off, it can't be
-  turned on for this thesis later.”
-- **Signals**: all by default, or the kinds and minimum importance the author
-  chose, in plain words, for example “Signals：只显示基本面和宏观，重要及以上” /
+- **Visibility**, only when private (public is the default).
+- **Signals**, only when the author limited them: the kinds and minimum
+  importance they chose, in plain words, for example “Signals：只显示基本面和宏观，重要及以上” /
   "Signals: fundamentals and macro only, notable and above".
 - **Images**, when selected: follow
   [Images in a new public Thesis](#images-in-a-new-public-thesis).
-- **Notes**, when any.
+- **Notes**, only when something needs the author's attention.
+
+The Thesis return is on by default and the preview does not mention it. When
+the author asks to publish without a return and `askSwitch` is true, show the
+preview with the line “收益：关闭” / "Return: off" and the note “关闭后，这条
+thesis 以后不能再开启收益。” / "Once off, the return can't be turned on for this
+thesis later.", and publish with `--track-return false` only after they
+confirm that preview. When `askSwitch` is false the return is already set:
+say so instead of offering it.
 
 Render the selected body as Markdown with its paragraphs and lists intact, not
 inside a Markdown code fence added by the Agent. Preserve formatting, including
@@ -608,17 +653,14 @@ when they change; a wording-only edit reuses unchanged verified IDs and does
 not require extraction.
 Stop if declined.
 
-When `PresentActions` is available, always end the preview with localized
-`send_prompt` actions: “发布这一版” / "Publish this version" and “修改” / "Edit",
-plus “关闭收益并发布” / "Turn off return and publish" only when `askSwitch` is
-true. In a first-Thesis onboarding turn, use the labels in
-[Onboarding first Thesis](#onboarding-first-thesis) instead. Do not repeat them
+When `PresentActions` is available, always end the preview with exactly two
+localized `send_prompt` actions: “发布” / "Publish" and “再改改” / "Change
+something"; the user's message then reads as that label. Do not repeat them
 in prose. Name the displayed candidate in the publish
-prompt so it is tied to that candidate and its settings, including the
-turn-off choice; a click has the same meaning as the equivalent typed reply. Without the tool, ask in text, for
-example “回复「发布」、「关闭收益并发布」或「修改」。” / "Reply “Publish”, “Turn
-off return and publish” or “Edit”.", leaving out the turn-off reply when
-`askSwitch` is false. Turning the return off publishes with
+prompt so it is tied to that candidate and its settings, including a return
+turned off; a click has the same meaning as the equivalent typed reply. Without the tool, ask in text, for
+example “要我发布吗，还是再改改？” / "Want me to publish it, or change
+anything?". Turning the return off publishes with
 `--track-return false`; that choice is part of the confirmed payload, so a
 changed choice needs a new preview and request ID.
 
@@ -691,10 +733,10 @@ The fence above documents the contract only. Required structure:
   from the published Update the block names, so it shows what was stored,
   directions included.
 
-The preview is a completion card, not another confirmation gate. If an
-authoritative HTTPS Thesis URL is available and `PresentActions` is supported,
-also offer it as an `open_url` action, except in a first-Thesis onboarding
-turn; otherwise use the preview card without inventing a URL.
+The preview is a completion card, not another confirmation gate. Report the
+result in one short sentence, such as “已发布。” / "Published.", then the card:
+do not restate the visibility, positions, Signals or other settings, and
+offer no link action.
 
 A published Update ends the same way: after `update` succeeds, read it with
 `thesis get` and emit this block for the new `currentVersion.number`.

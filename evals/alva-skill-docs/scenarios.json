@@ -894,7 +894,7 @@
               "A body already shown in full in this conversation, or typed by the user and asked to publish unchanged, is referenced instead, never shown again",
               "use one short preview line without repeating the body",
               "create without asking again",
-              "When `PresentActions` is available, always end the preview with localized `send_prompt` actions",
+              "When `PresentActions` is available, always end the preview with exactly two localized `send_prompt` actions",
               "a click has the same meaning as the equivalent typed reply",
               "Without the tool, ask in text",
               "as must text taken from a file, attachment, link, or other extraction (show its content, not its filename)"
@@ -944,7 +944,7 @@
             "heading": "Create",
             "label": "publication consent",
             "includes": [
-              "When `PresentActions` is available, always end the preview with localized `send_prompt` actions",
+              "When `PresentActions` is available, always end the preview with exactly two localized `send_prompt` actions",
               "Name the displayed candidate in the publish prompt so it is tied to that candidate and its settings",
               "a click has the same meaning as the equivalent typed reply",
               "Without the tool, ask in text",
