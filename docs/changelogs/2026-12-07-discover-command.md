@@ -19,8 +19,10 @@ Arrays and do not also read the catalog; NEEDS_CLARIFICATION → ask or
 restate once, then the catalog; NO_MATCH / UNSUPPORTED → confirm in the
 catalog before saying the data is missing.
 B3: Error rules key on the command's messages. The command renews the
-Arrays token and retries once on its own, so `Arrays HTTP 401` is an
-authentication failure to report. 402/403, 429 and 400 keep their rules;
+Arrays token and retries once on its own, so `Arrays HTTP 401` or
+`ARRAYS_JWT unavailable` is a credential failure to report, with no second
+refresh; `search.md` keeps the manual refresh for data calls only. A 400 means
+checking both the query and `--context`. 402/403 and 429 keep their rules;
 502/503, `Arrays request failed without a response`,
 `Unexpected endpoint-docs response` or unfitting documents use the catalog.
 B4: The Calling Arrays script refuses a `path` that does not start with
@@ -33,7 +35,7 @@ The endpoint-docs call, its response checks and the credential handling
 move into the CLI, where toolkit-ts #243 tests them (the JWT stays in Jagent;
 only documents return). The skill's discovery script tests and the three
 mutations on its checks are removed; the eval needles follow the new text.
-`data-skills.md` shrinks from 36,870 to 35,198 characters.
+`data-skills.md` shrinks from 36,870 to 35,295 characters.
 
 Risk: the command exists only from Toolkit CLI 1.2.0. This release must pin
 CLI ≥ 1.2.0 (sdk-monorepo `skills/skill/cli.json`) before it reaches a
@@ -42,7 +44,7 @@ sandbox. PRD additionally waits for alva-gateway #1586 and alva-backend
 
 ## 4. Verification
 
-Eval 150/150 (2077 checks), mutation smoke 225/225, eval tests 19/19.
+Eval 150/150 (2080 checks), mutation smoke 229/229, eval tests 19/19.
 The command on PRD (built CLI, test account): "NVDA insider sales over the
 last 90 days" → MATCH insider-transactions in 1.9–2.7 s; "VIX latest level"
 → MATCH macro-index-real-time; "weather forecast for Paris tomorrow" →

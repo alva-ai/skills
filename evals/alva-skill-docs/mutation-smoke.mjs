@@ -15,8 +15,8 @@ const MUTATIONS = [
   {
     id: "discovery-400-uses-catalog",
     file: "references/data-skills.md",
-    remove: "`Arrays HTTP 400`: a bad request, not a reason to use the catalog: fix the",
-    replacement: "`Arrays HTTP 400`: use the catalog below; fix the",
+    remove: "`Arrays HTTP 400`: a bad request, not a reason to use the catalog: check",
+    replacement: "`Arrays HTTP 400`: use the catalog below; check",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -97,10 +97,38 @@ const MUTATIONS = [
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
+    id: "discovery-match-header-wrong",
+    file: "references/data-skills.md",
+    remove: "`MATCH: <skill>/<file>, ...`",
+    replacement: "`result: MATCH`",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-shared-rules-header-wrong",
+    file: "references/data-skills.md",
+    remove: "each `## Shared rules of <skill>` section",
+    replacement: "each `skills[].content` entry",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-502-dropped",
+    file: "references/data-skills.md",
+    remove: "`Arrays HTTP 502` or `503`, ",
+    replacement: "",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
+    id: "discovery-400-context-ignored",
+    file: "references/data-skills.md",
+    remove: "check\n  both the query and `--context`",
+    replacement: "fix\n  the query",
+    expectFailedCases: ["target.endpoint-discovery"],
+  },
+  {
     id: "discovery-401-stops",
     file: "references/data-skills.md",
-    remove: "is an authentication failure to report, not missing",
-    replacement: "means the data is missing, not an authentication failure",
+    remove: "is a credential failure to\n  report, not missing data: do not refresh again",
+    replacement: "is missing data: refresh again",
     expectFailedCases: ["target.endpoint-discovery"],
   },
   {
@@ -372,8 +400,8 @@ const MUTATIONS = [
   {
     id: "search-401-treated-as-blocked",
     file: "references/search.md",
-    remove: "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays),",
-    replacement: "An Arrays 401 means the route is blocked; switch route as above,",
+    remove: "An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)\n",
+    replacement: "An Arrays 401 means the route is blocked; switch route as above\n",
     expectFailedCases: ["issue710.find-original-document"],
   },
   {

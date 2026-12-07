@@ -79,15 +79,15 @@ content.
   could hold it (VIX is in macro, not under its own name), then follow
   [Failure And Fallback](#failure-and-fallback).
 - The command renews the Arrays token and retries once on its own; an error
-  with `Arrays HTTP 401` is an authentication failure to report, not missing
-  data.
+  with `Arrays HTTP 401` or `ARRAYS_JWT unavailable` is a credential failure to
+  report, not missing data: do not refresh again or use the catalog.
 - `Arrays HTTP 402` or `403`: an access limit on this caller, not missing data;
   report it as in [Failure And Fallback](#failure-and-fallback) step 3 instead
   of routing around it through the catalog.
 - `Arrays HTTP 429`: rate limited; wait before one retry, then report it.
-- `Arrays HTTP 400`: a bad request, not a reason to use the catalog: fix the
-  query (the query and `--context` are each capped at 16,384 bytes) and do not
-  resend it unchanged.
+- `Arrays HTTP 400`: a bad request, not a reason to use the catalog: check
+  both the query and `--context` (each is capped at 16,384 bytes), shorten or
+  drop the one at fault, and do not resend them unchanged.
 - `Arrays HTTP 502` or `503`, `Arrays request failed without a response`,
   `Unexpected endpoint-docs response`, or documents that do not fit the need:
   use the catalog below. If the catalog cannot be reached either, report a

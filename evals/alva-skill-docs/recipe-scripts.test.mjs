@@ -44,6 +44,7 @@ class FixedDate extends Date {
 
 function run(code, args, fetchImpl) {
   const calls = [];
+  const secretReads = [];
   const modules = {
     "net/http": {
       fetch: async (url, init) => {
@@ -52,7 +53,12 @@ function run(code, args, fetchImpl) {
       },
     },
     env: { args },
-    "secret-manager": { loadPlaintext: () => "test-jwt" },
+    "secret-manager": {
+      loadPlaintext: () => {
+        secretReads.push("ARRAYS_JWT");
+        return "test-jwt";
+      },
+    },
   };
   const require = (name) => {
     if (!(name in modules)) throw new Error(`unexpected module ${name}`);
@@ -61,7 +67,7 @@ function run(code, args, fetchImpl) {
   const raw = new Script(code).runInNewContext({ require, Date: FixedDate });
   // Copy into this realm so deepStrictEqual compares plain host objects.
   const result = Promise.resolve(raw).then((value) => JSON.parse(JSON.stringify(value)));
-  return { result, calls };
+  return { result, calls, secretReads };
 }
 
 test("discovery is the toolkit command, not an inline script", () => {
@@ -251,8 +257,10 @@ test("Arrays call script passes the endpoint's pagination through", async () => 
 test("Arrays call script sends nothing for a path outside /api/v1/", async () => {
   for (const bad of ["api/v1/stocks/dividends", ".evil.example/api/v1/x", "//evil.example/api/v1/x"]) {
     const code = arraysCall.replace('"/api/v1/stocks/dividends"', JSON.stringify(bad));
-    const { result, calls } = run(code, {}, () => response(200, { data: [] }));
+    const { result, calls, secretReads } = run(code, {}, () => response(200, { data: [] }));
     await assert.rejects(result, /path must start with \/api\/v1\//u, bad);
+    // Neither the JWT read nor a request happens before the guard.
+    assert.equal(secretReads.length, 0, bad);
     assert.equal(calls.length, 0, bad);
   }
 });

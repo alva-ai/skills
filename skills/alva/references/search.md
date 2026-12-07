@@ -18,7 +18,9 @@ not fetch search engines' result pages with raw HTTP requests; use the native
 tool or the SDKs below. Anything publicly reachable on the web is in scope,
 including a public copy of material that sits behind a login or paywall at its
 source; the only limit is defeating a login, paywall or access control itself.
-An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays),
+An Arrays 401 is handled as in [Calling Arrays](data-skills.md#calling-arrays)
+(from `alva data-skills discover`, which already retried, as in
+[Endpoint discovery](data-skills.md#endpoint-discovery)),
 and Pro or subscription gates follow [Failure And Fallback](data-skills.md#failure-and-fallback);
 neither is a blocked route. A specific original the user wants read follows
 [Finding An Original](#finding-an-original).
@@ -280,8 +282,10 @@ Keep these personal reads out of group channels.
    not Arrays X data.
 
 Failures follow [Failure And Fallback](data-skills.md#failure-and-fallback). On
-401, refresh the token as in [Calling Arrays](data-skills.md#calling-arrays); if
-it persists, report the credential block instead of switching to another source.
+401 from a data call, refresh the token as in
+[Calling Arrays](data-skills.md#calling-arrays); if it persists, or
+`alva data-skills discover` reports one,
+report the credential block instead of switching to another source.
 An empty result does not establish that nobody discussed the topic; describe
 the coverage actually checked.
 
