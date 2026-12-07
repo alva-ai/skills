@@ -783,8 +783,9 @@ quoting a Thesis is not a Remix.
    `thesis-id`) and keep its `id`. A Thesis of the user's own is not
    remixed: offer an Update instead, as in
    [Existing Thesis lifecycle](#existing-thesis-lifecycle).
-2. Without the Remix opening (a quote), restate its view in one sentence with
-   its author and directions, then ask whether to use it as is or edit it.
+2. When the Remix starts from a quote (there is no Remix opening), restate
+   its view in one sentence with its author and directions, then ask whether
+   to use it as is or edit it.
    When `PresentActions` is available, offer two localized `send_prompt`
    actions: “直接用” / "Use as is" and “改一改” / "Edit".
 3. "Use as is" goes straight to the publication preview. "Edit" asks what to
