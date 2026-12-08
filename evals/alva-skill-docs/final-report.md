@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 151/151
+Cases: 152/152
 
-Checks: 2105/2105 (100.00%)
+Checks: 2121/2121 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-69/69 cases, 1214/1214 checks
+70/70 cases, 1230/1230 checks
 
 ### PASS target.personal-skill-files
 
@@ -60,6 +60,33 @@ Quoted Thesis questions retain their read-only selected-version route and existi
 - [x] references/thesis.md includes When the returned `media` includes images (`type` `IMAGE`, preferring `url`
 - [x] references/thesis.md includes inspect them by default before answering
 - [x] references/thesis.md includes note what could not be viewed
+
+### PASS target.thesis-remix
+
+A Thesis Remix routes to the Thesis reference, copies the view with new-Thesis defaults, keeps authorship, and publishes with the source's opaque id.
+
+- [x] SKILL.md includes [Remix](references/thesis.md#remix), not a Playbook remix
+- [x] references/request-routing.md includes ([Remix](thesis.md#remix)), not a Playbook remix
+- [x] references/thesis.md includes A Remix of Thesis N, written by someone else
+- [x] references/thesis.md includes own Thesis from it starts a [Remix](#remix), which still publishes only after
+its preview is confirmed.
+- [x] references/thesis.md includes From a quote,
+   copy the version the user quoted
+- [x] references/thesis.md includes A Thesis of the user's own is not
+   remixed: offer an Update instead
+- [x] references/thesis.md includes "Use as is" goes straight to the publication preview
+- [x] references/thesis.md includes Keep the
+   source's weights only while its assets and directions are unchanged
+- [x] references/thesis.md includes Images are not copied.
+- [x] references/thesis.md includes Every copied claim becomes the user's own; [Authorship](#authorship)
+- [x] references/thesis.md includes “改写自 alice 的观点” / "Remixed from alice's thesis"
+- [x] references/thesis.md includes “沿用原 Thesis” / "kept from the original Thesis"
+- [x] references/thesis.md includes `--remixed-from '<source id>'`: the source's `id`, never its number.
+- [x] references/thesis.md includes A source that has since turned private or
+been deleted still publishes.
+- [x] references/thesis.md includes `THESIS_REMIX_OWN`
+- [x] references/thesis.md includes `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
+names no released Thesis
 
 ### PASS target.worldline-feature-media
 
@@ -333,7 +360,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.51.0
+- [x] version: v1.52.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
