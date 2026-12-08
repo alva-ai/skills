@@ -2798,7 +2798,7 @@
             "with a blank line between paragraphs",
             "touches only what the author asked to change",
             "a length or format the author asked for wins over the defaults here",
-            "The first line always names the asset or theme and the author's direction.",
+            "The first line always names the asset or theme and the author's direction\n  (for a [research Thesis](#research-theses), the subject it follows).",
             "tests, risks, data or framing, goes in Notes as a suggestion.",
             "Keep it short: about 50 words (about 100 Chinese characters)",
             "Lead into it with at most one short line"
@@ -3129,7 +3129,6 @@
             "alva thesis return --id '<thesis id>' [--detail]",
             "the total cannot be added up from Update returns",
             "“收益：关闭” / \"Return: off\"",
-            "关闭后，这条 thesis 以后不能再开启收益。",
             "publish with `--track-return false` only after they confirm that preview",
             "Answer only\nwhat the user asks about; do not volunteer how returns are measured.",
             "“看多 / 看空 / 无方向”",
@@ -3164,6 +3163,34 @@
           "file": "SKILL.md",
           "includes": [
             "[Thesis return](references/thesis.md#thesis-return)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target.thesis-research",
+      "group": "target",
+      "target": "corpus",
+      "description": "A user who wants to follow a subject without a view is offered a research Thesis, not pushed to a side; its preview says it tracks no return and records no direction; a view or a return request offers an Update that turns the return on.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "[research Thesis](references/thesis.md#research-theses), never push for a side"
+          ]
+        },
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "#### Research Theses",
+            "is not pushed to pick a side: offer a\n[research Thesis](#research-theses).",
+            "- `research`: publishing the draft as is makes or keeps a",
+            "When `research` is true, an `UNKNOWN` stance does not stop publication.",
+            "“收益：不计算（研究类 thesis）” / \"Return: not tracked (research Thesis)\"",
+            "“研究类 thesis 不记录方向；想计算收益，可以开启收益。”",
+            "“收益：从这条 Update 开始计算” / \"Return: starts with this Update\"",
+            "publishes with `--track-return true`. Earlier Updates do not count, and the\n  return cannot be turned off again.",
+            "- **Start a return on a research Thesis**: an Update with"
           ]
         }
       ]
@@ -3700,7 +3727,7 @@
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
             "ask which point in it they agree with",
-            "Leave out Visibility,\n  Positions, the Thesis return line and Signals",
+            "Leave out Visibility,\n  Positions, Signals and the Thesis return line (except a\n  [research Thesis](#research-theses)'s)",
             "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
             "and publish\n  with the return on",
