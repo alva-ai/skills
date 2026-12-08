@@ -780,9 +780,7 @@ view. It starts in one of two ways:
   Thesis and asked whether to use it as is or edit it; the next message
   carries a [Thesis start](#thesis-start) reminder naming Thesis N.
 - From a quoted Thesis, when the user asks to write their own Thesis from it,
-  such as "write my own from this" or "remix this". The request may come
-  turns after the quote: it applies to the Thesis the conversation is about.
-  When several Theses were quoted and the request does not say which, ask.
+  such as "write my own from this" or "remix this".
 
 Asking about, agreeing with, or quoting a Thesis is not a Remix.
 

@@ -32,8 +32,8 @@ See the primary record ("skills" checklist item).
   "Remixed from alice's thesis" (the App's source label), and kept weights
   are marked “沿用原 Thesis” / "kept from the original Thesis".
 - The two starts are spelled out (Remix button with its Thesis start
-  reminder; a quoted Thesis), including a request that comes turns after the
-  quote, and asking when several Theses were quoted.
+  reminder; a quoted Thesis). Following a request made turns after the
+  quote, or asking which of several quotes, is left to the model: no rule.
 - "Edit" offers its quick options as actions (PRD: 给几个快捷选项); the draft
   translates a source in another language; weights the user gives win.
 - `THESIS_REMIX_SOURCE_NOT_FOUND` no longer says the original was deleted:
