@@ -450,7 +450,9 @@ still applies; where they differ, this section decides in an onboarding turn.
   publish it, or change anything?" in the user's language. When
   `PresentActions` is available, offer only the localized `send_prompt`
   actions “发布” / "Publish" and “再改改” / "Change something", and publish
-  with the return on. Without the tool, ask the same question in text.
+  with the return on. The exception is a research Thesis's draft
+  (`returnPreview.research` true): publish it without `--track-return`, which
+  leaves the return off. Without the tool, ask the same question in text.
 - After publishing. Say this sentence word for word, in the user's language,
   with nothing before or after it but the card:
   “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
@@ -509,9 +511,11 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 
 - `stances`: the direction each asset will be stored with (`assetId`,
   `stance`). Publish exactly these in `--entity-stances`. If any is `UNKNOWN`, or the call
-  fails or is rate limited, do not publish (except an `UNKNOWN` on a
-  [research Thesis](#research-theses)): say the directions could not be
-  judged just now and offer to try again. A direction the author corrected
+  fails or is rate limited, do not publish: say the directions could not be
+  judged just now and offer to try again. The one exception is an `UNKNOWN`
+  stance when `research` is true and the return stays off
+  ([research Thesis](#research-theses)); a failed or rate-limited call always
+  stops publication. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
 - `askSwitch`: the return can still be turned off for this Thesis (below).
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
@@ -559,9 +563,9 @@ view. A new Thesis is created as one when it has no long or short, or when
 the author turns its return off; an existing Thesis whose `tracking` is `OFF`
 stays one. `returnPreview.research` reports the first and last case.
 
-- When `research` is true, an `UNKNOWN` stance does not stop publication.
-  The preview's Assets line names the tickers with no direction label, there
-  is no Positions line, and it adds
+- When `research` is true and the return stays off, an `UNKNOWN` stance does
+  not stop publication. The preview's Assets line names the tickers with no
+  direction label, there is no Positions line, and it adds
   “收益：不计算（研究类 thesis）” / "Return: not tracked (research Thesis)".
   On an Update to a research Thesis, and on a new one whose body states a
   long or short, add the Notes line
@@ -570,10 +574,13 @@ stays one. `returnPreview.research` reports the first and last case.
 - When the author states a view or asks for a return on a research draft or
   Thesis, offer to turn the return on with the directions they gave. For a
   new draft, put the view in the body and run `asset-candidates` again; once
-  `research` is false it previews and publishes like any Thesis. For an
-  existing research Thesis, the Update preview line is
-  “收益：从这条 Update 开始计算” / "Return: starts with this Update", and it
-  publishes with `--track-return true`. Earlier Updates do not count, and the
+  `research` is false it previews and publishes like any Thesis. To turn the
+  return on without a stated direction (a new draft: `create --track-return
+  true`), or once the author confirms turning on an existing research
+  Thesis's return (an Update), preview it like any Thesis's, with direction
+  labels from `returnPreview.stances` and Positions. An Update's return line
+  is “收益：从这条 Update 开始计算” / "Return: starts with this Update". Both
+  publish with `--track-return true`. Earlier Updates do not count, and the
   return cannot be turned off again.
 
 #### Positions
@@ -738,7 +745,7 @@ with the exact payload as `--request-id`; a changed intent requires a new UUID.
 Use confirmed catalog IDs and directions directly:
 
 ```sh
-alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--entity-ids '<id,id>' --entity-stances '[{"assetId":"asset_003wvwb8","stance":"BEARISH"}]'] [--track-return false] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
+alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--entity-ids '<id,id>' --entity-stances '[{"assetId":"asset_003wvwb8","stance":"BEARISH"}]'] [--track-return <true|false>] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
 alva thesis get --id '<returned id>'
 ```
 
@@ -749,13 +756,14 @@ bytes; reject invalid, empty, or oversized input without
 truncation. Treat every returned ID as an opaque string: copy it exactly, and
 never parse, build or convert it.
 Send `--entity-stances` as JSON with the confirmed `assetId` strings and the
-confirmed stances (`BULLISH`, `BEARISH` or `NONE`: `returnPreview.stances`
-plus any author correction), paired with
+confirmed stances (`BULLISH`, `BEARISH` or `NONE`, or `UNKNOWN` on a
+[research Thesis](#research-theses): `returnPreview.stances` plus any author
+correction), paired with
 `--entity-ids` in the confirmed order. Do not pass a stance for an
 entity absent from the confirmed ID list. When the user supplied ticker symbols,
 preserve their order, but do not send a resolved asset again via
-`--tickers`. If a supplied ticker remains unresolved, clarify it before
-creation; do not silently create an asset with an `UNKNOWN` stance. Reuse the
+`--tickers`. If a supplied ticker remains unresolved (no asset ID), clarify
+it before creation; do not silently create it with an `UNKNOWN` stance. Reuse the
 same request ID only while the full confirmed payload is unchanged.
 
 A new Thesis shows every Signal. Pass `--signal-kinds` and/or

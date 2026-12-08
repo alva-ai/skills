@@ -3185,11 +3185,11 @@
             "#### Research Theses",
             "is not pushed to pick a side: offer a\n[research Thesis](#research-theses).",
             "- `research`: publishing the draft as is makes or keeps a",
-            "When `research` is true, an `UNKNOWN` stance does not stop publication.",
+            "When `research` is true and the return stays off, an `UNKNOWN` stance does\n  not stop publication",
             "“收益：不计算（研究类 thesis）” / \"Return: not tracked (research Thesis)\"",
             "“研究类 thesis 不记录方向；想计算收益，可以开启收益。”",
             "“收益：从这条 Update 开始计算” / \"Return: starts with this Update\"",
-            "publishes with `--track-return true`. Earlier Updates do not count, and the\n  return cannot be turned off again.",
+            "publish with `--track-return true`. Earlier Updates do not count, and the\n  return cannot be turned off again.",
             "- **Start a return on a research Thesis**: an Update with"
           ]
         }

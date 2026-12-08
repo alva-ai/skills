@@ -54,6 +54,16 @@ it. No CLI surface changes beyond the toolkit's agent help
   Kept "publish with the return on" in onboarding (a mutation pins that
   onboarding never offers the turn-off). Left `agent-routine.md` as is.
 
+- PR review (alva-bot01, gemini): the `UNKNOWN` exception now holds only
+  when `research` is true and the return stays off, and never for a failed
+  or rate-limited call; the create payload accepts `UNKNOWN` there and the
+  template shows `--track-return <true|false>`; turning the return on (a new
+  draft without a direction via `create --track-return true`, or an
+  Update) previews directions and Positions like any Thesis; onboarding
+  publishes a research draft without `--track-return`. A second cold-read
+  audit's four findings were applied. `skill-doc-eval` all pass,
+  `mutation-smoke` 240/240, `audit.sh` clean.
+
 ## 8. Remaining work
 
 - Release with the toolkit after the gateway deploys `research`. Where
