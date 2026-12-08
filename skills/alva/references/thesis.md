@@ -785,7 +785,10 @@ view. It starts in one of two ways:
 Asking about, agreeing with, or quoting a Thesis is not a Remix.
 
 1. Read the source with `alva thesis get --number 'N'` (from the reminder, or
-   a quote's `thesis-id`) and keep its `id`. A Thesis of the user's own is not
+   a quote's `thesis-id`) and keep its `id` for `--remixed-from`. From a quote,
+   copy the version the user quoted: read it with
+   `alva thesis version get --number 'N' --version 'V'` (the quote's
+   `author-version-id`). A Thesis of the user's own is not
    remixed: offer an Update instead, as in
    [Existing Thesis lifecycle](#existing-thesis-lifecycle).
 2. From a quote only, do what the opening does: restate its view in one
@@ -794,17 +797,16 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    `send_prompt` actions: “直接用” / "Use as is" and “改一改” / "Edit".
 3. "Use as is" goes straight to the publication preview. "Edit" asks what to
    change, offering the direction, a reason, an asset and the horizon as
-   localized `send_prompt` actions when `PresentActions` is available. The
-   user may also say what to change directly. Revise only what they ask for.
+   localized `send_prompt` actions when `PresentActions` is available. Revise
+   only what the user asks for.
 4. Draft in the user's language, translating the source when it is in
    another. Copy the view: the body and its assets and directions. Keep the
-   source's weights only while its assets and directions are unchanged, and
-   weights the user gives win. Images are not copied. Visibility, the return
+   source's weights only while its assets and directions are unchanged.
+   Images are not copied. Visibility, the return
    switch and Signals take a new Thesis's defaults; Alva writes a new
    summary.
-5. Authorship holds: the user becomes the author of every claim they
-   publish, so add no claim of your own; suggest additions in Notes as in
-   [Authorship](#authorship).
+5. Every copied claim becomes the user's own; [Authorship](#authorship)
+   applies as to any Thesis.
 6. The preview follows [Publication preview](#publication-preview) and
    [Confirmation](#confirmation) and adds one line naming the source:
    “改写自 alice 的观点” / "Remixed from alice's thesis". Weights kept from

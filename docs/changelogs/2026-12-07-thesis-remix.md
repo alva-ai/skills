@@ -44,3 +44,10 @@ See the primary record ("skills" checklist item).
   confirmed.
 - `node evals/alva-skill-docs/skill-doc-eval.mjs`: 152/152 cases, 2121/2121
   checks.
+- Trimmed what other rules already cover: the user naming the change
+  directly, the user's weights (Positions), and the Authorship restatement
+  (one line: copied claims become the user's). Kept the translation line: it
+  overrides the body-preservation rule, as the PRD asks.
+- Review (alva-bot01): a quote-started Remix copies the quoted version
+  (`alva thesis version get --number --version`), keeping the Thesis `id`
+  for `--remixed-from`. Evals 152/152, 2121/2121 checks.
