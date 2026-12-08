@@ -513,9 +513,9 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
   `stance`). Publish exactly these in `--entity-stances`. If any is `UNKNOWN`, or the call
   fails or is rate limited, do not publish: say the directions could not be
   judged just now and offer to try again. The one exception is an `UNKNOWN`
-  stance when `research` is true and the return stays off
-  ([research Thesis](#research-theses)); a failed or rate-limited call always
-  stops publication. A direction the author corrected
+  stance when `research` is true ([research Thesis](#research-theses)),
+  whether the return stays off or the author turns it on without a
+  direction; a failed or rate-limited call always stops publication. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
 - `askSwitch`: the return can still be turned off for this Thesis (below).
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
@@ -564,7 +564,10 @@ the author turns its return off; an existing Thesis whose `tracking` is `OFF`
 stays one. `returnPreview.research` reports the first and last case.
 
 - When `research` is true and the return stays off, an `UNKNOWN` stance does
-  not stop publication. The preview's Assets line names the tickers with no
+  not stop publication. A write that leaves the return off (this, or
+  `--track-return false`) stores every stance as `UNKNOWN`, whatever
+  `returnPreview.stances` suggested: after publishing, verify `UNKNOWN` for
+  each retained asset. The preview's Assets line names the tickers with no
   direction label, there is no Positions line, and it adds
   “收益：不计算（研究类 thesis）” / "Return: not tracked (research Thesis)".
   On an Update to a research Thesis, and on a new one whose body states a
@@ -581,7 +584,10 @@ stays one. `returnPreview.research` reports the first and last case.
   labels from `returnPreview.stances` and Positions. An Update's return line
   is “收益：从这条 Update 开始计算” / "Return: starts with this Update". Both
   publish with `--track-return true`. Earlier Updates do not count, and the
-  return cannot be turned off again.
+  return cannot be turned off again. A ticker left `UNKNOWN` holds no
+  position; when none has a direction, the return line is instead
+  “收益：已开启，有做多或做空后开始计算” / "Return: on; it starts once the
+  Thesis has a long or short".
 
 #### Positions
 
@@ -756,9 +762,9 @@ bytes; reject invalid, empty, or oversized input without
 truncation. Treat every returned ID as an opaque string: copy it exactly, and
 never parse, build or convert it.
 Send `--entity-stances` as JSON with the confirmed `assetId` strings and the
-confirmed stances (`BULLISH`, `BEARISH` or `NONE`, or `UNKNOWN` on a
-[research Thesis](#research-theses): `returnPreview.stances` plus any author
-correction), paired with
+confirmed stances (`BULLISH`, `BEARISH` or `NONE`, or `UNKNOWN` where
+[Research Theses](#research-theses) allows it: `returnPreview.stances` plus
+any author correction), paired with
 `--entity-ids` in the confirmed order. Do not pass a stance for an
 entity absent from the confirmed ID list. When the user supplied ticker symbols,
 preserve their order, but do not send a resolved asset again via
@@ -773,7 +779,8 @@ in [Signal settings](#signal-settings).
 ## Created Thesis preview
 
 After creation, verify the `stance` of each `currentVersion.assets` entry
-against the confirmed directions; report any mismatch instead of claiming that
+against the confirmed directions (`UNKNOWN` after a write that leaves the
+return off, per [Research Theses](#research-theses)); report any mismatch instead of claiming that
 direction was saved. After creation, `thesis get` is the sole source for the
 preview: it gives the Thesis `number` and `currentVersion.number`. Never
 substitute `currentVersion.materialVersionId` for the version.

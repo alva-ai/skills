@@ -64,6 +64,14 @@ it. No CLI surface changes beyond the toolkit's agent help
   audit's four findings were applied. `skill-doc-eval` all pass,
   `mutation-smoke` 240/240, `audit.sh` clean.
 
+- Second PR review round (alva-bot01): an `UNKNOWN` stance is allowed
+  whenever `research` is true, including turning the return on without a
+  direction (its return line says it starts once the Thesis has a long or
+  short); a write that leaves the return off (`research` true, or
+  `--track-return false`) is verified as `UNKNOWN` on readback, not as the
+  classifier's stances. Evals: all pass, mutation-smoke 240/240, audit
+  clean.
+
 ## 8. Remaining work
 
 - Release with the toolkit after the gateway deploys `research`. Where
