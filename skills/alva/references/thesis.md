@@ -795,10 +795,11 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    sentence with its author and directions, then ask whether to use it as is
    or edit it. When `PresentActions` is available, offer two localized
    `send_prompt` actions: “直接用” / "Use as is" and “改一改” / "Edit".
-3. "Use as is" goes straight to the publication preview. "Edit" asks what to
-   change, offering the direction, a reason, an asset and the horizon as
-   localized `send_prompt` actions when `PresentActions` is available. Revise
-   only what the user asks for.
+3. "Use as is" goes straight to the publication preview. "Edit" asks only
+   “你想改哪里？” / "What would you like to change?", offering the direction,
+   a reason, an asset and the horizon as localized `send_prompt` actions when
+   `PresentActions` is available, not also in prose. Revise only what the
+   user asks for.
 4. Draft in the user's language, translating the source when it is in
    another. Copy the view: the body and its assets and directions. Keep the
    source's weights only while its assets and directions are unchanged.
@@ -810,7 +811,18 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
 6. The preview follows [Publication preview](#publication-preview) and
    [Confirmation](#confirmation) and adds one line naming the source:
    “改写自 alice 的观点” / "Remixed from alice's thesis". Weights kept from
-   the source are marked “沿用原 Thesis” / "kept from the original Thesis".
+   the source are marked “沿用原 Thesis” / "kept from the original Thesis",
+   for example “仓位：QQQ 看空 100%（沿用原 Thesis）”. When the source gives
+   a horizon relative to its own date, such as “未来 1–2 周”, and is not from
+   today, say in one Notes line that readers will count it from today.
+
+The user is publishing their own view, so speak of it that way. Name the
+source by its author, “alice 的观点” / "alice's thesis", never “原文” / "the
+original text" or “版本” / "version", and say nothing about how a Remix works
+inside. Do not announce steps such as reading the source or publishing: the
+opening, the preview and the published Thesis card say enough. Each Remix
+stands on its own: do not mention Theses published earlier in the
+conversation, an earlier Remix of the same source included.
 
 Publish with the `create` command in [Confirmation](#confirmation), adding
 `--remixed-from '<source id>'`: the source's `id`, never its number.

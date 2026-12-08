@@ -108,7 +108,12 @@
             "`--remixed-from '<source id>'`: the source's `id`, never its number.",
             "A source that has since turned private or\nbeen deleted still publishes.",
             "`THESIS_REMIX_OWN`",
-            "`THESIS_REMIX_SOURCE_NOT_FOUND` means the value\nnames no released Thesis"
+            "`THESIS_REMIX_SOURCE_NOT_FOUND` means the value\nnames no released Thesis",
+            "asks only\n   “你想改哪里？” / \"What would you like to change?\"",
+            "“仓位：QQQ 看空 100%（沿用原 Thesis）”",
+            "never “原文”",
+            "Do not announce steps such as reading the source or publishing",
+            "Each Remix\nstands on its own"
           ]
         }
       ]
