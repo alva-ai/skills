@@ -3679,7 +3679,7 @@
       "id": "target.thesis-onboarding-first-thesis",
       "group": "target",
       "target": "corpus",
-      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the onboarding rules still recognise an older card's prompt, and no preview offers a link action.",
+      "description": "In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by the general market topic card rules, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the onboarding rules still recognise an older card's prompt, and no preview offers a link action.",
       "section_includes": [
         {
           "file": "references/thesis.md",
@@ -3695,21 +3695,6 @@
             "Do not start research or\n  evidence work unless the user asks for it",
             "bring the conversation back to this Thesis",
             "ask which point in it they agree with",
-            "may not know the story yet",
-            "two opposing investment viewpoints about the same named",
-            "“看多观点” / \"Bull case\" and “看空观点” /\n  \"Bear case\"",
-            "Each case must explicitly name its investment assets and\n  direction",
-            "“认同看多” / \"Agree with bull case\" and “认同看空” / \"Agree with bear case\"",
-            "Each prompt must include its matching bull or bear case",
-            "\"Which case do you agree with? You can also write\n  your own view directly.\"",
-            "Attach as assets only the tickers the user's selected case or own view is",
-            "publish them as the user's view before they choose",
-            "Then call `PresentActions` with exactly two localized `send_prompt`",
-            "A case-choice tap is the user's selected leaning: draft immediately",
-            "headline is background, not an investment",
-            "Do not offer a third \"My own view\" button",
-            "For a directly typed view, use only assets the user's words unambiguously",
-            "If that is unclear, ask which asset",
             "Leave out Visibility,\n  Positions, the Thesis return line and Signals",
             "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
@@ -3719,7 +3704,8 @@
             "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
             "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`",
             "do not offer an\n  `open_url` action",
-            "do not add the fallback Thesis link"
+            "do not add the fallback Thesis link",
+            "Answer a topic card as in\n  [Market topic cards](#market-topic-cards)"
           ]
         }
       ],
@@ -3839,7 +3825,7 @@
       "id": "target.thesis-start",
       "group": "target",
       "target": "corpus",
-      "description": "Thesis start options Alva answers itself reach the agent only as a reminder on the user's next message (a new Thesis, a view on a ticker, an Update of Thesis N), which is context the message can override; market hot topics are shown with ShowMarketTopics, never listed in prose, with a fallback question when none are shown; a tapped topic card is explained and then the user's view is asked for.",
+      "description": "Thesis start options Alva answers itself reach the agent only as a reminder on the user's next message (a new Thesis, a view on a ticker, an Update of Thesis N, an Update of a Thesis not picked yet, a Remix), which is context the message can override; the reminders name the App's language, which wins unless the user writes in another; market hot topics are shown with ShowMarketTopics, never listed in prose, with a fallback question when none are shown; a tapped topic card, on every surface, is explained from the card first, then shown as a labeled Bull case and Bear case about named assets with exactly two agree buttons and an invitation to type a view, a case tap drafts at once, and only the tickers the chosen case or the user's own view is about are attached.",
       "section_includes": [
         {
           "file": "references/thesis.md",
@@ -3855,8 +3841,28 @@
             "then end the turn\nwithout more prose",
             "ask what the user has been following lately",
             "A message that starts \"I picked this market topic.\"",
-            "The headline is background, not the user's position.",
-            "Then ask where\nthey stand and why."
+            "Update one of my theses\n(Alva then shows the user's Theses as cards to pick from)",
+            "An Update of one of their Theses, not picked yet",
+            "matches none or several of them, ask which one",
+            "These reminders, and the market topic card reminder below, name the App's\nlanguage: reply in it unless the user writes their own message in another\nlanguage.",
+            "“This message is a market topic card the user tapped.”",
+            "Answer it as\nfollows on every surface",
+            "without\nresearch in this turn, adding no figures, dates or claims the card does not\ngive.",
+            "may not know the story yet",
+            "two opposing investment viewpoints about the same named",
+            "“看多观点” / \"Bull case\" and “看空观点” /\n\"Bear case\"",
+            "Each case must explicitly name its investment assets and\ndirection",
+            "“认同看多” / \"Agree with bull case\" and “认同看空” / \"Agree with bear case\"",
+            "Each prompt must include its matching bull or bear case",
+            "\"Which case do you agree with? You can also write\nyour own view directly.\"",
+            "Attach as assets only the tickers the user's selected case or own view is",
+            "publish them as the user's view before they choose",
+            "Then call `PresentActions` with exactly two localized `send_prompt`",
+            "A case-choice tap is the user's selected leaning: draft immediately",
+            "headline is background, not an investment",
+            "Do not offer a third \"My own view\" button",
+            "For a directly typed view, use only assets the user's words unambiguously",
+            "If that is unclear, ask which asset"
           ]
         }
       ],
