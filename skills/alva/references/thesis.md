@@ -797,10 +797,10 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    When `PresentActions` is available, offer two localized `send_prompt`
    actions: “直接用” / "Keep as is" and “改一改” / "Change something".
 3. Keeping it as is goes straight to the publication preview. Changing it
-   asks only “你想改哪里？” / "What would you like to change?", offering the direction,
-   a reason, an asset and the horizon as localized `send_prompt` actions when
-   `PresentActions` is available, not also in prose. Revise only what the
-   user asks for.
+   asks only “你想改哪里？” / "What would you like to change?". When
+   `PresentActions` is available, offer four `send_prompt` actions, not also
+   in prose: “改方向” / "Direction", “改理由” / "Reasons", “换标的” /
+   "Ticker" and “改时间” / "Time frame". Revise only what the user asks for.
 4. Draft in the user's language, translating the source when it is in
    another. Copy the view: the body and its assets and directions. Keep the
    source's weights only while its assets and directions are unchanged.
@@ -812,8 +812,9 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
 6. The preview follows [Publication preview](#publication-preview) and
    [Confirmation](#confirmation) and adds one line naming the source:
    “改写自 alice 的观点” / "Remixed from alice's thesis". Weights kept from
-   the source are marked “沿用原 Thesis” / "kept from the original Thesis",
-   for example “仓位：QQQ 看空 100%（沿用原 Thesis）”. When the source gives
+   the source are marked with its author, for example
+   “仓位：QQQ 看空 100%（沿用 alice 的仓位）” / "Positions: Bearish QQQ 100%
+   (kept from alice's thesis)". When the source gives
    a horizon relative to its own date, such as “未来 1–2 周”, and is not from
    today, say in one Notes line that readers will count it from today.
 
