@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 152/152
 
-Checks: 2121/2121 (100.00%)
+Checks: 2127/2127 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-70/70 cases, 1230/1230 checks
+70/70 cases, 1236/1236 checks
 
 ### PASS target.personal-skill-files
 
@@ -360,7 +360,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.52.0
+- [x] version: v1.53.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -1699,7 +1699,7 @@ the author's words
 
 ### PASS target.thesis-onboarding-first-thesis
 
-In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by explaining the topic with both sides and then asking where the user stands, attaches only the tickers the user's view is about, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the onboarding rules still recognise an older card's prompt, and no preview offers a link action.
+In a first-Thesis onboarding turn (the user's message carries the App onboarding page's system reminder) Alva replies in the App's language, never announces its steps or names the skill and never sets an answer length, drafts fast from the user's words without unasked research, keeps to the Thesis, reads a link and asks which point the user takes from it, answers an App topic card by the general market topic card rules, shows a light preview ending with Publish / Change something and never the turn-off action, and after publishing says the completion sentence word for word before the card with no next step, no other suggestion, no open_url action and no fallback link; the onboarding rules still recognise an older card's prompt, and no preview offers a link action.
 
 - [x] references/thesis.md includes I picked this market topic for my first Thesis.
 - [x] references/thesis.md includes offer no link action
@@ -1716,24 +1716,6 @@ without that reminder is ordinary
   evidence work unless the user asks for it
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes ask which point in it they agree with
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes may not know the story yet
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes two opposing investment viewpoints about the same named
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “看多观点” / "Bull case" and “看空观点” /
-  "Bear case"
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Each case must explicitly name its investment assets and
-  direction
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case"
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Each prompt must include its matching bull or bear case
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Which case do you agree with? You can also write
-  your own view directly."
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Attach as assets only the tickers the user's selected case or own view is
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes publish them as the user's view before they choose
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Then call `PresentActions` with exactly two localized `send_prompt`
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes A case-choice tap is the user's selected leaning: draft immediately
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes headline is background, not an investment
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Do not offer a third "My own view" button
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes For a directly typed view, use only assets the user's words unambiguously
-- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes If that is unclear, ask which asset
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Leave out Visibility,
   Positions, the Thesis return line and Signals
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to
@@ -1750,10 +1732,12 @@ without that reminder is ordinary
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not offer an
   `open_url` action
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes do not add the fallback Thesis link
+- [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Answer a topic card as in
+  [Market topic cards](#market-topic-cards)
 
 ### PASS target.thesis-start
 
-Thesis start options Alva answers itself reach the agent only as a reminder on the user's next message (a new Thesis, a view on a ticker, an Update of Thesis N), which is context the message can override; market hot topics are shown with ShowMarketTopics, never listed in prose, with a fallback question when none are shown; a tapped topic card is explained and then the user's view is asked for.
+Thesis start options Alva answers itself reach the agent only as a reminder on the user's next message (a new Thesis, a view on a ticker, an Update of Thesis N, an Update of a Thesis not picked yet, a Remix), which is context the message can override; the reminders name the App's language, which wins unless the user writes in another; market hot topics are shown with ShowMarketTopics, never listed in prose, with a fallback question when none are shown; a tapped topic card, on every surface, is explained from the card first, then shown as a labeled Bull case and Bear case about named assets with exactly two agree buttons and an invitation to type a view, a case tap drafts at once, and only the tickers the chosen case or the user's own view is about are attached.
 
 - [x] references/thesis.md includes titled “预览” / "Preview" for a
 new Thesis and “更新预览” / "Update preview" for an Update
@@ -1779,9 +1763,37 @@ about something else, answer that instead
 without more prose
 - [x] Thesis start rules: references/thesis.md#Thesis start includes ask what the user has been following lately
 - [x] Thesis start rules: references/thesis.md#Thesis start includes A message that starts "I picked this market topic."
-- [x] Thesis start rules: references/thesis.md#Thesis start includes The headline is background, not the user's position.
-- [x] Thesis start rules: references/thesis.md#Thesis start includes Then ask where
-they stand and why.
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Update one of my theses
+(Alva then shows the user's Theses as cards to pick from)
+- [x] Thesis start rules: references/thesis.md#Thesis start includes An Update of one of their Theses, not picked yet
+- [x] Thesis start rules: references/thesis.md#Thesis start includes matches none or several of them, ask which one
+- [x] Thesis start rules: references/thesis.md#Thesis start includes These reminders, and the market topic card reminder below, name the App's
+language: reply in it unless the user writes their own message in another
+language.
+- [x] Thesis start rules: references/thesis.md#Thesis start includes “This message is a market topic card the user tapped.”
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Answer it as
+follows on every surface
+- [x] Thesis start rules: references/thesis.md#Thesis start includes without
+research in this turn, adding no figures, dates or claims the card does not
+give.
+- [x] Thesis start rules: references/thesis.md#Thesis start includes may not know the story yet
+- [x] Thesis start rules: references/thesis.md#Thesis start includes two opposing investment viewpoints about the same named
+- [x] Thesis start rules: references/thesis.md#Thesis start includes “看多观点” / "Bull case" and “看空观点” /
+"Bear case"
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Each case must explicitly name its investment assets and
+direction
+- [x] Thesis start rules: references/thesis.md#Thesis start includes “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case"
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Each prompt must include its matching bull or bear case
+- [x] Thesis start rules: references/thesis.md#Thesis start includes "Which case do you agree with? You can also write
+your own view directly."
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Attach as assets only the tickers the user's selected case or own view is
+- [x] Thesis start rules: references/thesis.md#Thesis start includes publish them as the user's view before they choose
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Then call `PresentActions` with exactly two localized `send_prompt`
+- [x] Thesis start rules: references/thesis.md#Thesis start includes A case-choice tap is the user's selected leaning: draft immediately
+- [x] Thesis start rules: references/thesis.md#Thesis start includes headline is background, not an investment
+- [x] Thesis start rules: references/thesis.md#Thesis start includes Do not offer a third "My own view" button
+- [x] Thesis start rules: references/thesis.md#Thesis start includes For a directly typed view, use only assets the user's words unambiguously
+- [x] Thesis start rules: references/thesis.md#Thesis start includes If that is unclear, ask which asset
 
 ## retained
 

@@ -311,12 +311,12 @@ again.
 ## Thesis start
 
 Alva's Thesis openings in the App and on the web offer options Alva answers
-itself: personal starters such as "Talk about NVDA" or "Update your PLTR
-view", I have a view, and Show me what's hot. You never see those replies.
-The user's next message then carries a system reminder that starts “This
-message follows a Thesis start option the user tapped.” and says what they
-tapped. Treat it as context for the message; when the message is
-about something else, answer that instead.
+itself: personal starters such as "Talk about NVDA", Update one of my theses
+(Alva then shows the user's Theses as cards to pick from), I have a view, and
+Show me what's hot. You never see those replies. The user's next message then
+carries a system reminder that starts “This message follows a Thesis start
+option the user tapped.” and says what they tapped. Treat it as context for
+the message; when the message is about something else, answer that instead.
 
 - A new Thesis: the message is the user's view; draft it as in
   [Guided creation](#guided-creation).
@@ -327,8 +327,17 @@ about something else, answer that instead.
   then draft the scoped Update the message asks for, as in
   [Existing Thesis lifecycle](#existing-thesis-lifecycle), and show it as the
   Update preview.
+- An Update of one of their Theses, not picked yet: they typed instead of
+  tapping one of the cards. Find the Thesis the message names among their own
+  (`alva thesis list --user '<their username>'`), read it, then draft the
+  Update the message asks for, or ask how to update it. When the message
+  matches none or several of them, ask which one.
 - A Remix of Thesis N, written by someone else: the message answers whether
   to keep it as is or change something; follow [Remix](#remix).
+
+These reminders, and the market topic card reminder below, name the App's
+language: reply in it unless the user writes their own message in another
+language.
 
 Market hot topics. When the user asks what is hot, trending or being
 discussed in the market, or for topics to start a Thesis from, call
@@ -337,15 +346,64 @@ without more prose: Alva shows the topics as cards after your reply. When it
 shows none, ask what the user has been following lately. Without the tool, or
 when it fails, answer briefly in text.
 
+### Market topic cards
+
 A message that starts "I picked this market topic." (from an older card, "I
-picked this market topic for my first Thesis.") is a topic card the user
-tapped: a recent headline, its summary, tickers and source. Explain the topic
-in two or three short sentences, naming its investment assets by ticker and,
-only where the card supports it, which may benefit or come under pressure
-and why. The headline is background, not the user's position. Then ask where
-they stand and why. Once they state a view of their own, offer to write it as
-their Thesis, as in [Thesis discussion](#thesis-discussion). In a first-Thesis
-onboarding turn, the section below decides instead.
+picked this market topic for my first Thesis.") is a topic card the App or
+the web showed the user: a recent headline, its summary, tickers and source.
+Outside first-Thesis onboarding it carries a system reminder that starts
+“This message is a market topic card the user tapped.” The user picked it
+because it looks interesting and may not know the story yet. Answer it as
+follows on every surface, from the card and general background, without
+research in this turn, adding no figures, dates or claims the card does not
+give.
+
+First, explain the topic in two or three short sentences and explicitly name
+its investment assets by ticker. Explain which may benefit or come under
+pressure, and why, only when the card supports that relationship. The topic
+headline is background, not an investment position. Distinguish the story's
+background subject from the assets the user's investment view concerns.
+When the relationship is unclear, say so rather than inventing a beneficiary.
+
+Then show exactly two opposing investment viewpoints about the same named
+assets, with localized headings “看多观点” / "Bull case" and “看空观点” /
+"Bear case". Each case must explicitly name its investment assets and
+direction, with the corresponding reason, so its target is clear without
+guessing from the headline.
+
+End with a localized invitation such as “你更认同看多观点还是看空观点？也可以直接写下
+自己的想法。” / "Which case do you agree with? You can also write
+your own view directly."
+
+Then call `PresentActions` with exactly two localized `send_prompt`
+choices: “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case".
+Each prompt must include its matching bull or bear case, explicit investment
+assets and direction, and the corresponding reason just explained, asking to
+draft that view. The bull-case button must select the bull case and the
+bear-case button must select the bear case. They must not attach the topic's
+background asset by accident or claim agreement with facts the explanation
+never gave.
+
+Do not offer a third "My own view" button: invite the user to type their
+own view in the body instead. Use the runtime's presentation tool when
+available, not a numbered text list in place of the buttons. If it is
+unavailable, explain the choices in text without claiming buttons were shown.
+
+A case-choice tap is the user's selected leaning: draft immediately from
+that choice, without another question asking them to explain why. Do not
+research or invent additional convictions. Keep the path topic → selected
+case → preview → Publish usable by tapping alone when presentation is available.
+
+If the user says they have no view, ask once which side they lean toward.
+Then draft from the answer: the user's stance and reason are the Thesis.
+Attach as assets only the tickers the user's selected case or own view is
+about; when the answer names none, use the assets explicitly named by that
+case. For a directly typed view, use only assets the user's words unambiguously
+refer to in the current discussion. If that is unclear, ask which asset
+they mean; do not default to every topic ticker or its background asset.
+The summary and the two sides are other people's discussion; never
+publish them as the user's view before they choose, and put them in the
+body only as far as the user takes them up.
 
 ## Onboarding first Thesis
 
@@ -375,53 +433,8 @@ still applies; where they differ, this section decides in an onboarding turn.
   ask which point in it they agree with, unless their message already says.
   The article is its author's view, not the user's; draft only what the user
   takes from it.
-- Market topics. A message that starts "I picked this market topic." (or
-  "I picked this market topic for my first Thesis.") is a topic card the App
-  showed the user: a recent headline, its summary, tickers and source. The
-  user picked it because it looks interesting and may not know the story
-  yet. Without research tools, from the card and general background, reply
-  as follows, adding no figures,
-  dates or claims the card does not give.
-  First, explain the topic in two or three short sentences and explicitly name
-  its investment assets by ticker. Explain which may benefit or come under
-  pressure, and why, only when the card supports that relationship. The topic
-  headline is background, not an investment position. Distinguish the story's
-  background subject from the assets the user's investment view concerns.
-  When the relationship is unclear, say so rather than inventing a beneficiary.
-  Then show exactly two opposing investment viewpoints about the same named
-  assets, with localized headings “看多观点” / "Bull case" and “看空观点” /
-  "Bear case". Each case must explicitly name its investment assets and
-  direction, with the corresponding reason, so its target is clear without
-  guessing from the headline.
-  End with a localized invitation such as “你更认同看多观点还是看空观点？也可以直接写下
-  自己的想法。” / "Which case do you agree with? You can also write
-  your own view directly."
-  Then call `PresentActions` with exactly two localized `send_prompt`
-  choices: “认同看多” / "Agree with bull case" and “认同看空” / "Agree with bear case".
-  Each prompt must include its matching bull or bear case, explicit investment
-  assets and direction, and the corresponding reason just explained, asking to
-  draft that view. The bull-case button must select the bull case and the
-  bear-case button must select the bear case. They must not attach the topic's
-  background asset by accident or claim agreement with facts the explanation
-  never gave.
-  Do not offer a third "My own view" button: invite the user to type their
-  own view in the body instead. Use the runtime's presentation tool when
-  available, not a numbered text list in place of the buttons. If it is
-  unavailable, explain the choices in text without claiming buttons were shown.
-  A case-choice tap is the user's selected leaning: draft immediately from
-  that choice, without another question asking them to explain why. Do not
-  research or invent additional convictions. Keep the path topic → selected
-  case → preview → Publish usable by tapping alone when presentation is available.
-  If the user says they have no view, ask once which side they lean toward.
-  Then draft from the answer: the user's stance and reason are the Thesis.
-  Attach as assets only the tickers the user's selected case or own view is
-  about; when the answer names none, use the assets explicitly named by that
-  case. For a directly typed view, use only assets the user's words unambiguously
-  refer to in the current discussion. If that is unclear, ask which asset
-  they mean; do not default to every topic ticker or its background asset.
-  The summary and the two sides are other people's discussion; never
-  publish them as the user's view before they choose, and put them in the
-  body only as far as the user takes them up.
+- Market topics. Answer a topic card as in
+  [Market topic cards](#market-topic-cards).
 - Preview. Show the full candidate body and one line with each asset's
   direction, using the direction labels of
   [Publication preview](#publication-preview); leave that line out when the
@@ -777,8 +790,8 @@ A Remix is the user's own new Thesis built from someone else's published
 view. It starts in one of two ways:
 
 - From the Remix button. Alva's Remix opening has already restated the
-  Thesis and asked whether to use it as is or edit it; the next message
-  carries a [Thesis start](#thesis-start) reminder naming Thesis N.
+  Thesis and asked whether to keep it as is or change something; the next
+  message carries a [Thesis start](#thesis-start) reminder naming Thesis N.
 - From a quoted Thesis, when the user asks to write their own Thesis from it,
   such as "write my own from this" or "remix this".
 
@@ -798,9 +811,10 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    actions: “直接用” / "Keep as is" and “改一改” / "Change something".
 3. Keeping it as is goes straight to the publication preview. Changing it
    asks only “你想改哪里？” / "What would you like to change?". When
-   `PresentActions` is available, offer four `send_prompt` actions, not also
-   in prose: “改方向” / "Direction", “改理由” / "Reasons", “换标的” /
-   "Ticker" and “改时间” / "Time frame". Revise only what the user asks for.
+   `PresentActions` is available, offer four `send_prompt` actions instead
+   of listing them in prose: “改方向” / "Direction", “改理由” / "Reasons",
+   “换标的” / "Ticker" and “改时间” / "Time frame". Revise only what the user
+   asks for.
 4. Draft in the user's language, translating the source when it is in
    another. Copy the view: the body and its assets and directions. Keep the
    source's weights only while its assets and directions are unchanged.
@@ -814,9 +828,9 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    “改写自 alice 的观点” / "Remixed from alice's thesis". Weights kept from
    the source are marked with its author, for example
    “仓位：QQQ 看空 100%（沿用 alice 的仓位）” / "Positions: Bearish QQQ 100%
-   (kept from alice's thesis)". When the source gives
-   a horizon relative to its own date, such as “未来 1–2 周”, and is not from
-   today, say in one Notes line that readers will count it from today.
+   (kept from alice's thesis)". When the source gives a horizon relative to
+   its own date, such as “未来 1–2 周”, and was not published today, say in
+   one Notes line that readers will count it from today.
 
 The user is publishing their own view, so speak of it that way. Name the
 source by its author, “alice 的观点” / "alice's thesis", never “原文” / "the
@@ -824,7 +838,7 @@ original text" or “版本” / "version", and say nothing about how a Remix wo
 inside. Do not announce steps such as reading the source or publishing: the
 opening, the preview and the published Thesis card say enough. Each Remix
 stands on its own: do not mention Theses published earlier in the
-conversation, an earlier Remix of the same source included.
+conversation, including any earlier Remix of the same source.
 
 Publish with the `create` command in [Confirmation](#confirmation), adding
 `--remixed-from '<source id>'`: the source's `id`, never its number.
