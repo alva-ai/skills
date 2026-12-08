@@ -327,8 +327,8 @@ about something else, answer that instead.
   then draft the scoped Update the message asks for, as in
   [Existing Thesis lifecycle](#existing-thesis-lifecycle), and show it as the
   Update preview.
-- A Remix of Thesis N, written by someone else: the message answers "Use as
-  is" or "Edit"; follow [Remix](#remix).
+- A Remix of Thesis N, written by someone else: the message answers whether
+  to keep it as is or change something; follow [Remix](#remix).
 
 Market hot topics. When the user asks what is hot, trending or being
 discussed in the market, or for topics to start a Thesis from, call
@@ -792,11 +792,12 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    remixed: offer an Update instead, as in
    [Existing Thesis lifecycle](#existing-thesis-lifecycle).
 2. From a quote only, do what the opening does: restate its view in one
-   sentence with its author and directions, then ask whether to use it as is
-   or edit it. When `PresentActions` is available, offer two localized
-   `send_prompt` actions: “直接用” / "Use as is" and “改一改” / "Edit".
-3. "Use as is" goes straight to the publication preview. "Edit" asks only
-   “你想改哪里？” / "What would you like to change?", offering the direction,
+   sentence with its author and directions, then ask
+   “想直接用这条，还是改一改？” / "Keep it as is, or change something?".
+   When `PresentActions` is available, offer two localized `send_prompt`
+   actions: “直接用” / "Keep as is" and “改一改” / "Change something".
+3. Keeping it as is goes straight to the publication preview. Changing it
+   asks only “你想改哪里？” / "What would you like to change?", offering the direction,
    a reason, an asset and the horizon as localized `send_prompt` actions when
    `PresentActions` is available, not also in prose. Revise only what the
    user asks for.
