@@ -6,7 +6,7 @@ SKILL.md lines: 240
 
 Cases: 152/152
 
-Checks: 2127/2127 (100.00%)
+Checks: 2132/2132 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-70/70 cases, 1236/1236 checks
+70/70 cases, 1241/1241 checks
 
 ### PASS target.personal-skill-files
 
@@ -74,19 +74,26 @@ its preview is confirmed.
    copy the version the user quoted
 - [x] references/thesis.md includes A Thesis of the user's own is not
    remixed: offer an Update instead
-- [x] references/thesis.md includes "Use as is" goes straight to the publication preview
+- [x] references/thesis.md includes Keeping it as is goes straight to the publication preview
 - [x] references/thesis.md includes Keep the
    source's weights only while its assets and directions are unchanged
 - [x] references/thesis.md includes Images are not copied.
 - [x] references/thesis.md includes Every copied claim becomes the user's own; [Authorship](#authorship)
 - [x] references/thesis.md includes “改写自 alice 的观点” / "Remixed from alice's thesis"
-- [x] references/thesis.md includes “沿用原 Thesis” / "kept from the original Thesis"
+- [x] references/thesis.md includes “仓位：QQQ 看空 100%（沿用 alice 的仓位）”
 - [x] references/thesis.md includes `--remixed-from '<source id>'`: the source's `id`, never its number.
 - [x] references/thesis.md includes A source that has since turned private or
 been deleted still publishes.
 - [x] references/thesis.md includes `THESIS_REMIX_OWN`
 - [x] references/thesis.md includes `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
 names no released Thesis
+- [x] references/thesis.md includes asks only “你想改哪里？” / "What would you like to change?"
+- [x] references/thesis.md includes “改方向” / "Direction", “改理由” / "Reasons", “换标的” /
+   "Ticker" and “改时间” / "Time frame"
+- [x] references/thesis.md includes never “原文”
+- [x] references/thesis.md includes Do not announce steps such as reading the source or publishing
+- [x] references/thesis.md includes Each Remix
+stands on its own
 
 ### PASS target.worldline-feature-media
 
@@ -360,7 +367,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.53.0
+- [x] version: v1.53.1
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
