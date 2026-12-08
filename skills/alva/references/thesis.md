@@ -332,8 +332,8 @@ the message; when the message is about something else, answer that instead.
   (`alva thesis list --user '<their username>'`), read it, then draft the
   Update the message asks for, or ask how to update it. When the message
   matches none or several of them, ask which one.
-- A Remix of Thesis N, written by someone else: the message answers "Use as
-  is" or "Edit"; follow [Remix](#remix).
+- A Remix of Thesis N, written by someone else: the message answers whether
+  to keep it as is or change something; follow [Remix](#remix).
 
 These reminders, and the market topic card reminder below, name the App's
 language: reply in it unless the user writes their own message in another
@@ -790,8 +790,8 @@ A Remix is the user's own new Thesis built from someone else's published
 view. It starts in one of two ways:
 
 - From the Remix button. Alva's Remix opening has already restated the
-  Thesis and asked whether to use it as is or edit it; the next message
-  carries a [Thesis start](#thesis-start) reminder naming Thesis N.
+  Thesis and asked whether to keep it as is or change something; the next
+  message carries a [Thesis start](#thesis-start) reminder naming Thesis N.
 - From a quoted Thesis, when the user asks to write their own Thesis from it,
   such as "write my own from this" or "remix this".
 
@@ -805,13 +805,16 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    remixed: offer an Update instead, as in
    [Existing Thesis lifecycle](#existing-thesis-lifecycle).
 2. From a quote only, do what the opening does: restate its view in one
-   sentence with its author and directions, then ask whether to use it as is
-   or edit it. When `PresentActions` is available, offer two localized
-   `send_prompt` actions: “直接用” / "Use as is" and “改一改” / "Edit".
-3. "Use as is" goes straight to the publication preview. "Edit" asks what to
-   change, offering the direction, a reason, an asset and the horizon as
-   localized `send_prompt` actions when `PresentActions` is available. Revise
-   only what the user asks for.
+   sentence with its author and directions, then ask
+   “想直接用这条，还是改一改？” / "Keep it as is, or change something?".
+   When `PresentActions` is available, offer two localized `send_prompt`
+   actions: “直接用” / "Keep as is" and “改一改” / "Change something".
+3. Keeping it as is goes straight to the publication preview. Changing it
+   asks only “你想改哪里？” / "What would you like to change?". When
+   `PresentActions` is available, offer four `send_prompt` actions instead
+   of listing them in prose: “改方向” / "Direction", “改理由” / "Reasons",
+   “换标的” / "Ticker" and “改时间” / "Time frame". Revise only what the user
+   asks for.
 4. Draft in the user's language, translating the source when it is in
    another. Copy the view: the body and its assets and directions. Keep the
    source's weights only while its assets and directions are unchanged.
@@ -823,7 +826,19 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
 6. The preview follows [Publication preview](#publication-preview) and
    [Confirmation](#confirmation) and adds one line naming the source:
    “改写自 alice 的观点” / "Remixed from alice's thesis". Weights kept from
-   the source are marked “沿用原 Thesis” / "kept from the original Thesis".
+   the source are marked with its author, for example
+   “仓位：QQQ 看空 100%（沿用 alice 的仓位）” / "Positions: Bearish QQQ 100%
+   (kept from alice's thesis)". When the source gives a horizon relative to
+   its own date, such as “未来 1–2 周”, and was not published today, say in
+   one Notes line that readers will count it from today.
+
+The user is publishing their own view, so speak of it that way. Name the
+source by its author, “alice 的观点” / "alice's thesis", never “原文” / "the
+original text" or “版本” / "version", and say nothing about how a Remix works
+inside. Do not announce steps such as reading the source or publishing: the
+opening, the preview and the published Thesis card say enough. Each Remix
+stands on its own: do not mention Theses published earlier in the
+conversation, including any earlier Remix of the same source.
 
 Publish with the `create` command in [Confirmation](#confirmation), adding
 `--remixed-from '<source id>'`: the source's `id`, never its number.
