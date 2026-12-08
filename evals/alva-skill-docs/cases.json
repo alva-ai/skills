@@ -96,16 +96,19 @@
           "file": "references/thesis.md",
           "includes": [
             "A Remix of Thesis N, written by someone else",
-            "A request to write their own Thesis\nfrom it is a [Remix](#remix).",
+            "own Thesis from it starts a [Remix](#remix), which still publishes only after\nits preview is confirmed.",
+            "The request may come\n  turns after the quote",
             "A Thesis of the user's own is not\n   remixed: offer an Update instead",
             "\"Use as is\" goes straight to the publication preview",
-            "the weights only while the assets and directions are\n   unchanged. Images are not copied.",
+            "Keep the\n   source's weights only while its assets and directions are unchanged",
+            "Images are not copied.",
             "add no claim of your own",
-            "adds one line naming the source",
+            "“改写自 alice 的观点” / \"Remixed from alice's thesis\"",
+            "“沿用原 Thesis” / \"kept from the original Thesis\"",
             "`--remixed-from '<source id>'`: the source's `id`, never its number.",
             "A source that has since turned private or\nbeen deleted still publishes.",
             "`THESIS_REMIX_OWN`",
-            "`THESIS_REMIX_SOURCE_NOT_FOUND`"
+            "`THESIS_REMIX_SOURCE_NOT_FOUND` means the value\nnames no released Thesis"
           ]
         }
       ]

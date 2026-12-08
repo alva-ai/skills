@@ -25,3 +25,22 @@ The section reuses the Guided creation, Publication preview and Confirmation sec
 ## 4–8
 
 See the primary record ("skills" checklist item).
+
+## Review against the PRD (2026-12-08)
+
+- Copy follows the PRD: the preview's source line is “改写自 alice 的观点” /
+  "Remixed from alice's thesis" (the App's source label), and kept weights
+  are marked “沿用原 Thesis” / "kept from the original Thesis".
+- The two starts are spelled out (Remix button with its Thesis start
+  reminder; a quoted Thesis), including a request that comes turns after the
+  quote, and asking when several Theses were quoted.
+- "Edit" offers its quick options as actions (PRD: 给几个快捷选项); the draft
+  translates a source in another language; weights the user gives win.
+- `THESIS_REMIX_SOURCE_NOT_FOUND` no longer says the original was deleted:
+  Backend still publishes over a private or deleted source, and the reason
+  means the value names no released Thesis (such as a number for the id), so
+  Alva re-reads the source and retries once with its id.
+- Quoted Thesis context: a Remix still publishes only after its preview is
+  confirmed.
+- `node evals/alva-skill-docs/skill-doc-eval.mjs`: 152/152 cases, 2121/2121
+  checks.
