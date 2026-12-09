@@ -172,7 +172,7 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
    send it), and `keyId`. Never place an order you have not previewed in this
    run.
 
-5. **Save `--key-id` and a per-decision `--idempotency-key`, then place:**
+5. **Save the complete pending request with a per-decision `--idempotency-key`, then place:**
 
    ```bash
    alva trading keys orders place --key-id <key ID> --account-id <TradingAccount ID> \
@@ -182,9 +182,12 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
    - Generate a **per-decision ID** (a UUID, or this run's ID plus the order's
      index in the run). Never build it from task, date, pair, and side alone
      (buying the same pair twice in a day would collide).
-   - **Save both `--key-id` (from `describe`) and `--idempotency-key` together**
-     (in task state or notes) **before** sending `orders place` or `orders
-     cancel`.
+   - **Persist the complete pending request before sending** (in task state or
+     notes): save `--key-id` (from `describe`), `--account-id`,
+     `--idempotency-key`, and the exact `--order` JSON payload for `orders
+     place` (or `--key-id`, `--order-id`, and `--idempotency-key` for `orders
+     cancel`). On restart, recover the saved pending request and reconcile any
+     ambiguous attempt before assigning a fresh decision ID.
    - **`orders place` and `orders cancel` require `--key-id`** and never
      auto-select a key (nothing is remembered between commands, and `alxd`
      deduplicates per key — a retry landing on another/replacement key could
@@ -203,18 +206,22 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
      selected carry `details.keyId` (pre-send CLI flag errors and key-selection
      failures do not: fix the flag or key choice and rerun).
    - **Unclear / timeout / network / 5xx retry:** reuse the **exact same
-     `--key-id`, same `--idempotency-key`, and same `--order` verbatim**. It
+     `--key-id`, same `--account-id`, same `--idempotency-key`, and same
+     `--order` verbatim** (Gateway derives `alxd`'s request ID from the full
+     body including `accountId`, so changing `--account-id` on a multi-account
+     key can place a second order once the gateway's 1-hour idempotency marker
+     expires or its store is unavailable). Replaying the exact saved request
      returns the order already placed and never places a second one.
    - **New or modified order** (including after fixing a refusal): always use a
-     **new `--idempotency-key`**. Reusing a key with a different order fails
-     with 422 `IDEMPOTENCY_KEY_REUSED`.
+     **new `--idempotency-key`**. Reusing an idempotency key with a different
+     request fails with 422 `IDEMPOTENCY_KEY_REUSED`.
 
 6. **Inspect and cancel orders:**
 
    ```bash
    alva trading keys orders get --key-id <key ID> --order-id <order ID>
    alva trading keys orders list --key-id <key ID> --limit 20   # newest first; default 100, max 500, no next page
-   alva trading keys orders cancel --key-id <key ID> --order-id <order ID> --idempotency-key <new key>
+   alva trading keys orders cancel --key-id <key ID> --order-id <order ID> --idempotency-key <new idempotency key>
    ```
 
    - Order fields: `id`, `keyId`, `accountId`, `pair`, `side` (`BUY`|`SELL`),
@@ -244,13 +251,14 @@ changed nothing and is never a reason to place or cancel.
 | `ORDER_REFUSED` (409) on `orders preview` | `alxd` would refuse the order; nothing was placed. | Fix the order from `describe` and preview again. Do not place. |
 | `ORDER_REFUSED` (409) on `orders place` | `alxd` refused the order (outside instruments, direction, funding, expiry, or `rules`). | Fix from `describe`, preview it, and place with a **new** `--idempotency-key`. Do not loop retrying. |
 | `ORDER_REFUSED` (409) on `orders cancel` | `alxd` refused the cancel. | Read the order (`orders get`) — it may still be open or already filled. **Never place a new order to replace it.** |
-| `IDEMPOTENCY_KEY_REUSED` (422) on `place` | Idempotency key was already used for a different order. | To retry, resend the exact same order with that `--key-id` and `--idempotency-key`. For a new or changed order, use a new key. |
+| `IDEMPOTENCY_KEY_REUSED` (422) on `place` | Idempotency key was already used for a different order. | To retry, resend the exact same order with that `--key-id`, `--account-id`, and `--idempotency-key`. For a new or changed order, use a new `--idempotency-key`. |
 | `IDEMPOTENCY_KEY_REUSED` (422) on `cancel` | Idempotency key was already used for a different request. | Cancel with a new `--idempotency-key` (cancelling twice never takes effect twice) and read the order. Never place a new order. |
 
 Retryable failures (502, 503, 504, network error, `IDEMPOTENCY_KEY_IN_USE`) are
 retried by the CLI with the same idempotency key; if still unclear afterward,
-retry the exact same command with the same `--key-id`, `--idempotency-key`, and
-order.
+retry the exact same command with the same `--key-id`, `--account-id`,
+`--idempotency-key`, and `--order` (after a restart, recover the saved request
+and reconcile the ambiguous attempt before creating a new decision ID).
 
 ### Safety and SDK
 
