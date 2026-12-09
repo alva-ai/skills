@@ -114,6 +114,8 @@
             "never “原文”",
             "Do not announce steps such as reading the source, following a flow or\npublishing: your first words are the preview or your question.",
             "Each Remix\nstands on its own",
+    "read it only when you need its content, for the preview",
+    "ask step 3's question first, with no read and\n   no other tool call before it",
     "it replaces any unpublished\n  draft or earlier Remix in the conversation, so never ask which one.",
     "never what to change or\n   replace in alice's",
     "opens with one line naming the source",
