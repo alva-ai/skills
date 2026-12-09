@@ -852,7 +852,7 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
 
 1. Read the source with `alva thesis get --number 'N'` (from the reminder, or
    a quote's `thesis-id`) and keep its `id` for `--remixed-from`. From the
-   Remix button, read it only when you need its content, for the preview: when
+   Remix button, read it only when you need its content, for the preview. When
    the user makes it their own, ask step 3's question first, with no read and
    no other tool call before it, since the opening already names the author
    and tickers. From a quote,
