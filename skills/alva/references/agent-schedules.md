@@ -163,6 +163,8 @@ create the new Schedule through
 
 ### Creating an auto-trading Schedule
 
+This consent-record workflow applies to broker execution (`alva trading execute`)
+Schedules only (not passkey-authorized `alva trading keys` tasks below).
 Consent is per user, one-time, and permanent until revoked; it is not tied to
 one Schedule or account.
 
@@ -180,9 +182,12 @@ one Schedule or account.
   recited), and `user_reply` (verbatim). Never add an expiry, account, venue,
   symbol, size, or other per-Schedule data; the scope belongs in the Schedule
   `--message`. If the write fails, do not create the Schedule.
-- To revoke, pause or delete every auto-trading Schedule first, then delete the
-  record. Never delete the record while a dependent Schedule is still active;
-  if the user declines to stop those Schedules, consent stays in place.
+- To revoke broker auto-trading consent, pause or delete every auto-trading
+  Schedule that depends on `~/memory/auto-trade-consent.md` first, then delete
+  the record (passkey-authorized `alva trading keys` tasks are independent and
+  do not need to be stopped to revoke this file). Never delete the record while
+  a dependent Schedule is still active; if the user declines to stop those
+  Schedules, consent stays in place.
 
 ### Passkey-authorized trading keys (`alva trading keys`)
 
