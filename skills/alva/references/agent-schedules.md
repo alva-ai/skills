@@ -136,9 +136,11 @@ See [alpi.md](alpi.md) for the distinction from application-level `Agent.ask()`.
 
 Interactive orders, including any order placed in an ordinary conversation,
 require a dry run and explicit per-order confirmation per
-[api/trading.md](api/trading.md). The only exception: an Agent Schedule
-occurrence or verified legacy Channel Loop tick MAY place live orders without
-per-order user confirmation when all of these hold:
+[api/trading.md](api/trading.md). For broker execution (`alva trading execute`),
+the only exception: an Agent Schedule occurrence or verified legacy Channel Loop
+tick MAY place live orders without per-order user confirmation when all of these
+hold (hosted trading with `alva trading keys` uses the separate passkey-signed
+key path below and does not require `~/memory/auto-trade-consent.md`):
 
 1. The user consented in their own typed reply (never an action button) to
    the risk disclaimer under [Creating an auto-trading Schedule](#creating-an-auto-trading-schedule),
@@ -147,12 +149,13 @@ per-order user confirmation when all of these hold:
 2. The occurrence's one-read verification finds that record. Verification
    checks only that the consent record exists: the timestamp is provenance, not
    a match key, and a differing `granted_at` after re-grant is not a mismatch.
-   A missing or unreadable record means NO live orders.
+   A missing or unreadable record means NO live `alva trading execute` orders.
 3. A recurring Schedule is bounded by `--until` or `--max-occurrences`.
 4. Dry-run validation, a fresh idempotent intent-id, and trex risk rules pass.
 
-This applies only to Agent Schedule occurrences and verified legacy Channel
-Loop ticks, never interactive turns.
+This consent-file exception applies only to Agent Schedule occurrences and
+verified legacy Channel Loop ticks on the broker execution path, never
+interactive turns.
 
 Do not copy another Loop's or Schedule's reference line during migration;
 create the new Schedule through

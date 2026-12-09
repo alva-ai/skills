@@ -12,7 +12,9 @@ Two separate surfaces live under `alva trading`:
   `alva trading keys describe` and typed protojson orders (`--order`).
 - **Broker / Signal execution** (`alva trading execute`, `alva trading
   subscribe`): uses `--account-id <BrokerAccount ID>` from `alva trading
-  accounts` and `/api/v2` `OrderInstruction` payloads (`--instruction`).
+  accounts`; `execute` takes a `/api/v2` `OrderInstruction` payload
+  (`--instruction`), while `subscribe` takes a feed Automation ID
+  (`--signal-source-id`).
 
 ## Exchange ↔ symbol naming
 
@@ -112,7 +114,7 @@ it.
 
 ### Workflow
 
-Subcommands: `alva trading keys list | describe | orders preview | place | list | get | cancel`.
+Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {preview,place,list,get,cancel}`.
 
 1. **List keys this run holds:**
 
@@ -137,9 +139,10 @@ Subcommands: `alva trading keys list | describe | orders preview | place | list 
    `values`, `required`, `oneOf`).
 
 3. **Build the typed order from `describe` only (protojson):**
-   - Pass one JSON object (`--order '<json>'` or `--order-file <path>`) with a
-     single member — the account's `typedOrderField` — holding only the fields
-     `describe` lists:
+   - Pass one JSON object via `--order '<json>'` (`--order-file <path>` is
+     available in the terminal CLI only; the embedded agent CLI accepts
+     `--order` only) with a single member — the account's `typedOrderField` —
+     holding only the fields `describe` lists:
 
      ```json
      {"okxSpot":{"pair":"OKX_SPOT_BTC_USDT","side":"SIDE_BUY","type":"ORDER_TYPE_LIMIT","baseQty":"0.001","price":"60000"}}
@@ -188,11 +191,17 @@ Subcommands: `alva trading keys list | describe | orders preview | place | list 
      place a second order; omitting `--key-id` fails before sending).
    - `describe`, `orders preview`, `orders list`, and `orders get` may omit
      `--key-id` (picks the run's only key, or the only key covering
-     `--account-id`; otherwise fails with `details.candidates` listing id,
-     accounts, and expiry — pass `--key-id` or ask the user to revoke
-     duplicates). Preview, place, and cancel print `keyId`; request/SDK errors
-     carry `details.keyId` (pre-send CLI flag errors do not: fix the flag and
-     rerun).
+     `--account-id`). When auto-selection fails, inspect `details.candidates`
+     (id, accounts, expiry):
+     - **Zero keys cover `--account-id`** (`404 NOT_FOUND`): switch to an
+       account covered by an authorized key or ask the user to authorize that
+       account.
+     - **Multiple keys match** (no `--account-id`, or several keys cover the
+       same account): pass `--key-id`, or ask the user to revoke duplicate keys
+       when the task should hold only one.
+     Preview, place, and cancel print `keyId`; errors after a key has been
+     selected carry `details.keyId` (pre-send CLI flag errors and key-selection
+     failures do not: fix the flag or key choice and rerun).
    - **Unclear / timeout / network / 5xx retry:** reuse the **exact same
      `--key-id`, same `--idempotency-key`, and same `--order` verbatim**. It
      returns the order already placed and never places a second one.
@@ -251,7 +260,7 @@ order.
 - Never place an order not previewed in this run; never guess a field, enum
   value, or account outside `describe`.
 - **TypeScript SDK (`client.trading.keys`):** `select({ accountId })` is for
-  `describe`, `previewOrder`, and reads (`listOrders`, `getOrder`); save the
-  returned `keyId` with `idempotencyKey`. `placeOrder(keyId, body, {
-  idempotencyKey })` and `cancelOrder(keyId, orderId, { idempotencyKey })`
-  require `keyId` and never auto-select a key.
+  `describe`, `previewOrder`, and reads (`orders(keyId, { pageSize })`,
+  `order(keyId, orderId)`); save the returned `keyId` with `idempotencyKey`.
+  `placeOrder(keyId, body, { idempotencyKey })` and `cancelOrder(keyId,
+  orderId, { idempotencyKey })` require `keyId` and never auto-select a key.
