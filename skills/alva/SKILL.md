@@ -67,7 +67,7 @@ operating requirements; this index is for navigation.
 | `playbooks` / `remix` / `release` | Discover, remix, and publish Playbooks |
 | `lint playbook` | Validate Playbook HTML before release |
 | `portfolio` / `x` | Connected brokerage holdings and activity / the user's connected X following and posts ([Twitter/X](references/search.md#twitterx)) |
-| `trading` / `broker` | Portfolio and trading operations / venue order execution |
+| `trading` / `broker` | Portfolio, trading keys, and trading operations / venue order execution |
 | `functions` / `secrets` | Interactive UDFs / managed credentials |
 | `credits` / `feedback` | Credit usage / user-confirmed platform feedback |
 
@@ -130,7 +130,7 @@ available with one plain sentence, rather than a routine closing question.
    signals, order logic, and rebalancing use Altra (`@alva/altra2`) with
    canonical trading pairs; v1 `FeedAltra` is deprecated (a Thesis's shares: [Positions](references/thesis.md#positions)). Interactive live orders
    require a dry run and explicit per-order confirmation. Scheduled execution
-   has a narrowly scoped consent exception in
+   uses a passkey-authorized [trading key](references/api/trading.md#trading-keys) or the consent exception in
    [agent-schedules.md](references/agent-schedules.md); never apply it to chat.
 5. **Playbooks read live data.** Charts, tables, and metric cards read declared
    feeds in the browser via `AlvaToolkit.AlvaClient`. Freeze values only for an
@@ -169,7 +169,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | Dashboard, screener app, hosted report, or other shareable investing app | [playbook-creation.md](references/playbook-creation.md): reuse before a new build, live feeds, design, draft, lint, and release |
 | Add tickers to or remove them from the watchlist, or follow or unfollow people | [Watchlist and people follows](references/request-routing.md#watchlist-and-people-follows): act only on the user's request, write every requested ticker in one call, and report changed, unchanged, and unresolved items |
 | Manage an existing Automation, Playbook, alert, or subscription | [request-routing.md](references/request-routing.md#existing-resource-management): identify the existing resource, change only the requested state, and verify it |
-| Backtest, portfolio simulation, signal, rebalance, or execute an order | [altra-trading.md](references/altra-trading.md) (`@alva/altra2`); also [api/trading.md](references/api/trading.md) or [api/broker.md](references/api/broker.md) for execution. Read [altra-v1-legacy.md](references/altra-v1-legacy.md) only to maintain an existing v1 `FeedAltra` script; never for a new strategy |
+| Backtest, portfolio simulation, signal, rebalance, or execute an order (including scheduled-task trading keys) | [altra-trading.md](references/altra-trading.md) (`@alva/altra2`); also [api/trading.md](references/api/trading.md) (`alva trading keys` in scheduled tasks, or `execute`/`subscribe`) or [api/broker.md](references/api/broker.md) for execution. Read [altra-v1-legacy.md](references/altra-v1-legacy.md) only to maintain an existing v1 `FeedAltra` script; never for a new strategy |
 | `/use-skill:<username>/<name>`, a named method, or template-like research | [request-routing.md](references/request-routing.md#skillhub-blueprint): read or reuse the current blueprint, choose the requested deliverable, and set `--skill-id` for a resulting Playbook |
 | Remix, annotation, or an existing Playbook change | [remix-workflow.md](references/remix-workflow.md) or [annotation-edits.md](references/annotation-edits.md): preserve lineage and edit the generator |
 | Use or save a private personal method in an owner DM or Topic | [personal-skills.md](references/personal-skills.md) |
@@ -231,7 +231,7 @@ Exceptions are in [Company Page Links](references/user-facing-prose.md#company-p
   complete. Return the canonical share URL, or stop at draft when explicitly
   requested.
 - **Strategy and trading:** Altra results pass bias checks. Live execution
-  requires dry-run validation, the applicable consent, and final-state checks.
+  requires dry-run or preview validation, the applicable consent or trading key, and final-state checks.
 
 Report only verified outcomes. Explain unresolved blockers or reduced evidence
 and the smallest viable alternative. Do not claim dispatch, setup, a saved

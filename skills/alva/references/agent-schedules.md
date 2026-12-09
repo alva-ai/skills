@@ -181,6 +181,18 @@ one Schedule or account.
   record. Never delete the record while a dependent Schedule is still active;
   if the user declines to stop those Schedules, consent stays in place.
 
+### Passkey-authorized trading keys (`alva trading keys`)
+
+Hosted trading in `alxd` uses a separate authorization path from
+`~/memory/auto-trade-consent.md`: the user signs a passkey-authorized trading
+key in the Alva web app or App that binds one scheduled task to fixed exchange
+accounts (`TradingAccount ID`s), instruments, direction, USD funding, and
+expiry. Only a scheduled task running as its owner may use `alva trading keys`
+(chat sessions, steward turns, other runs, and run-as tasks are refused with
+`TRADING_NOT_ALLOWED`). Follow [Trading keys](api/trading.md#trading-keys) for
+the `list` → `describe` → `orders preview` → `orders place` workflow, retry and
+idempotency rules, refusal handling, and prompt-injection guardrails.
+
 ## Legacy Channel Loop Compatibility
 
 Toolkit versions before the named Schedule cutover created a legacy Channel

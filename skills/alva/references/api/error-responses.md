@@ -44,6 +44,9 @@ Reasons to act on:
 - `PAID_RENEWALS_END_CONFIRMATION_REQUIRED` (409): the change ends paid
   renewals. Ask the user; only with their confirmation repeat it with
   `--confirm-end-paid-renewals`.
+- `TRADING_KEY_NOT_FOUND` (404), `TRADING_NOT_ALLOWED` (403), `ORDER_REFUSED`
+  (409): hosted trading-key refusals (`alva trading keys`); follow the
+  command-specific actions in [Trading keys](trading.md#trading-keys).
 
 The CLI already retries a network error, `IDEMPOTENCY_KEY_IN_USE`, a 429 with
 a short `retryAfter` and 502-504, with the same request ID; do not loop on
