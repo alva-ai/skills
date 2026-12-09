@@ -206,7 +206,8 @@ or format the author asked for wins over the defaults here.
 
 Shaping moves and trims words, never meaning:
 
-- The first line always names the asset or theme and the author's direction.
+- The first line always names the asset or theme and the author's direction
+  (for a [research Thesis](#research-theses), the subject it follows).
 - Keep the author's core claim and every reason, condition and figure they
   gave, at the certainty they gave it ("may" stays "may"; "unless A and B"
   stays "unless A and B"). Compress the wording, not the content.
@@ -249,7 +250,9 @@ one of their own, not just asked for yours: a direction on an asset or theme
 with a reason in their words is enough, and it need not be final. Use one
 low-pressure sentence with a short version in their words attached, once per
 view. When they lean a direction without giving a reason, ask what drives it
-first. A finished draft the user writes or pastes, such as a view with a
+first. A user who wants to follow a subject without a view of their own
+(“我对比特币没看法，只想跟进它的消息”) is not pushed to pick a side: offer a
+[research Thesis](#research-theses). A finished draft the user writes or pastes, such as a view with a
 heading, a direction and its reasoning, is ready as written: after responding to it,
 offer to publish it as their Thesis. Discussion
 alone does not authorize creating or modifying a Thesis. Memory writes follow
@@ -394,7 +397,8 @@ that choice, without another question asking them to explain why. Do not
 research or invent additional convictions. Keep the path topic → selected
 case → preview → Publish usable by tapping alone when presentation is available.
 
-If the user says they have no view, ask once which side they lean toward.
+If the user says they have no view, ask once whether they lean a side or
+would rather just follow the topic as a [research Thesis](#research-theses).
 Then draft from the answer: the user's stance and reason are the Thesis.
 Attach as assets only the tickers the user's selected case or own view is
 about; when the answer names none, use the assets explicitly named by that
@@ -439,13 +443,16 @@ still applies; where they differ, this section decides in an onboarding turn.
   direction, using the direction labels of
   [Publication preview](#publication-preview); leave that line out when the
   Thesis has no asset. Leave out Visibility,
-  Positions, the Thesis return line and Signals, and keep Notes only for the
+  Positions, Signals and the Thesis return line (except a
+  [research Thesis](#research-theses)'s), and keep Notes only for the
   two direction judgments that section flags (a relative call, a call with no
-  direction). End with the question “要我发布吗，还是再改改？” / "Want me to
+  direction) and a research Thesis's line. End with the question “要我发布吗，还是再改改？” / "Want me to
   publish it, or change anything?" in the user's language. When
   `PresentActions` is available, offer only the localized `send_prompt`
   actions “发布” / "Publish" and “再改改” / "Change something", and publish
-  with the return on. Without the tool, ask the same question in text.
+  with the return on. The exception is a research Thesis's draft
+  (`returnPreview.research` true): publish it without `--track-return`, which
+  leaves the return off. Without the tool, ask the same question in text.
 - After publishing. Say this sentence word for word, in the user's language,
   with nothing before or after it but the card:
   “已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。” /
@@ -505,14 +512,21 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 - `stances`: the direction each asset will be stored with (`assetId`,
   `stance`). Publish exactly these in `--entity-stances`. If any is `UNKNOWN`, or the call
   fails or is rate limited, do not publish: say the directions could not be
-  judged just now and offer to try again. A direction the author corrected
+  judged just now and offer to try again. The one exception is an `UNKNOWN`
+  stance when `research` is true ([research Thesis](#research-theses)),
+  whether the return stays off or the author turns it on without a
+  direction; a failed or rate-limited call always stops publication. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
 - `askSwitch`: the return can still be turned off for this Thesis (below).
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
   so its return holds at its current value until a later Update adds one. It
   publishes like any other Update; do not ask for a separate confirmation or
   explain it unless asked.
-- `tracking`: `UNSET`, `ON` or `OFF`. `ON` and `OFF` are permanent.
+- `tracking`: `UNSET`, `ON` or `OFF`. `ON` is permanent; `OFF` is permanent
+  except on a research Thesis (`research` true), whose return an Update can
+  turn on.
+- `research`: publishing the draft as is makes or keeps a
+  [research Thesis](#research-theses).
 
 The author can correct a direction. When the author says in this conversation
 that a ticker should be long, short or have no direction, use that direction
@@ -539,6 +553,41 @@ Flag in Notes, once per preview, two judgments the author may not expect:
 - A conditional, event-triggered or “avoid” call has no direction and no
   return: say so in one line, so a later move in the stated direction does
   not look uncounted.
+
+#### Research Theses
+
+A research Thesis follows a subject without a call, such as Bitcoin or
+cybersecurity: it records no direction and has no return, and its Signals
+report what is new about the subject instead of supporting or challenging a
+view. A new Thesis is created as one when it has no long or short, or when
+the author turns its return off; an existing Thesis whose `tracking` is `OFF`
+stays one. `returnPreview.research` reports the first and last case.
+
+- When `research` is true and the return stays off, an `UNKNOWN` stance does
+  not stop publication. A write that leaves the return off (this, or
+  `--track-return false`) stores every stance as `UNKNOWN`, whatever
+  `returnPreview.stances` suggested: after publishing, verify `UNKNOWN` for
+  each retained asset. The preview's Assets line names the tickers with no
+  direction label, there is no Positions line, and it adds
+  “收益：不计算（研究类 thesis）” / "Return: not tracked (research Thesis)".
+  On an Update to a research Thesis, and on a new one whose body states a
+  long or short, add the Notes line
+  “研究类 thesis 不记录方向；想计算收益，可以开启收益。” / "A research Thesis
+  records no direction; you can turn its return on."
+- When the author states a view or asks for a return on a research draft or
+  Thesis, offer to turn the return on with the directions they gave. For a
+  new draft, put the view in the body and run `asset-candidates` again; once
+  `research` is false it previews and publishes like any Thesis. To turn the
+  return on without a stated direction (a new draft: `create --track-return
+  true`), or once the author confirms turning on an existing research
+  Thesis's return (an Update), preview it like any Thesis's, with direction
+  labels from `returnPreview.stances` and Positions. An Update's return line
+  is “收益：从这条 Update 开始计算” / "Return: starts with this Update". Both
+  publish with `--track-return true`. Earlier Updates do not count, and the
+  return cannot be turned off again. A ticker left `UNKNOWN` holds no
+  position; when none has a direction, the return line is instead
+  “收益：已开启，有做多或做空后开始计算” / "Return: on; it starts once the
+  Thesis has a long or short".
 
 #### Positions
 
@@ -629,10 +678,10 @@ author needs to decide on; defaults go unsaid:
 
 The Thesis return is on by default and the preview does not mention it. When
 the author asks to publish without a return and `askSwitch` is true, show the
-preview with the line “收益：关闭” / "Return: off" and the note “关闭后，这条
-thesis 以后不能再开启收益。” / "Once off, the return can't be turned on for this
-thesis later.", and publish with `--track-return false` only after they
-confirm that preview. When `askSwitch` is false the return is already set:
+preview with the line “收益：关闭” / "Return: off" and the Notes line
+“关闭收益后，这条 thesis 不记录方向。” / "With the return off, this Thesis
+records no direction.", and
+publish with `--track-return false` only after they confirm that preview. When `askSwitch` is false the return is already set:
 say so instead of offering it.
 
 Render the selected body as Markdown with its paragraphs and lists intact, not
@@ -664,7 +713,7 @@ considered, that confirmation is their decision to publish despite them.
 Previously discussed Notes and ordinary editorial suggestions need no new
 approval. Research or rewriting alone never authorizes publication.
 
-Any change to the body, visibility, assets, stances, or Signals voids
+Any change to the body, visibility, assets, stances, the return setting, or Signals voids
 the confirmation: show the new preview. Recheck asset identities and directions
 when they change; a wording-only edit reuses unchanged verified IDs and does
 not require extraction.
@@ -677,9 +726,9 @@ in prose. Name the displayed candidate in the publish
 prompt so it is tied to that candidate and its settings, including a return
 turned off; a click has the same meaning as the equivalent typed reply. Without the tool, ask in text, for
 example “要我发布吗，还是再改改？” / "Want me to publish it, or change
-anything?". Turning the return off publishes with
-`--track-return false`; that choice is part of the confirmed payload, so a
-changed choice needs a new preview and request ID.
+anything?". Turning the return off or on publishes with
+`--track-return false` or `true`; that choice is part of the confirmed
+payload, so a changed choice needs a new preview and request ID.
 
 If publishing fails with reason `THESIS_RETURN_SWITCH_FINAL`, say “这条 thesis
 的收益设置已经确定，不能再更改。” / "Thesis return has already been set for this
@@ -702,7 +751,7 @@ with the exact payload as `--request-id`; a changed intent requires a new UUID.
 Use confirmed catalog IDs and directions directly:
 
 ```sh
-alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--entity-ids '<id,id>' --entity-stances '[{"assetId":"asset_003wvwb8","stance":"BEARISH"}]'] [--track-return false] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
+alva thesis create --request-id '<uuid>' --body '<exact body>' --visibility <public|private> [--entity-ids '<id,id>' --entity-stances '[{"assetId":"asset_003wvwb8","stance":"BEARISH"}]'] [--track-return <true|false>] [--signal-kinds '<kinds>'] [--signal-min-importance <level>]
 alva thesis get --id '<returned id>'
 ```
 
@@ -713,13 +762,14 @@ bytes; reject invalid, empty, or oversized input without
 truncation. Treat every returned ID as an opaque string: copy it exactly, and
 never parse, build or convert it.
 Send `--entity-stances` as JSON with the confirmed `assetId` strings and the
-confirmed stances (`BULLISH`, `BEARISH` or `NONE`: `returnPreview.stances`
-plus any author correction), paired with
+confirmed stances (`BULLISH`, `BEARISH` or `NONE`, or `UNKNOWN` where
+[Research Theses](#research-theses) allows it: `returnPreview.stances` plus
+any author correction), paired with
 `--entity-ids` in the confirmed order. Do not pass a stance for an
 entity absent from the confirmed ID list. When the user supplied ticker symbols,
 preserve their order, but do not send a resolved asset again via
-`--tickers`. If a supplied ticker remains unresolved, clarify it before
-creation; do not silently create an asset with an `UNKNOWN` stance. Reuse the
+`--tickers`. If a supplied ticker remains unresolved (no asset ID), clarify
+it before creation; do not silently create it with an `UNKNOWN` stance. Reuse the
 same request ID only while the full confirmed payload is unchanged.
 
 A new Thesis shows every Signal. Pass `--signal-kinds` and/or
@@ -729,7 +779,8 @@ in [Signal settings](#signal-settings).
 ## Created Thesis preview
 
 After creation, verify the `stance` of each `currentVersion.assets` entry
-against the confirmed directions; report any mismatch instead of claiming that
+against the confirmed directions (`UNKNOWN` after a write that leaves the
+return off, per [Research Theses](#research-theses)); report any mismatch instead of claiming that
 direction was saved. After creation, `thesis get` is the sole source for the
 preview: it gives the Thesis `number` and `currentVersion.number`. Never
 substitute `currentVersion.materialVersionId` for the version.
@@ -964,7 +1015,10 @@ discussion until they ask for the Thesis to change.
   accounts I follow", "add these accounts"): follow
   [Research sources](#research-sources).
 - **Not have a return**: possible only while `tracking` is `UNSET`, through
-  the turn-off action in a preview; otherwise say the setting is permanent.
+  the turn-off action in a preview (on a new Thesis it makes a
+  [research Thesis](#research-theses)); otherwise say the setting is permanent.
+- **Start a return on a research Thesis**: an Update with
+  `--track-return true`, per [Research Theses](#research-theses).
 - **Bring back an archived Thesis**: an Update with `--archived false`, per
   [Thesis maintenance controls](#thesis-maintenance-controls). It keeps the
   shares held before the archive (see [Positions](#positions)); say so in the
@@ -1088,7 +1142,8 @@ alva thesis return --id '<thesis id>' [--detail]
 
 `return` is null when the Thesis is not tracked: its return was turned
 off (`tracking` `OFF`), no Update has had a long or short (`UNSET`), or
-no ticker it ever held can be priced. Values are fractions: 0.05 is +5%. Answer only
+no ticker it ever held can be priced. For a Thesis whose return an Update
+turned on, the return starts with that Update. Values are fractions: 0.05 is +5%. Answer only
 what the user asks about; do not volunteer how returns are measured. Explain
 with these definitions and the returned values only; do not recompute them:
 
@@ -1168,7 +1223,9 @@ only hours. For a status question, page with `--first 50` and `nextPageToken`
 across the period it implies (since the last check or current version, else
 about a week), within a few pages. Weigh supporting, refuting and mixed
 Signals together, lead with what changed and the strongest evidence against the
-claims, and say how many Signals over what period you read.
+claims, and say how many Signals over what period you read. A research
+Thesis's Signals carry no stance: summarize what is new about the subject,
+with no view to weigh.
 
 Compare the evidence with the author's actual claims. Signals are research
 outputs, not conclusions to adopt: use their explanation, source and excerpts,
@@ -1198,7 +1255,8 @@ Platform tracking does not require a subscription or another Agent-built
 monitor. Paused or archived Theses stop that research; verify
 returned state before promising ongoing tracking or delivery.
 For an unpublished view the user wants to follow, offer a Thesis, including
-private visibility, and obtain publication consent through Create. For a price
+private visibility, or a [research Thesis](#research-theses) when they hold no
+view, and obtain publication consent through Create. For a price
 alert, trading setup or custom recurring check, use the matching alert/Automation
 route; do not turn every monitoring request into Thesis publication.
 
