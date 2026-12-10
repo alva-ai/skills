@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 152/152
+Cases: 154/154
 
-Checks: 2132/2132 (100.00%)
+Checks: 2154/2154 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-70/70 cases, 1241/1241 checks
+72/72 cases, 1263/1263 checks
 
 ### PASS target.personal-skill-files
 
@@ -74,7 +74,7 @@ its preview is confirmed.
    copy the version the user quoted
 - [x] references/thesis.md includes A Thesis of the user's own is not
    remixed: offer an Update instead
-- [x] references/thesis.md includes Keeping it as is goes straight to the publication preview
+- [x] references/thesis.md includes Using it as is goes straight to the publication preview
 - [x] references/thesis.md includes Keep the
    source's weights only while its assets and directions are unchanged
 - [x] references/thesis.md includes Images are not copied.
@@ -87,13 +87,25 @@ been deleted still publishes.
 - [x] references/thesis.md includes `THESIS_REMIX_OWN`
 - [x] references/thesis.md includes `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
 names no released Thesis
-- [x] references/thesis.md includes asks only “你想改哪里？” / "What would you like to change?"
-- [x] references/thesis.md includes “改方向” / "Direction", “改理由” / "Reasons", “换标的” /
-   "Ticker" and “改时间” / "Time frame"
+- [x] references/thesis.md includes asks only “你的看法和 alice 哪里不一样？” / "Where does your view differ
+   from alice's?", without restating the source again
+- [x] references/thesis.md includes “方向不同” / "Direction", “理由不同” / "Reasons", “换个标的” /
+   "Ticker" and “时间不同” / "Time frame"
 - [x] references/thesis.md includes never “原文”
-- [x] references/thesis.md includes Do not announce steps such as reading the source or publishing
+- [x] references/thesis.md includes Do not announce steps such as reading the source, following a flow or
+publishing: your first words are the preview or your question.
 - [x] references/thesis.md includes Each Remix
 stands on its own
+- [x] references/thesis.md includes read it only when you need its content, for the preview
+- [x] references/thesis.md includes ask step 3's question first, with no read and
+   no other tool call before it
+- [x] references/thesis.md includes it replaces any unpublished
+  draft or earlier Remix in the conversation, so never ask which one.
+- [x] references/thesis.md includes never what to change or
+   replace in alice's
+- [x] references/thesis.md includes opens with one line naming the source
+- [x] references/thesis.md includes in every line
+including Notes, never “原文” / “原观点”
 
 ### PASS target.worldline-feature-media
 
@@ -367,7 +379,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.53.1
+- [x] version: v1.55.0
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -1097,7 +1109,8 @@ Drafted Thesis bodies read like an edited post: the call first, one idea per par
 - [x] references/thesis.md includes with a blank line between paragraphs
 - [x] references/thesis.md includes touches only what the author asked to change
 - [x] references/thesis.md includes a length or format the author asked for wins over the defaults here
-- [x] references/thesis.md includes The first line always names the asset or theme and the author's direction.
+- [x] references/thesis.md includes The first line always names the asset or theme and the author's direction
+  (for a [research Thesis](#research-theses), the subject it follows).
 - [x] references/thesis.md includes tests, risks, data or framing, goes in Notes as a suggestion.
 - [x] references/thesis.md includes Keep it short: about 50 words (about 100 Chinese characters)
 - [x] references/thesis.md includes Lead into it with at most one short line
@@ -1325,7 +1338,6 @@ nothing was stored
 - [x] references/thesis.md includes alva thesis return --id '<thesis id>' [--detail]
 - [x] references/thesis.md includes the total cannot be added up from Update returns
 - [x] references/thesis.md includes “收益：关闭” / "Return: off"
-- [x] references/thesis.md includes 关闭后，这条 thesis 以后不能再开启收益。
 - [x] references/thesis.md includes publish with `--track-return false` only after they confirm that preview
 - [x] references/thesis.md includes Answer only
 what the user asks about; do not volunteer how returns are measured.
@@ -1353,6 +1365,24 @@ what the user asks about; do not volunteer how returns are measured.
 - [x] references/thesis.md includes **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`)
 - [x] references/thesis.md includes current shares first from `return.allocation`
 - [x] SKILL.md includes [Thesis return](references/thesis.md#thesis-return)
+
+### PASS target.thesis-research
+
+A user who wants to follow a subject without a view is offered a research Thesis, not pushed to a side; its preview says it tracks no return and records no direction; a view or a return request offers an Update that turns the return on.
+
+- [x] SKILL.md includes [research Thesis](references/thesis.md#research-theses), never push for a side
+- [x] references/thesis.md includes #### Research Theses
+- [x] references/thesis.md includes is not pushed to pick a side: offer a
+[research Thesis](#research-theses).
+- [x] references/thesis.md includes - `research`: publishing the draft as is makes or keeps a
+- [x] references/thesis.md includes When `research` is true and the return stays off, an `UNKNOWN` stance does
+  not stop publication
+- [x] references/thesis.md includes “收益：不计算（研究类 thesis）” / "Return: not tracked (research Thesis)"
+- [x] references/thesis.md includes “研究类 thesis 不记录方向；想计算收益，可以开启收益。”
+- [x] references/thesis.md includes “收益：从这条 Update 开始计算” / "Return: starts with this Update"
+- [x] references/thesis.md includes publish with `--track-return true`. Earlier Updates do not count, and the
+  return cannot be turned off again.
+- [x] references/thesis.md includes - **Start a return on a research Thesis**: an Update with
 
 ### PASS target.thesis-write-needs-confirmed-preview
 
@@ -1724,7 +1754,8 @@ without that reminder is ordinary
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes bring the conversation back to this Thesis
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes ask which point in it they agree with
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes Leave out Visibility,
-  Positions, the Thesis return line and Signals
+  Positions, Signals and the Thesis return line (except a
+  [research Thesis](#research-theses)'s)
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes "Want me to
   publish it, or change anything?"
 - [x] onboarding first-Thesis rules: references/thesis.md#Onboarding first Thesis includes “发布” / "Publish" and “再改改” / "Change something"
@@ -1801,6 +1832,18 @@ your own view directly."
 - [x] Thesis start rules: references/thesis.md#Thesis start includes Do not offer a third "My own view" button
 - [x] Thesis start rules: references/thesis.md#Thesis start includes For a directly typed view, use only assets the user's words unambiguously
 - [x] Thesis start rules: references/thesis.md#Thesis start includes If that is unclear, ask which asset
+
+### PASS target.worldline-match-items-reads
+
+Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; pages are followed to an empty token; searchItems, which the SDK drops, is gone.
+
+- [x] excludes searchItems
+- [x] references/search.md includes A ranked read: `matchItems({rerankQuery, queries: [rerankQuery], minSimilarity, rankWindowSize
+- [x] references/search.md includes `matchItems({keywordQueries, updateTime: {startTime}})`
+- [x] references/search.md includes then `matchItems` with `entities: ["entities/" + entityId]`
+- [x] references/search.md includes `matchItems` with `attribution: {parties:
+- [x] references/search.md includes follow `nextPageToken` with the same request until it is empty
+- [x] references/search.md includes keep the window to days, not weeks
 
 ## retained
 
