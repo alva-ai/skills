@@ -1099,10 +1099,10 @@ again.
 Change it only when the author asks; never suggest `auto` or `yolo`
 unprompted. Before `alva thesis trade-mode set`, say in one or two sentences
 what the chosen mode does and wait for confirmation. For `auto` and `yolo`,
-include that Alva then publishes on the author's Thesis without asking (under
+include that Alva then trades on the author's Thesis without asking (under
 `auto` only the ones it is confident in), and that switching back to `manual`
-only stops later ones: a published rebalance stays until the author publishes
-an Update with the positions they want.
+only stops later ones: a trade stays until the author publishes an Update
+that changes those positions.
 
 ### Answering a proposal
 
@@ -1117,23 +1117,32 @@ the Thesis, asking when it is unclear, then:
    what was observed, the change per ticker with the preview's direction
    labels such as "NVDA No direction → Bullish 25%", the reasoning and when
    it expires) and ask. If none waits, say so and publish nothing.
-3. Accepting publishes at that moment's prices, not the trigger's, and
-   notifies the Thesis's followers: say so when you ask. The author's answer
-   is the confirmation: no publication preview or `asset-candidates` call.
-   Report an accepted proposal with the [preview block](#created-thesis-preview).
+3. Accepting trades at that moment's prices, not the trigger's: say so when
+   you ask. The author's answer is the confirmation: no publication preview or
+   `asset-candidates` call. Report an accepted proposal as the trade it made:
+   the change per ticker in the direction labels.
 
 When an answer is refused, say the proposal's state in one sentence; if the
 author still wants the change, it is an Update with explicit weights per
 [Positions](#positions).
 
-### Rebalance Updates
+### Trades
 
-Present an Update with `rebalance` set as Alva's change to the position, with
-its trigger, the changes in the direction labels and its reasoning, never as
-the author's words. The Thesis text stays as the author last wrote it; when
-the author wants it to match, draft an Update through the
-[Existing Thesis lifecycle](#existing-thesis-lifecycle), sending the current
-shares from `return.allocation` as explicit weights.
+A proposal whose `state` is `APPLIED` or `ACCEPTED` is a trade: Alva's change
+to the position, or one the author agreed to. It publishes no Update and leaves
+the Thesis text as the author last wrote it; the return holds it from that
+moment, and `return.allocation` shows the shares now. Present it with its
+trigger, the changes in the direction labels and its reasoning, never as
+the author's words.
+
+An Update published after trades keeps every traded position it repeats from
+the author's previous Update: a direction or share left as it was does not
+undo a trade, and only a different direction or share changes it. So when the
+author wants the text to match, draft an Update through the
+[Existing Thesis lifecycle](#existing-thesis-lifecycle) with the shares from
+`return.allocation` as explicit weights. When the author wants a traded
+position back exactly as it was before the trade, say that repeating their
+previous value keeps the trade and ask for the position they want now.
 
 ## Thesis return
 
@@ -1151,12 +1160,12 @@ turned on, the return starts with that Update. Values are fractions: 0.05 is +5%
 what the user asks about; do not volunteer how returns are measured. Explain
 with these definitions and the returned values only; do not recompute them:
 
-- **Thesis return** (`return.value`): the lifetime return. Each Update's long and short
-  tickers hold their shares of its money (equal shares, fully invested, without
+- **Thesis return** (`return.value`): the lifetime return. Each Update's (and each
+  trade's) long and short tickers hold their shares of its money (equal shares, fully invested, without
   weights) and the rest is cash, which earns nothing. An Update that keeps the
   same tickers, directions and shares keeps the positions; one that changes
   any of them closes every position at that moment and buys the new shares
-  with the total. Between Updates nothing is rebalanced. The segments chain,
+  with the total; a trade does the same. Between changes nothing is rebalanced. The segments chain,
   so the total cannot be added up from Update returns. An Update with no long
   or short, or archiving the Thesis, holds the return at its value; a later
   Update with a long or short, including the one that unarchives the Thesis,
@@ -1169,7 +1178,7 @@ with these definitions and the returned values only; do not recompute them:
   end price, its return and its `weight` (its share in that Update); a short
   gains when the price falls. `PENDING` means the entry price is not in yet.
 - **Allocation** (`--detail`, `return.allocation`: `holdings` and `cash`): the current shares and cash the
-  latest Update set, not drifted with prices; cash is all of it with no
+  latest Update or trade set, not drifted with prices; cash is all of it with no
   direction or while archived.
 
 ## Thesis maintenance controls
