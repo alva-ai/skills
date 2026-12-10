@@ -624,8 +624,15 @@ const MUTATIONS = [
   {
     id: "thesis-trade-mode-manual-undoes",
     file: "references/thesis.md",
-    remove: "switching back to `manual`\nonly stops later ones: a published rebalance stays until the author publishes\nan Update with the positions they want.",
+    remove: "switching back to `manual`\nonly stops later ones: a trade stays until the author publishes an Update\nthat changes those positions.",
     replacement: "switching back to `manual` undoes it.",
+    expectFailedCases: ["target.thesis-watchpoint-conditions"],
+  },
+  {
+    id: "thesis-trade-undone-by-a-repeat",
+    file: "references/thesis.md",
+    remove: "a direction or share left as it was does not\nundo a trade",
+    replacement: "every Update restates the position and undoes earlier trades",
     expectFailedCases: ["target.thesis-watchpoint-conditions"],
   },
   {
