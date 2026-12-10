@@ -256,9 +256,11 @@ changed nothing and is never a reason to place or cancel.
 
 Retryable failures (502, 503, 504, network error, `IDEMPOTENCY_KEY_IN_USE`) are
 retried by the CLI with the same idempotency key; if still unclear afterward,
-retry the exact same command with the same `--key-id`, `--account-id`,
-`--idempotency-key`, and `--order` (after a restart, recover the saved request
-and reconcile the ambiguous attempt before creating a new decision ID).
+replay the exact saved command for that operation (`orders place` with the same
+`--key-id`, `--account-id`, `--idempotency-key`, and `--order`; `orders cancel`
+with the same `--key-id`, `--order-id`, and `--idempotency-key`, and check the
+order with `orders get`). After a restart, recover the saved request and
+reconcile the ambiguous attempt before creating a new decision ID.
 
 ### Safety and SDK
 
