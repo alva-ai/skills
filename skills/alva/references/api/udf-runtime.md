@@ -173,8 +173,9 @@ Design consequences:
   aggregate across callers. For a leaderboard or other shared state, enable
   the shared data area and write under `env.sharedDataDir`, or have an owner
   cronjob publish aggregates into the Playbook directory for callers to read.
-- To limit a function to its owner, check the caller in the script:
-  `String(env.callerUserId) === String(env.playbookOwnerId)`.
+- To limit a function to its owner, check the caller in the script and treat
+  a missing caller as not the owner:
+  `env.callerUserId != null && env.callerUserId === env.playbookOwnerId`.
 
 ## Browser API
 
