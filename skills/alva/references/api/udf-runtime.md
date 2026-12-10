@@ -125,24 +125,30 @@ enabled; before that, a UDF still runs as its author. Write entry scripts that
 work either way: keep per-caller state under `~/`, `require` code relative to
 the entry script, and never rely on credentials.
 
-| `require("env")` field | Value in a UDF                                                                                    |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| `env.userId`           | The caller.                                                                                       |
-| `env.callerUserId`     | The caller (same as `env.userId`); absent when no caller is known.                                |
-| `env.playbookOwnerId`  | The function's author (the Playbook owner).                                                       |
-| `env.sharedDataDir`    | Absolute ALFS path of the shared data area when the author enabled it; `undefined` otherwise.     |
+In a UDF that runs as its caller (one with a sandbox), `require("env")` has:
+
+| `require("env")` field | Value in a UDF that runs as its caller                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `env.userId`           | The caller.                                                                                                                                 |
+| `env.callerUserId`     | The caller (same as `env.userId`); absent when no caller is known.                                                                          |
+| `env.playbookOwnerId`  | The function's author (the Playbook owner).                                                                                                 |
+| `env.dataDir`          | The caller's private directory `<caller home>/.alva/udf/<playbook_id>` (no trailing slash); `~` expands to it.                              |
+| `env.sharedDataDir`    | `string \| null`: `<author home>/.alva/udf-shared/<playbook_id>` (no trailing slash) when the function opted in; `null` (not absent) otherwise. |
+
+`env.dataDir`, `env.sharedDataDir`, and `env.playbookOwnerId` exist only in a
+UDF that runs as its caller; every other execution lacks them.
 
 What the script can reach in ALFS:
 
 | Location                                                                                                         | Access                                                                                                                                         |
 | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | The function's Playbook directory `/alva/home/<author>/playbooks/<name>/` (or feed directory `.../feeds/<feed>/`) | Read-only, including `require` of local modules. Never `.pi`.                                                                                  |
-| The caller's private sandbox `<caller home>/.alva/udf/<playbook_id>/`                                            | Read and write. `~` maps here, so `~/state.json` lands in the caller's sandbox. Each caller starts empty and never sees other callers' files. |
-| The shared data area `env.sharedDataDir` = `<author home>/.alva/udf-shared/<playbook_id>/`                       | Only when the author enabled shared state at registration. Every caller can read and write it. Pure data: never `require` or import from it; no symlinks; size quota. |
+| The caller's private sandbox `env.dataDir` = `<caller home>/.alva/udf/<playbook_id>`                             | Read and write. `~` maps here, so `~/state.json` lands in the caller's sandbox. Each caller starts empty and never sees other callers' files. |
+| The shared data area `env.sharedDataDir` = `<author home>/.alva/udf-shared/<playbook_id>`                        | Only when the author enabled shared state at registration (otherwise `env.sharedDataDir` is `null`). Every caller can read and write it. Pure data: never `require` or import from it; no symlinks; size quota. |
 | Anything else                                                                                                    | Reads as an anonymous guest (public files only, such as `@alva/*` registry modules); writes are refused.                                       |
 
 When a service account is the caller, its sandbox is
-`<parent home>/.alva/sa/<sa_uid>/udf/<playbook_id>/`. When the function's
+`<parent home>/.alva/sa/<sa_uid>/udf/<playbook_id>`. When the function's
 owner invokes it (owner mode), the script may also write its own Playbook and
 feed directories.
 

@@ -116,17 +116,20 @@ const entries = await alfs.readDir(home + "/data");
 const env = require("env");
 env.userId; // "1" (string) -- your numeric user ID
 env.callerUserId; // "2" (string) -- invoking user's ID for UDF calls, when present
-env.playbookOwnerId; // "1" (string) -- UDF only: the function's author
-env.sharedDataDir; // UDF only: shared data area path, when the author enabled it
+env.playbookOwnerId; // "1" (string) -- caller-run UDF only: the function's author
+env.dataDir; // caller-run UDF only: "<caller home>/.alva/udf/<playbook_id>", where ~ expands
+env.sharedDataDir; // caller-run UDF only: "<author home>/.alva/udf-shared/<playbook_id>", or null if not opted in
 env.username; // "alice" (string) -- your username, used in ALFS paths
 env.args; // parsed JSON from the request's "args" field
 ```
 
 A UDF runs as its caller once the platform's caller-identity mode is enabled:
 `env.userId` and `env.callerUserId` are the caller, `env.playbookOwnerId` is
-the function's author, `~` maps to the caller's private sandbox
-`<caller home>/.alva/udf/<playbook_id>/`, and no credentials or secrets are
-available. See
+the function's author, `~` expands to the caller's private directory
+`env.dataDir` (`<caller home>/.alva/udf/<playbook_id>`), `env.sharedDataDir`
+is the author's opt-in shared directory or `null`, and no credentials or
+secrets are available. `env.dataDir`, `env.sharedDataDir`, and
+`env.playbookOwnerId` exist only in a UDF that runs as its caller. See
 [api/udf-runtime.md](api/udf-runtime.md#execution-identity-and-sandbox) for
 the full sandbox rules.
 

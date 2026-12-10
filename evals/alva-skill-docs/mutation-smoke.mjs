@@ -1785,6 +1785,20 @@ const MUTATIONS = [
     replacement: "- Credential bindings (`ALVA_API_KEY`, `ARRAYS_JWT`)",
     expectFailedCases: ["target.udf-caller-identity"],
   },
+  {
+    id: "udf-shared-data-dir-undefined",
+    file: "references/api/udf-runtime.md",
+    remove: "when the function opted in; `null` (not absent) otherwise.",
+    replacement: "when the function opted in; `undefined` otherwise.",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
+  {
+    id: "udf-data-dir-trailing-slash",
+    file: "references/api/udf-runtime.md",
+    remove: "`<caller home>/.alva/udf/<playbook_id>` (no trailing slash); `~` expands to it.",
+    replacement: "`<caller home>/.alva/udf/<playbook_id>/`; `~` expands to it.",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
 ];
 
 function parseArgs(argv) {
