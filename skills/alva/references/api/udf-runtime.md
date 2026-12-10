@@ -114,10 +114,67 @@ parent page can refresh PBSV after the playbook loads and the API origin can
 vary by environment. `parent_origin` is for postMessage validation and must not
 be passed to `AlvaClient`.
 
-Inside the entry script, `require("env").callerUserId` is the viewer/caller
-when a caller is present; `env.userId` is the execution owner. Do not use
-`env.userId` to identify the viewer, and handle a missing caller as
-null/undefined.
+Inside the entry script, `require("env")` identifies who is running it; see
+[Execution Identity and Sandbox](#execution-identity-and-sandbox).
+
+## Execution Identity and Sandbox
+
+A UDF runs **as its caller** (the viewer or API caller), not as its author.
+The platform enforces this server-side once its caller-identity mode is
+enabled; before that, a UDF still runs as its author. Write entry scripts that
+work either way: keep per-caller state under `~/`, `require` code relative to
+the entry script, and never rely on credentials.
+
+| `require("env")` field | Value in a UDF                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `env.userId`           | The caller.                                                                                       |
+| `env.callerUserId`     | The caller (same as `env.userId`); absent when no caller is known.                                |
+| `env.playbookOwnerId`  | The function's author (the Playbook owner).                                                       |
+| `env.sharedDataDir`    | Absolute ALFS path of the shared data area when the author enabled it; `undefined` otherwise.     |
+
+What the script can reach in ALFS:
+
+| Location                                                                                                         | Access                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| The function's Playbook directory `/alva/home/<author>/playbooks/<name>/` (or feed directory `.../feeds/<feed>/`) | Read-only, including `require` of local modules. Never `.pi`.                                                                                  |
+| The caller's private sandbox `<caller home>/.alva/udf/<playbook_id>/`                                            | Read and write. `~` maps here, so `~/state.json` lands in the caller's sandbox. Each caller starts empty and never sees other callers' files. |
+| The shared data area `env.sharedDataDir` = `<author home>/.alva/udf-shared/<playbook_id>/`                       | Only when the author enabled shared state at registration. Every caller can read and write it. Pure data: never `require` or import from it; no symlinks; size quota. |
+| Anything else                                                                                                    | Reads as an anonymous guest (public files only, such as `@alva/*` registry modules); writes are refused.                                       |
+
+When a service account is the caller, its sandbox is
+`<parent home>/.alva/sa/<sa_uid>/udf/<playbook_id>/`. When the function's
+owner invokes it (owner mode), the script may also write its own Playbook and
+feed directories.
+
+A UDF cannot grant or revoke permissions, make files public, mount, create
+symlinks or chmod; copy, find and grep are refused in the sandbox, shared and
+Playbook areas, so read and write files one at a time.
+
+Other limits:
+
+- **No credentials.** No credential bindings (`ALVA_API_KEY`, `ARRAYS_JWT`)
+  and no `secret-manager` secrets reach a UDF. Platform LLM calls through
+  `@alva/llm-fetch` still work and are billed to the payer.
+- **Data routes only.** Only platform routes allowed for UDFs work: public
+  market and research data, and file operations within the rules above.
+  Operations that act as the user (portfolio, trading, feeds and
+  subscriptions, channel loops, ...) are refused with `UDF_ROUTE_DENIED`.
+- **Caller entitlements.** Tier and entitlement checks use the caller; a
+  caller without access to a Pro module gets an entitlement error.
+- **Modules.** `@alva/*` registry modules resolve; the author's private legacy
+  `@user/ns/module` imports do not. Ship shared code inside the Playbook
+  directory and `require` it relatively.
+- **Results.** Callers other than the owner get only `result` and an error
+  class, never `logs`. The default execution timeout is 120 s.
+
+Design consequences:
+
+- Per-caller state (`~/...`) is private to each caller, so it cannot
+  aggregate across callers. For a leaderboard or other shared state, enable
+  the shared data area and write under `env.sharedDataDir`, or have an owner
+  cronjob publish aggregates into the Playbook directory for callers to read.
+- To limit a function to its owner, check the caller in the script:
+  `String(env.callerUserId) === String(env.playbookOwnerId)`.
 
 ## Browser API
 
@@ -200,6 +257,9 @@ recreate it with `fetch()`.
   "credits_charged_consumer": 3
 }
 ```
+
+`logs` is returned only when the function's owner invokes it; other callers
+get `result` and an error class.
 
 ### `window.alva.udf.renderButton(target, options)`
 
@@ -325,7 +385,11 @@ alva functions invoke --playbook-id <playbook-id> --function-name analyze --para
 CLI gotchas the help text may not make obvious:
 
 - `entry_script_path` is an absolute ALFS path under the creator's home and
-  must point at a `.js` file. Do not pass a local filesystem path or `~/...`.
+  must point at a `.js` file inside the Playbook's `playbooks/<name>/` or a
+  feed's `feeds/<feed>/` directory. Do not pass a local filesystem path or
+  `~/...`.
+- Functions run as their caller, so there is no run-as identity:
+  `alva functions register` refuses `--run-as-service-account`.
 - In shell-only CLI sessions, prefer `--params-schema-file` for nontrivial
   schemas so shell quoting does not corrupt the JSON Schema. In PI/jagent
   agent tool mode, pass inline `--params-schema` instead. The schema must
@@ -369,6 +433,10 @@ not custom allowance forms inside the iframe.
 - `params_schema` matches the UI inputs and server-side validation.
 - The UDF result contract is explicit, entry script returns that shape, smoke
   invoke asserted it, and HTML consumes the same fields.
+- The entry script writes only under `~/` (the caller's sandbox) or
+  `env.sharedDataDir`, needs no credentials or act-as-user routes, and
+  `require`s only relative paths in its Playbook directory or `@alva/*`
+  modules.
 - Error UI handles auth, consent denied, insufficient credits, function not
   found, disabled function, rate limit, and execution failures.
 - Viewer-facing copy explains that allowance is a cap, not an immediate charge.

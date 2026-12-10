@@ -4003,6 +4003,42 @@
           ]
         }
       ]
+    },
+    {
+      "id": "target.udf-caller-identity",
+      "group": "target",
+      "target": "corpus",
+      "description": "UDFs run as their caller: env.userId is the caller and env.playbookOwnerId the author, ~ maps to the caller's private sandbox, the shared data area is opt-in, no credentials or act-as-user routes reach a UDF, non-owners get no logs, and functions take no run-as identity.",
+      "file_includes": [
+        {
+          "file": "references/jagent-runtime.md",
+          "includes": [
+            "env.playbookOwnerId",
+            "[api/udf-runtime.md](api/udf-runtime.md#execution-identity-and-sandbox)"
+          ]
+        }
+      ],
+      "section_includes": [
+        {
+          "file": "references/api/udf-runtime.md",
+          "heading": "Execution Identity and Sandbox",
+          "label": "UDF caller identity and sandbox rules",
+          "includes": [
+            "A UDF runs **as its caller**",
+            "`env.playbookOwnerId`",
+            "`env.sharedDataDir`",
+            "<caller home>/.alva/udf/<playbook_id>/",
+            "`~` maps here",
+            "<author home>/.alva/udf-shared/<playbook_id>/",
+            "never `require` or import from it",
+            "writes are refused",
+            "**No credentials.**",
+            "`UDF_ROUTE_DENIED`",
+            "never `logs`",
+            "120 s"
+          ]
+        }
+      ]
     }
   ]
 }

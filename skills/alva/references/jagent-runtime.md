@@ -116,14 +116,19 @@ const entries = await alfs.readDir(home + "/data");
 const env = require("env");
 env.userId; // "1" (string) -- your numeric user ID
 env.callerUserId; // "2" (string) -- invoking user's ID for UDF calls, when present
+env.playbookOwnerId; // "1" (string) -- UDF only: the function's author
+env.sharedDataDir; // UDF only: shared data area path, when the author enabled it
 env.username; // "alice" (string) -- your username, used in ALFS paths
 env.args; // parsed JSON from the request's "args" field
 ```
 
-For UDF executions, `env.userId` / `env.username` identify the execution owner
-whose ALFS context runs the script. `env.callerUserId` identifies the caller who
-invoked the UDF and may differ from the owner. It is absent when no caller ID is
-available.
+A UDF runs as its caller once the platform's caller-identity mode is enabled:
+`env.userId` and `env.callerUserId` are the caller, `env.playbookOwnerId` is
+the function's author, `~` maps to the caller's private sandbox
+`<caller home>/.alva/udf/<playbook_id>/`, and no credentials or secrets are
+available. See
+[api/udf-runtime.md](api/udf-runtime.md#execution-identity-and-sandbox) for
+the full sandbox rules.
 
 ### secret-manager -- Third-Party Secrets
 
