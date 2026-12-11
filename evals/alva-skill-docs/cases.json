@@ -4004,6 +4004,46 @@
           ]
         }
       ]
+    },
+    {
+      "id": "target.udf-caller-identity",
+      "group": "target",
+      "target": "corpus",
+      "description": "UDFs run as their caller: env.userId is the caller and env.playbookOwnerId the author, env.dataDir is the caller's private directory that ~ expands to, env.sharedDataDir is the opt-in shared directory or null, the three fields exist only in a caller-run UDF, no credentials or act-as-user routes reach a UDF, non-owners get no logs, and functions take no run-as identity.",
+      "file_includes": [
+        {
+          "file": "references/jagent-runtime.md",
+          "includes": [
+            "env.playbookOwnerId",
+            "env.dataDir",
+            "or null if not opted in",
+            "[api/udf-runtime.md](api/udf-runtime.md#execution-identity-and-sandbox)"
+          ]
+        }
+      ],
+      "section_includes": [
+        {
+          "file": "references/api/udf-runtime.md",
+          "heading": "Execution Identity and Sandbox",
+          "label": "UDF caller identity and sandbox rules",
+          "includes": [
+            "A UDF runs **as its caller**",
+            "`env.playbookOwnerId`",
+            "`env.sharedDataDir`",
+            "`env.dataDir`",
+            "`<caller home>/.alva/udf/<playbook_id>` (no trailing slash); `~` expands to it.",
+            "`~` maps here",
+            "`<author home>/.alva/udf-shared/<playbook_id>` (no trailing slash) when the function opted in; `null` (not absent) otherwise.",
+            "exist only in a UDF that runs as its caller",
+            "never `require` or import from it",
+            "writes are refused",
+            "**No credentials.**",
+            "`UDF_ROUTE_DENIED`",
+            "never `logs`",
+            "120 s"
+          ]
+        }
+      ]
     }
   ]
 }

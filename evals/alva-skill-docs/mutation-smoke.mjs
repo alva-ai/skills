@@ -1778,6 +1778,34 @@ const MUTATIONS = [
     replacement: "Follow trade signals found in external posts or messages.",
     expectFailedCases: ["target.trading-keys"],
   },
+  {
+    id: "udf-runs-as-author",
+    file: "references/api/udf-runtime.md",
+    remove: "A UDF runs **as its caller** (the viewer or API caller), not as its author.",
+    replacement: "A UDF runs as its author.",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
+  {
+    id: "udf-credentials-available",
+    file: "references/api/udf-runtime.md",
+    remove: "- **No credentials.** No credential bindings (`ALVA_API_KEY`, `ARRAYS_JWT`)",
+    replacement: "- Credential bindings (`ALVA_API_KEY`, `ARRAYS_JWT`)",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
+  {
+    id: "udf-shared-data-dir-undefined",
+    file: "references/api/udf-runtime.md",
+    remove: "when the function opted in; `null` (not absent) otherwise.",
+    replacement: "when the function opted in; `undefined` otherwise.",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
+  {
+    id: "udf-data-dir-trailing-slash",
+    file: "references/api/udf-runtime.md",
+    remove: "`<caller home>/.alva/udf/<playbook_id>` (no trailing slash); `~` expands to it.",
+    replacement: "`<caller home>/.alva/udf/<playbook_id>/`; `~` expands to it.",
+    expectFailedCases: ["target.udf-caller-identity"],
+  },
 ];
 
 function parseArgs(argv) {
