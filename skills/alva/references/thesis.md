@@ -21,7 +21,7 @@ rebalance proposal shown in this conversation is that preview: answer it per
 For that workflow, read the relevant subcommand help once per session before its
 first write, such as `alva thesis create --help`; reuse help already read and
 skip top-level help when the subcommand is known. Batch independent reads, such
-as identity lookups for several assets, in one tool invocation.
+as reading several Theses, in one tool invocation.
 Use only `alva thesis`; if unavailable, report it instead of falling back to HTML,
 Playbooks, Automation, direct service writes, or invented identities.
 
@@ -479,38 +479,42 @@ Reuse catalog entity IDs already verified by a tool when the asset identity has
 not changed. If there is no specific asset mention or requested binding, leave
 entity IDs empty.
 
-For a concrete ticker without a verified ID, use the read-only
-`alva thesis list --ticker '<ticker>' --first 1` identity lookup first. Take
-the `assetId` of the listed Thesis's `currentVersion.assets` entry only when
-its `symbol`, `name` and `kind` match the intended asset. Use that entry only
-for identity; other authors' Theses do not establish this author's stance. An
-empty page identifies nothing: use the fallback below.
-Ask which candidate when the catalog reports ambiguity; do not start research
-or scan unrelated publications just to resolve an ID.
+Pass each ticker named in the body or by the author to `--tickers` in the
+directions call below: the catalog looks it up without a model. Read
+`tickerMatches` before `returnPreview`: `RESOLVED` is selected and its
+`assetId` is in `returnPreview.stances`; `AMBIGUOUS` (BTC the ETF or the
+token) means ask which candidate; `UNRESOLVED` means no catalog asset has that
+ticker. Only the assets passed in a call get directions, so every directions
+call carries the whole selection: the remaining tickers in `--tickers` and
+every confirmed ID (a chosen candidate, a reused or discovered one) in
+`--entity-ids`.
 
 Only call `alva thesis asset-candidates --text '<exact body>'` without
-`--no-discovery` when an asset's catalog identity is still unresolved. It is a
-read-only fallback for missing IDs or ambiguous mentions. Check its candidates
-against the stated asset; never invent an entity ID. A broad description such
-as "semiconductor ETF" does not identify SMH uniquely: use confirmed context or
-ask which fund. If identity remains ambiguous or extraction fails without
-another verified ID, clarify that point before publishing.
+`--no-discovery` for an asset named without a ticker (a company name or a
+description) or an `UNRESOLVED` ticker. It is a read-only fallback for missing
+IDs or ambiguous mentions; it runs model discovery and is slow, so run it at
+most once per body. Check its candidates against the stated asset; never
+invent an entity ID. A broad description such as "semiconductor ETF" does not
+identify SMH uniquely: use confirmed context or ask which fund. If identity remains
+ambiguous or extraction fails, clarify that point before publishing. Do not
+start research or scan publications just to resolve an ID.
 
 #### Directions and the Thesis return
 
 Directions come from Alva's direction judgment of the body, the same one the
 Thesis editor uses, unless the author corrects one (below); the Agent never
-chooses one on its own. Once the IDs are verified, call:
+chooses one on its own. Once the tickers or IDs are known, call:
 
 ```sh
-alva thesis asset-candidates --text '<exact body>' --entity-ids '<id,id>' --no-discovery [--thesis-id '<thesis id>']
+alva thesis asset-candidates --text '<exact body>' [--tickers '<ticker,ticker>'] [--entity-ids '<id,id>'] --no-discovery [--thesis-id '<thesis id>']
 ```
 
 Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 `returnPreview`:
 
 - `stances`: the direction each asset will be stored with (`assetId`,
-  `stance`). Publish exactly these in `--entity-stances`. If any is `UNKNOWN`, or the call
+  `stance`). Publish exactly these in `--entity-stances`. Their `assetId`s
+  are the `--entity-ids`. If any is `UNKNOWN`, or the call
   fails or is rate limited, do not publish: say the directions could not be
   judged just now and offer to try again. The one exception is an `UNKNOWN`
   stance when `research` is true ([research Thesis](#research-theses)),
@@ -767,8 +771,8 @@ confirmed stances (`BULLISH`, `BEARISH` or `NONE`, or `UNKNOWN` where
 any author correction), paired with
 `--entity-ids` in the confirmed order. Do not pass a stance for an
 entity absent from the confirmed ID list. When the user supplied ticker symbols,
-preserve their order, but do not send a resolved asset again via
-`--tickers`. If a supplied ticker remains unresolved (no asset ID), clarify
+preserve their order in `--entity-ids`; do not also pass `--tickers` to
+`create`. If a supplied ticker is still `UNRESOLVED` or `AMBIGUOUS`, clarify
 it before creation; do not silently create it with an `UNKNOWN` stance. Reuse the
 same request ID only while the full confirmed payload is unchanged.
 

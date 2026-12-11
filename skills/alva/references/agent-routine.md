@@ -80,10 +80,11 @@ must not contain them.
   they gave it ("may" stays "may"). Add nothing of your own: what you would
   add (a risk, evidence against, a condition to watch) goes in a Notes line
   under the body, which is never published.
-- Assets: for each ticker the view names, `alva thesis list --ticker '<ticker>' --first 1`;
-  take the `assetId` of the listed Thesis's `currentVersion.assets` entry only
-  when its `symbol` and `name` match. Ambiguous → ask, or leave the asset out.
-- Directions: `alva thesis asset-candidates --text '<exact body>' --entity-ids '<id,id>' --no-discovery`,
+- Assets and directions: `alva thesis asset-candidates --text '<exact body>' --tickers '<ticker,ticker>' --no-discovery`
+  with the tickers the view names. Read `tickerMatches` first: an entry that
+  is not `RESOLVED` → ask which asset, or leave it out. For a chosen
+  `AMBIGUOUS` asset, call again with the other tickers still in `--tickers`
+  and its ID in `--entity-ids`, so no asset drops out of the selection;
   then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
   failed call → try once more.
   `UNKNOWN` is an answer, not a failure: show that asset as "direction not
