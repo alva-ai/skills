@@ -481,18 +481,21 @@ entity IDs empty.
 
 Pass each ticker named in the body or by the author to `--tickers` in the
 directions call below: the catalog looks it up without a model. Read
-`tickerMatches`: `RESOLVED` is selected and its `assetId` is in
-`returnPreview.stances`; `AMBIGUOUS` (BTC the ETF or the token) means ask which
-candidate, then call again with the other tickers in `--tickers` and the
-chosen candidate's ID in `--entity-ids`; `UNRESOLVED` means no catalog asset
-has that ticker.
+`tickerMatches` before `returnPreview`: `RESOLVED` is selected and its
+`assetId` is in `returnPreview.stances`; `AMBIGUOUS` (BTC the ETF or the
+token) means ask which candidate; `UNRESOLVED` means no catalog asset has that
+ticker. Only the assets passed in a call get directions, so every directions
+call carries the whole selection: the remaining tickers in `--tickers` and
+every confirmed ID (a chosen candidate, a reused or discovered one) in
+`--entity-ids`.
 
-Only for an asset named without a ticker (a company name or a description),
-or an `UNRESOLVED` ticker, call `alva thesis asset-candidates --text '<exact body>'`
-without `--no-discovery`, at most once per body: it runs model discovery and
-is slow. Check its candidates against the stated asset; never invent an entity
-ID. Pass a confirmed candidate's ID in `--entity-ids` to the directions call. A broad description such as "semiconductor ETF" does not identify SMH
-uniquely: use confirmed context or ask which fund. If identity remains
+Only call `alva thesis asset-candidates --text '<exact body>'` without
+`--no-discovery` for an asset named without a ticker (a company name or a
+description) or an `UNRESOLVED` ticker. It is a read-only fallback for missing
+IDs or ambiguous mentions; it runs model discovery and is slow, so run it at
+most once per body. Check its candidates against the stated asset; never
+invent an entity ID. A broad description such as "semiconductor ETF" does not
+identify SMH uniquely: use confirmed context or ask which fund. If identity remains
 ambiguous or extraction fails, clarify that point before publishing. Do not
 start research or scan publications just to resolve an ID.
 
@@ -510,8 +513,8 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 `returnPreview`:
 
 - `stances`: the direction each asset will be stored with (`assetId`,
-  `stance`). Publish exactly these in `--entity-stances`, with their
-  `assetId`s in `--entity-ids`. If any is `UNKNOWN`, or the call
+  `stance`). Publish exactly these in `--entity-stances`. Their `assetId`s
+  are the `--entity-ids`. If any is `UNKNOWN`, or the call
   fails or is rate limited, do not publish: say the directions could not be
   judged just now and offer to try again. The one exception is an `UNKNOWN`
   stance when `research` is true ([research Thesis](#research-theses)),

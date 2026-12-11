@@ -2758,15 +2758,16 @@
             "Show the preview, then wait for confirmation.",
             "never invent an entity ID",
             "never drop directions to make an update succeed",
-            "identity lookup first",
-            "Take\nthe `assetId` of the listed Thesis's `currentVersion.assets` entry only when",
-            "other authors' Theses do not establish this author's stance"
+            "Read\n`tickerMatches` before `returnPreview`",
+            "every directions\ncall carries the whole selection",
+            "most once per body"
           ]
         }
       ],
       "excludes": [
         "For the selected body, call `alva thesis asset-candidates",
-        "rerun extraction for a changed body"
+        "rerun extraction for a changed body",
+        "alva thesis list --ticker '<ticker>' --first 1"
       ]
     },
     {
@@ -3657,7 +3658,8 @@
             "\"Alva routine last ran <the time this run started>\"",
             "Alva setup has an update.",
             "your own suggestions, your inferences and their repeated",
-            "--entity-ids '<id,id>' --no-discovery",
+            "--tickers '<ticker,ticker>' --no-discovery",
+            "call again with the other tickers still in `--tickers`",
             "keeps a direction, or the call fails again → still offer the view, saying it",
             "then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a\n  failed call → try once more.",
             "never pick one yourself. Keep the others with their directions. No asset",

@@ -81,10 +81,12 @@ must not contain them.
   add (a risk, evidence against, a condition to watch) goes in a Notes line
   under the body, which is never published.
 - Assets and directions: `alva thesis asset-candidates --text '<exact body>' --tickers '<ticker,ticker>' --no-discovery`
-  with the tickers the view names. A `tickerMatches` entry that is not
-  `RESOLVED` → ask which asset (for `AMBIGUOUS`, then call again with its ID
-  in `--entity-ids`), or leave it out. Use `returnPreview.stances` (no
-  `returnPreview` counts as a failed call); a failed call → try once more.
+  with the tickers the view names. Read `tickerMatches` first: an entry that
+  is not `RESOLVED` → ask which asset, or leave it out. For a chosen
+  `AMBIGUOUS` asset, call again with the other tickers still in `--tickers`
+  and its ID in `--entity-ids`, so no asset drops out of the selection;
+  then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
+  failed call → try once more.
   `UNKNOWN` is an answer, not a failure: show that asset as "direction not
   judged" and let the user pick Long, Short or Not tracked, or leave it out;
   never pick one yourself. Keep the others with their directions. No asset
