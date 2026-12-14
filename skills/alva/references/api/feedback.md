@@ -1,4 +1,4 @@
-# Feedback — agent-discovered Alva issues
+# Feedback — Alva issues
 
 Run `alva feedback --help` first; it is the command contract. This file only
 adds the guardrails the CLI cannot enforce.
@@ -13,14 +13,15 @@ Enter this flow when the agent repeatedly hits the same Alva-owned blocker, the
 task ends in failure because Alva did not behave as expected, or the user
 complains about Alva quality or reliability.
 
-Do not use it for user preferences, non-blocking feature ideas, or bugs in
-local code you wrote.
+Unless the user asks you to send it, do not use it for user preferences,
+non-blocking feature ideas, or bugs in local code you wrote.
 
 ## User asks to send feedback
 
 If the user asks you to send feedback to Alva, the request is the consent:
 submit right away with `--source user_reported` (feature ideas included), do
-not investigate first, and reply with the returned `feedback_id`.
+not investigate first, and reply with the returned `feedback_id`. The privacy
+rule below still applies.
 
 ## Required confirmation
 
