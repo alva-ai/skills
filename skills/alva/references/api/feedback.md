@@ -18,7 +18,8 @@ bugs in local code you wrote.
 
 ## User asks to send feedback
 
-If the user asks you to send feedback to Alva, the request is the consent:
+If the user asks you to send feedback to Alva, or asks where to give Alva
+feedback, the request is the consent; do not redirect them elsewhere:
 submit right away with `--source user_reported` (feature ideas included), do
 not investigate first, and reply with the returned `feedback_id`. The privacy
 rule below still applies.
