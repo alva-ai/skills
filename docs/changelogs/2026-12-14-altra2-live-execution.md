@@ -25,7 +25,8 @@ B/F/D/R IDs refer to it. The feature is alva-ai/sdk-monorepo#763
   - `allocate` only, long only, pairs quoted in USD (F7);
   - one strategy per key and account (R12);
   - paper accounts only until D25 lands;
-  - a run must happen during the market session, or nothing is placed (F5).
+  - runs must happen during the market session, or nothing is placed (F5),
+    and repeat during it, since buys wait for sales that end after a run (F4).
 - **Reading the result.** The Agent reads `execution.status` and reports
   `summary`. It does not retry by itself: `partial` and `failed` continue on
   the next run (D8, D9). On `refused` it tells the user (F1).

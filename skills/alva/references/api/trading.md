@@ -208,11 +208,11 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
    - **Unclear / timeout / network / 5xx retry:** reuse the **exact same
      `--key-id`, same `--account-id`, same `--idempotency-key`, and same
      `--order` verbatim**. Replaying the exact saved request returns the order
-     already placed and never places a second one. `alxd` keeps the
-     idempotency key per trading key with the request's content, however long
-     after: the same key with anything changed (another `--account-id`,
-     quantity or price) is refused with 422 `IDEMPOTENCY_KEY_REUSED`, never
-     placed as a second order.
+     already placed and never places a second one. `alxd` keeps each
+     idempotency key per trading key with the request's content indefinitely:
+     the same key with anything changed (another `--account-id`, quantity or
+     price) is refused with 422 `IDEMPOTENCY_KEY_REUSED`, never placed as a
+     second order.
    - **New or modified order** (including after fixing a refusal): always use a
      **new `--idempotency-key`**. Reusing an idempotency key with a different
      request fails with 422 `IDEMPOTENCY_KEY_REUSED`.

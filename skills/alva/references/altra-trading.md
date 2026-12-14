@@ -447,10 +447,13 @@ Before turning it on:
 - **Paper accounts only, for now.** Until the trading service enforces price collars and a
   largest order value on keys, use live execution on paper accounts; tell a user who asks for a
   real-money account that it is not available yet.
-- **Schedule runs while the market is open.** Orders go only to markets open now: an equity
-  strategy that runs only after the close never trades. Add a run during the session (cron
-  times are UTC), for example `45 14 * * 1-5` for US equities; it executes the last close's
-  decision. Crypto trades at any time.
+- **Schedule runs while the market is open, and more than once.** Orders go only to markets
+  open now: an equity strategy that runs only after the close never trades. A run also leaves
+  the buys to the next run when its sales have not ended within a minute. So let the one
+  Automation run repeatedly during the session (cron times are UTC), for example
+  `*/15 14-20 * * 1-5` for US equities: the first run executes the last close's decision and
+  the later ones finish it; runs that find nothing to do place nothing. Crypto trades at any
+  time; run it every 15 to 60 minutes.
 
 How it trades:
 
