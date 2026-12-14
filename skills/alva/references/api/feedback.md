@@ -9,7 +9,7 @@ Offer feedback yourself only for likely Alva platform issues that blocked or mat
 degraded the task, such as API/runtime failures, bad Alva data, docs gaps, auth
 problems, or confusing product behavior.
 
-Enter this flow when the agent repeatedly hits the same Alva-owned blocker, the
+Offer to send feedback when the agent repeatedly hits the same Alva-owned blocker, the
 task ends in failure because Alva did not behave as expected, or the user
 complains about Alva quality or reliability.
 
