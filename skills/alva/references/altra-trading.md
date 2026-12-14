@@ -457,8 +457,8 @@ Before turning it on:
 
 How it trades:
 
-- Sales first; buys wait until this target's sales have ended (up to 60 s in one run, else the
-  next run), and are cut to the key's available cash. Orders are limit orders at prices
+- Sales first, round by round until none can go further; buys wait for them (up to 60 s in one
+  run, else the next run), and are cut to the key's available cash. Orders are limit orders at prices
   marketable now, sized by the simulation's own `allocate` arithmetic on the key's holdings and
   the venue's lots and minimums.
 - A new target cancels the previous target's open orders first. A pair whose order ended short
@@ -476,6 +476,7 @@ How it trades:
 | `refused` | The key or the trading service refused (revoked, expired, limits). | Tell the user; do not retry. |
 | `failed` | No price for a holding, or the API failed. | Nothing: the next run reads back what was placed. |
 | `no_target` | No decision with commands yet. | Nothing. |
+| `deferred` | Another run holds the Feed or committed a newer target; it executes. | Nothing. |
 
 ## Testing
 
