@@ -1724,10 +1724,7 @@
           "includes": [
             "ask in the user's language",
             "Submit only after the user clearly agrees",
-            "The request is the consent",
-            "Do not investigate first",
-            "--source user_reported",
-            "feedback_id"
+            "the request is the consent"
           ]
         }
       ],

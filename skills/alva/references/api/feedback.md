@@ -1,58 +1,44 @@
-# Feedback — tell the Alva team
+# Feedback — agent-discovered Alva issues
 
 Run `alva feedback --help` first; it is the command contract. This file only
 adds the guardrails the CLI cannot enforce.
 
-Feedback has two paths. Pick by who raised it.
+## Trigger
 
-## User-initiated feedback
+Use feedback only for likely Alva platform issues that blocked or materially
+degraded the task, such as API/runtime failures, bad Alva data, docs gaps, auth
+problems, or confusing product behavior.
 
-The user tells you to pass something to Alva ("give Alva feedback", "tell the
-team", "report this", "反馈一下", "this is bad, let them know"), or says what
-they dislike about Alva and asks you to send it. Any Alva product
-experience counts: bugs, wrong or stale data, confusing or slow behavior,
-missing settings, notifications, billing, and feature requests.
+Enter this flow when the agent repeatedly hits the same Alva-owned blocker, the
+task ends in failure because Alva did not behave as expected, or the user
+complains about Alva quality or reliability.
 
-- The request is the consent. Do not ask "should I send this?" again.
-- Do not investigate first. Submit what the user said, plus facts you
-  already have from this conversation (what they tried, what Alva did, ids,
-  times). Ask one question only when you cannot tell what the feedback is
-  about.
-- Use `--source user_reported`. Pick the closest `--category`; use `other` for
-  product experience and feature requests. Set `--severity` from the user's
-  impact: `high` when they are blocked or lost money or credits, `low` for
-  suggestions, otherwise `medium`.
-- Write `--summary` and `--details` in English for the team. Keep the user's
-  own words in `--details`, quoted in their original language.
-- After submitting, reply in the user's language in one or two sentences:
-  what was sent and the returned `feedback_id` (for example "已转给 Alva 团队，
-  编号 #56"). Then return to what they were doing. Do not promise a fix or a
-  reply date.
-- If the user keeps reporting the same problem, submit again and name the
-  earlier id in `--details` so the team sees it repeated.
+Do not use it for user preferences, non-blocking feature ideas, or bugs in
+local code you wrote.
 
-If the user is only venting and has not asked you to pass it on, help with the
-problem first; you may offer once to send it to the Alva team.
+## User asks to send feedback
 
-## Agent-discovered issues
+If the user asks you to send feedback to Alva, the request is the consent:
+submit right away with `--source user_reported` (feature ideas included), do
+not investigate first, and reply with the returned `feedback_id`.
 
-When you find a likely Alva platform issue yourself (the same Alva-owned blocker
-repeats, or the task fails because Alva did not behave as documented), ask in
-the user's language, once, whether to send it to Alva. Make the question short
-and specific to the problem. Submit only after the user clearly agrees, with
-`--source agent_detected`; if they decline or ignore it, continue without
-submitting.
+## Required confirmation
 
-Do not use this path for user preferences or bugs in local code you wrote.
+When you discover a likely Alva issue yourself, ask in the user's language and in the
+Alva voice whether the user wants you to send feedback to Alva. Do not quote a
+fixed script; make the message brief, specific to the problem, and clear that
+the user controls whether anything is submitted.
 
-## Privacy
+Submit only after the user clearly agrees. If they decline or ignore the prompt,
+continue the task without submitting.
 
 Never include API keys, bearer tokens, cookies, private user data, raw
 portfolio holdings, or full proprietary source files. The server also redacts
 obvious secrets, but you must scrub before sending.
 
-## When submission fails
+## Failed-task closeout
 
-If `alva feedback submit` fails, tell the user it was not sent and point them to
-Alva's community channels instead:
+When an Alva-owned issue caused the task to fail or stay blocked, do not close
+with only the feedback prompt. Also briefly tell the user they can report the
+issue in Alva's Discord or Telegram community channels:
 <https://discord.com/invite/d8FxDTvsf6> or <https://t.me/alvans_bot>.

@@ -69,7 +69,7 @@ operating requirements; this index is for navigation.
 | `portfolio` / `x` | Connected brokerage holdings and activity / the user's connected X following and posts ([Twitter/X](references/search.md#twitterx)) |
 | `trading` / `broker` | Portfolio, trading keys, and trading operations / venue order execution |
 | `functions` / `secrets` | Interactive UDFs / managed credentials |
-| `credits` / `feedback` | Credit usage / feedback to the Alva team |
+| `credits` / `feedback` | Credit usage / user-confirmed platform feedback |
 
 ## Core Model
 
@@ -192,7 +192,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | Strategy Playbook design | [design-playbook-trading-strategy.md](references/design-playbook-trading-strategy.md) |
 | Opt-in user-registered interactive functions | [api/udf-runtime.md](references/api/udf-runtime.md); ordinary filters and charts need no UDF |
 | Release metadata | [api/release.md](references/api/release.md) |
-| Credits, platform errors, and feedback; a user asking to tell Alva or the team is consent, so submit at once and reply with the id | [api/credits.md](references/api/credits.md), [api/error-responses.md](references/api/error-responses.md), [api/feedback.md](references/api/feedback.md) |
+| Credits, platform errors, and confirmed feedback | [api/credits.md](references/api/credits.md), [api/error-responses.md](references/api/error-responses.md), [api/feedback.md](references/api/feedback.md) |
 | Product language, company links, and final replies | [user-facing-prose.md](references/user-facing-prose.md) |
 
 Before first using runtime, ALFS, Feed, Automation, Playbook HTML, chart, or
