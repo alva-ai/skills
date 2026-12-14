@@ -18,11 +18,11 @@ bugs in local code you wrote.
 
 ## User asks to send feedback
 
-If the user asks you to send feedback to Alva, or asks where to give Alva
-feedback, the request is the consent; do not redirect them elsewhere:
+If the user asks you to send feedback to Alva, the request is the consent:
 submit right away with `--source user_reported` (feature ideas included), do
 not investigate first, and reply with the returned `feedback_id`. The privacy
-rule below still applies.
+rule below still applies. If the user only asks where to give Alva feedback,
+offer to send it from here rather than pointing them elsewhere.
 
 ## Required confirmation
 
@@ -40,7 +40,8 @@ obvious secrets, but you must scrub before sending.
 
 ## Failed-task closeout
 
-When an Alva-owned issue caused the task to fail or stay blocked, do not close
+When an Alva-owned issue caused the task to fail or stay blocked and no
+feedback was submitted, do not close
 with only the feedback prompt. Also briefly tell the user they can report the
 issue in Alva's Discord or Telegram community channels:
 <https://discord.com/invite/d8FxDTvsf6> or <https://t.me/alvans_bot>.
