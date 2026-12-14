@@ -13,8 +13,8 @@ Enter this flow when the agent repeatedly hits the same Alva-owned blocker, the
 task ends in failure because Alva did not behave as expected, or the user
 complains about Alva quality or reliability.
 
-Do not use it for user preferences, non-blocking feature ideas, or bugs in
-local code you wrote.
+Do not offer feedback for user preferences, non-blocking feature ideas, or
+bugs in local code you wrote.
 
 ## User asks to send feedback
 
