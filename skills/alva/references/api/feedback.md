@@ -5,7 +5,7 @@ adds the guardrails the CLI cannot enforce.
 
 ## Trigger
 
-Use feedback only for likely Alva platform issues that blocked or materially
+Offer feedback yourself only for likely Alva platform issues that blocked or materially
 degraded the task, such as API/runtime failures, bad Alva data, docs gaps, auth
 problems, or confusing product behavior.
 
@@ -13,8 +13,8 @@ Enter this flow when the agent repeatedly hits the same Alva-owned blocker, the
 task ends in failure because Alva did not behave as expected, or the user
 complains about Alva quality or reliability.
 
-Unless the user asks you to send it, do not use it for user preferences,
-non-blocking feature ideas, or bugs in local code you wrote.
+Do not use it for user preferences, non-blocking feature ideas, or bugs in
+local code you wrote.
 
 ## User asks to send feedback
 
