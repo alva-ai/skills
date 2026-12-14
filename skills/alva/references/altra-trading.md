@@ -14,8 +14,9 @@ perpetuals on Binance and Hyperliquid.
 > script or Feed. Existing v1 Automations keep running and need no migration; migrate one only
 > when the user asks, using [Coming from v1](#coming-from-v1).
 
-Altra simulates; it never places real orders. For live account queries and orders, also read
-[api/trading.md](api/trading.md) or [api/broker.md](api/broker.md).
+Altra simulates. A live strategy places real orders only through a trading key, with
+`execute` ([Trading a Live Strategy](#trading-a-live-strategy)). For other live account queries
+and orders, read [api/trading.md](api/trading.md) or [api/broker.md](api/broker.md).
 
 ## Fix the Research Contract First
 
@@ -412,6 +413,66 @@ Resolve the generation from the manifest on every read and drop rows after `fron
 `triggers`, `commands` and `outcomes` in `decisions`, and `positions` in `equity`, are
 JSON-encoded strings: parse them. Stored runs do not persist `metrics`; compute them from
 `equity`. Playbooks: see [design-playbook-trading-strategy.md](design-playbook-trading-strategy.md).
+
+## Trading a Live Strategy
+
+With `execute`, the live strategy's Automation also trades: after every run that committed or
+was already up to date, altra2 moves one trading account towards the latest decision's
+`allocate`, through the trading key the user signed for that Automation
+([Trading keys](api/trading.md#trading-keys)). Use it only when the user asks the strategy to
+trade their account.
+
+```javascript
+const r = await run({
+  strategy,
+  start: "2026-01-02",
+  store: feedStore(feedPath("spy-tlt-trend", "v1")),
+  execute: { account: "<TradingAccount ID>" }, // key: optional, the one key covering it
+});
+// ...status check as above, then report what was traded:
+return { status: r.status, execution: r.execution?.summary };
+```
+
+Before turning it on:
+
+- **The user signs the key.** In the Alva web app the user binds the exchange account and signs
+  a trading key whose holder is this Automation, covering the strategy's pairs and enough USD.
+  The Automation must run as its owner. Without a key the execution reports `refused`; tell the
+  user, never work around it.
+- **What it takes.** `allocate` only, long only (weights ≥ 0), pairs quoted in USD, USDT or
+  USDC. Any other command, a negative weight or anything the planner flags places nothing
+  (`unsupported_live`); keep such strategies simulated.
+- **One strategy per key and account.** A second strategy on the same key and account cancels
+  the first one's orders and sells its holdings.
+- **Paper accounts only, for now.** Until the trading service enforces price collars and a
+  largest order value on keys, use live execution on paper accounts; tell a user who asks for a
+  real-money account that it is not available yet.
+- **Schedule runs while the market is open.** Orders go only to markets open now: an equity
+  strategy that runs only after the close never trades. Add a run during the session (cron
+  times are UTC), for example `45 14 * * 1-5` for US equities; it executes the last close's
+  decision. Crypto trades at any time.
+
+How it trades:
+
+- Sales first; buys wait until this target's sales have ended (up to 60 s in one run, else the
+  next run), and are cut to the key's available cash. Orders are limit orders at prices
+  marketable now, sized by the simulation's own `allocate` arithmetic on the key's holdings and
+  the venue's lots and minimums.
+- A new target cancels the previous target's open orders first. A pair whose order ended short
+  (partly filled and canceled, expired, or cut to the venue's largest order) gets another order
+  on a later run, at most 5 per target and pair; a filled order finishes the pair (price drift
+  is not chased).
+- Every order carries the target's label and a fixed idempotency key per round, so a rerun, a
+  retry or an overlapping run never places it twice. Do not add your own retries.
+
+| `execution.status` | Meaning | What to do |
+| ------------------ | ------- | ---------- |
+| `executed` | Done for this run; orders may still be working. | Report `summary`. |
+| `partial` | Waiting for old orders to cancel or for sales to end. | Nothing: the next run continues. |
+| `unsupported_live` | Nothing placed (`issues` says why). | Fix the strategy or keep it simulated. |
+| `refused` | The key or the trading service refused (revoked, expired, limits). | Tell the user; do not retry. |
+| `failed` | No price for a holding, or the API failed. | Nothing: the next run reads back what was placed. |
+| `no_target` | No decision with commands yet. | Nothing. |
 
 ## Testing
 
