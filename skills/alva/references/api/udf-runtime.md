@@ -122,8 +122,11 @@ Inside the entry script, `require("env")` identifies who is running it; see
 A UDF runs **as its caller** (the viewer or API caller), not as its author.
 The platform enforces this server-side once its caller-identity mode is
 enabled; before that, a UDF still runs as its author. Write entry scripts that
-work either way: keep per-caller state under `~/`, `require` code relative to
-the entry script, and never rely on credentials.
+work either way: `require` code relative to the entry script and never rely on
+credentials. Write per-caller state under `~/` only when `env.dataDir` is set;
+without it the UDF runs as its author, `~/` is the author's home and every
+caller would share the same files, so skip that write or say the feature needs
+caller-identity mode.
 
 In a UDF that runs as its caller (one with a sandbox), `require("env")` has:
 
@@ -176,9 +179,10 @@ Other limits:
 Design consequences:
 
 - Per-caller state (`~/...`) is private to each caller, so it cannot
-  aggregate across callers. For a leaderboard or other shared state, enable
-  the shared data area and write under `env.sharedDataDir`, or have an owner
-  cronjob publish aggregates into the Playbook directory for callers to read.
+  aggregate across callers. For a leaderboard or other shared state, have an
+  owner cronjob publish aggregates into the Playbook directory for callers to
+  read. `alva functions register` cannot enable the shared data area yet, so
+  `env.sharedDataDir` stays `null` for functions registered from the CLI.
 - To limit a function to its owner, check the caller in the script and treat
   a missing caller as not the owner:
   `env.callerUserId != null && env.callerUserId === env.playbookOwnerId`.
@@ -440,8 +444,8 @@ not custom allowance forms inside the iframe.
 - `params_schema` matches the UI inputs and server-side validation.
 - The UDF result contract is explicit, entry script returns that shape, smoke
   invoke asserted it, and HTML consumes the same fields.
-- The entry script writes only under `~/` (the caller's sandbox) or
-  `env.sharedDataDir`, needs no credentials or act-as-user routes, and
+- The entry script writes only under `~/` when `env.dataDir` is set (the
+  caller's sandbox) or under a non-null `env.sharedDataDir`, needs no credentials or act-as-user routes, and
   `require`s only relative paths in its Playbook directory or `@alva/*`
   modules.
 - Error UI handles auth, consent denied, insufficient credits, function not
