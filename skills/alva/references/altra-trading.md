@@ -437,9 +437,9 @@ Before turning it on:
 
 - **The user signs the key.** In the Alva web app the user binds the exchange account and signs
   a trading key whose holder is this Automation, covering the strategy's pairs and enough USD.
-  The key names the account, so `execute` names nothing. Only when the task holds several keys
-  name `key`, and only when its key covers several accounts name `account` (the TradingAccount
-  ID, `trading_account_…`); the run then lists them. Requires `@alva/altra2` 1.5.2.
+  The key names the account, so `execute` names nothing. Name `key` only if the task holds
+  several keys, and `account` (the TradingAccount ID, `trading_account_…`) only if its key covers
+  several accounts; otherwise the run stops and lists them. Requires `@alva/altra2` 1.5.2.
   The Automation must run as its owner. Without a key the execution reports `refused`; tell the
   user, never work around it.
 - **What it takes.** `allocate` only, long only (weights ≥ 0), pairs quoted in USD, USDT or
