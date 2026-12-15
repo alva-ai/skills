@@ -427,7 +427,7 @@ const r = await run({
   strategy,
   start: "2026-01-02",
   store: feedStore(feedPath("spy-tlt-trend", "v1")),
-  execute: { account: "<TradingAccount ID>" }, // key: optional, the one key covering it
+  execute: {}, // the trading key the user signed says which account
 });
 // ...status check as above, then report what was traded:
 return { status: r.status, execution: r.execution?.summary };
@@ -437,6 +437,9 @@ Before turning it on:
 
 - **The user signs the key.** In the Alva web app the user binds the exchange account and signs
   a trading key whose holder is this Automation, covering the strategy's pairs and enough USD.
+  The key names the account, so `execute` names nothing. Only when the task holds several keys
+  name `key`, and only when its key covers several accounts name `account` (the TradingAccount
+  ID, `trading_account_…`); the run then lists them. Requires `@alva/altra2` 1.5.2.
   The Automation must run as its owner. Without a key the execution reports `refused`; tell the
   user, never work around it.
 - **What it takes.** `allocate` only, long only (weights ≥ 0), pairs quoted in USD, USDT or
