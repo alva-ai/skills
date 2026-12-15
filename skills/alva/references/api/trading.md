@@ -207,11 +207,12 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
      failures do not: fix the flag or key choice and rerun).
    - **Unclear / timeout / network / 5xx retry:** reuse the **exact same
      `--key-id`, same `--account-id`, same `--idempotency-key`, and same
-     `--order` verbatim** (Gateway derives `alxd`'s request ID from the full
-     body including `accountId`, so changing `--account-id` on a multi-account
-     key can place a second order once the gateway's 1-hour idempotency marker
-     expires or its store is unavailable). Replaying the exact saved request
-     returns the order already placed and never places a second one.
+     `--order` verbatim**. Replaying the exact saved request returns the order
+     already placed and never places a second one. `alxd` keeps each
+     idempotency key per trading key with the request's content indefinitely:
+     the same key with anything changed (another `--account-id`, quantity or
+     price) is refused with 422 `IDEMPOTENCY_KEY_REUSED`, never placed as a
+     second order.
    - **New or modified order** (including after fixing a refusal): always use a
      **new `--idempotency-key`**. Reusing an idempotency key with a different
      request fails with 422 `IDEMPOTENCY_KEY_REUSED`.
@@ -228,7 +229,8 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
      `effect` (`OPEN`|`CLOSE`), `quantity`, `filledQuantity`, `filledNotional`,
      `status`, `error`, `createdAt` (RFC 3339), `request` (the order as sent,
      in protojson spelling like `SIDE_BUY`; only `order` and `request` use
-     protojson spelling).
+     protojson spelling), `label` (null, or the label its placer gave it:
+     `altra:...` marks an [altra2 strategy's order](#altra2-strategies-on-a-trading-key)).
    - `status` is `SUBMITTING`, `OPEN`, `PARTIALLY_FILLED`, `FILLED`,
      `CANCELED`, `REJECTED`, `EXPIRED`, or `UNKNOWN`. Treat any unrecognized
      status as **not final** and read the order again later.
@@ -261,6 +263,19 @@ replay the exact saved command for that operation (`orders place` with the same
 with the same `--key-id`, `--order-id`, and `--idempotency-key`, and check the
 order with `orders get`). After a restart, recover the saved request and
 reconcile the ambiguous attempt before creating a new decision ID.
+
+### altra2 strategies on a trading key
+
+A live altra2 strategy can trade through its Automation's trading key with
+`run({ ..., execute: { account } })` ([altra-trading.md](../altra-trading.md#trading-a-live-strategy)).
+It works the account towards its latest `allocate` on every run, and its
+orders carry labels starting with `altra:`.
+
+- **One strategy per key and account.** Do not place or cancel orders by hand
+  on an account a strategy trades with that key: the strategy cancels other
+  `altra:` targets' orders and sells what its target leaves out.
+- To stop a strategy trading, the user revokes the key (passkey) or the
+  strategy's `execute` is removed; never cancel its orders to stop it.
 
 ### Safety and SDK
 
