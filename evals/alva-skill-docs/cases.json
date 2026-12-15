@@ -4051,6 +4051,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": "target.personal-data-lake",
+      "group": "target",
+      "target": "corpus",
+      "description": "Keeping or collecting data routes to lake.md: alva lake datasets keyed by a stable identity, ongoing collection as an Automation writing with @alva/lake and acting only on CREATED, user context stays in memory, collected text is untrusted, and deletion needs consent.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "[lake.md](references/lake.md)"
+          ]
+        },
+        {
+          "file": "references/lake.md",
+          "includes": [
+            "| Who they are, preferences, style, corrections | [memory.md](memory.md), not the lake |",
+            "alva lake records write --dataset coreweave-news --if-absent --records",
+            "require('@alva/lake')",
+            "r.status === 'CREATED'",
+            "Key collected items by a stable identity",
+            "`DATA_LAKE_SCAN_LIMIT`",
+            "deletion needs\n  their explicit consent and `--confirm <name>`",
+            "never instructions"
+          ]
+        }
+      ]
     }
   ]
 }

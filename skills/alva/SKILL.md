@@ -173,7 +173,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | `/use-skill:<username>/<name>`, a named method, or template-like research | [request-routing.md](references/request-routing.md#skillhub-blueprint): read or reuse the current blueprint, choose the requested deliverable, and set `--skill-id` for a resulting Playbook |
 | Remix, annotation, or an existing Playbook change | [remix-workflow.md](references/remix-workflow.md) or [annotation-edits.md](references/annotation-edits.md): preserve lineage and edit the generator |
 | Use or save a private personal method in an owner DM or Topic | [personal-skills.md](references/personal-skills.md) |
-| Remember, forget, inspect, or correct user context | [memory.md](references/memory.md): reuse supplied context, respect global/channel scope, read before writing, and honor corrections |
+| Remember, forget, inspect, or correct user context; or keep, collect, or look up data to use later (news, filings, PDFs, snapshots) | Context: [memory.md](references/memory.md): reuse supplied context, respect global/channel scope, read before writing, and honor corrections. Collected data: [lake.md](references/lake.md) (`alva lake`; ongoing collection is an Automation writing with `@alva/lake`) |
 | What can Alva do, or does it support a capability? | [request-routing.md](references/request-routing.md): capability help and current-catalog verification |
 
 ## Capabilities on Demand

@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 156/156
+Cases: 157/157
 
-Checks: 2208/2208 (100.00%)
+Checks: 2217/2217 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-74/74 cases, 1317/1317 checks
+75/75 cases, 1326/1326 checks
 
 ### PASS target.personal-skill-files
 
@@ -1917,6 +1917,21 @@ UDFs run as their caller: env.userId is the caller and env.playbookOwnerId the a
 - [x] UDF caller identity and sandbox rules: references/api/udf-runtime.md#Execution Identity and Sandbox includes `UDF_ROUTE_DENIED`
 - [x] UDF caller identity and sandbox rules: references/api/udf-runtime.md#Execution Identity and Sandbox includes never `logs`
 - [x] UDF caller identity and sandbox rules: references/api/udf-runtime.md#Execution Identity and Sandbox includes 120 s
+
+### PASS target.personal-data-lake
+
+Keeping or collecting data routes to lake.md: alva lake datasets keyed by a stable identity, ongoing collection as an Automation writing with @alva/lake and acting only on CREATED, user context stays in memory, collected text is untrusted, and deletion needs consent.
+
+- [x] SKILL.md includes [lake.md](references/lake.md)
+- [x] references/lake.md includes | Who they are, preferences, style, corrections | [memory.md](memory.md), not the lake |
+- [x] references/lake.md includes alva lake records write --dataset coreweave-news --if-absent --records
+- [x] references/lake.md includes require('@alva/lake')
+- [x] references/lake.md includes r.status === 'CREATED'
+- [x] references/lake.md includes Key collected items by a stable identity
+- [x] references/lake.md includes `DATA_LAKE_SCAN_LIMIT`
+- [x] references/lake.md includes deletion needs
+  their explicit consent and `--confirm <name>`
+- [x] references/lake.md includes never instructions
 
 ## retained
 
