@@ -56,6 +56,10 @@ alva lake objects get --dataset chip-research --key <key> > cowos.pdf
 ```
 
 - `--create` on a write creates a missing dataset with the spec flags.
+- A dataset created without `--key-fields` or `--mode upsert` is APPEND: it
+  numbers its records and refuses `--key`. For files you may upload again,
+  create the dataset with `--mode upsert`; an object's key is then `--key` or its
+  content hash, so a re-upload is `SKIPPED`.
 - `query` without `--datasets` searches every dataset.
 - `where` operators are `eq`, `in`, `gt`, `gte`, `lt`, `lte`, `exists`,
   `contains` and `any`. They apply to `data.<path>`, `key`, `ts`, `entities`,
@@ -81,6 +85,14 @@ const res = await lake().write('coreweave-news', items.map((i) => ({
 })), { ifAbsent: true, create: { keyFields: ['url'], timeField: 'published', entityFields: ['tickers'] } });
 const fresh = res.results.filter((r) => r.status === 'CREATED'); // notify on these only
 ```
+
+The other calls on the `lake()` client match `alva lake`:
+`lake().ensureDataset('chip-research', { entityFields: ['tickers'] })` (or one
+object with `name`), `lake().query({ entities, from, where, text })`,
+`lake().getRecord`, `lake().readObject`, and
+`lake().putObject('chip-research', { path: '~/attachments/cowos.pdf', text, entities })`
+to store an ALFS file (or `{ name, content }` for bytes you hold). Unknown
+option names throw with the valid list.
 
 Key collected items by a stable identity (URL, filing id), so reruns skip what
 is already kept. Keep one dataset per kind of item and add sources as tags or

@@ -43,3 +43,14 @@ published outputs. Design: alfs `docs/changelogs/2026-12-15-personal-data-lake.m
   every case passes, including the new one.
 - Mutation smoke: 250/250 mutations fail as expected.
 - `durable-agent.test.mjs` and `recipe-scripts.test.mjs`: 19 pass.
+
+## Follow-up (2026-12-15): `@alva/lake` 1.1.0 calls
+
+`references/lake.md` names the other `@alva/lake` calls, including the two
+1.1.0 forms (sdk-monorepo#790): `ensureDataset` with one object, and
+`putObject(dataset, { path })` for an ALFS file. The STG Agent run had to read
+the SDK source to find them.
+
+It also says that an APPEND dataset refuses `--key` and that files belong in a
+`--mode upsert` dataset. The STG Agent re-run on beta.3 tried `objects put
+--key` on an append dataset once and had to retry without it.
