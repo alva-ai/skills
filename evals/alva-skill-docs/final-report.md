@@ -4,9 +4,9 @@ Source: `skills/alva`
 
 SKILL.md lines: 240
 
-Cases: 152/152
+Cases: 153/153
 
-Checks: 2132/2132 (100.00%)
+Checks: 2148/2148 (100.00%)
 
 ## Scoring Diagnosis
 
@@ -19,7 +19,7 @@ No failed cases. Keep the eval in place as a regression mechanism.
 
 ## target
 
-70/70 cases, 1241/1241 checks
+71/71 cases, 1257/1257 checks
 
 ### PASS target.personal-skill-files
 
@@ -74,7 +74,7 @@ its preview is confirmed.
    copy the version the user quoted
 - [x] references/thesis.md includes A Thesis of the user's own is not
    remixed: offer an Update instead
-- [x] references/thesis.md includes Keeping it as is goes straight to the publication preview
+- [x] references/thesis.md includes Using it as is goes straight to the publication preview
 - [x] references/thesis.md includes Keep the
    source's weights only while its assets and directions are unchanged
 - [x] references/thesis.md includes Images are not copied.
@@ -87,13 +87,22 @@ been deleted still publishes.
 - [x] references/thesis.md includes `THESIS_REMIX_OWN`
 - [x] references/thesis.md includes `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
 names no released Thesis
-- [x] references/thesis.md includes asks only “你想改哪里？” / "What would you like to change?"
-- [x] references/thesis.md includes “改方向” / "Direction", “改理由” / "Reasons", “换标的” /
-   "Ticker" and “改时间” / "Time frame"
+- [x] references/thesis.md includes asks only “你的看法和 alice 哪里不一样？” / "Where does your view differ
+   from alice's?", without restating the source again
+- [x] references/thesis.md includes “方向不同” / "Direction", “理由不同” / "Reasons", “换个标的” /
+   "Ticker" and “时间不同” / "Time frame"
 - [x] references/thesis.md includes never “原文”
-- [x] references/thesis.md includes Do not announce steps such as reading the source or publishing
+- [x] references/thesis.md includes Do not announce steps such as reading the source, following a flow or
+publishing: your first words are the preview or your question.
 - [x] references/thesis.md includes Each Remix
 stands on its own
+- [x] references/thesis.md includes it replaces any unpublished
+  draft or earlier Remix in the conversation, so never ask which one.
+- [x] references/thesis.md includes never what to change or
+   replace in alice's
+- [x] references/thesis.md includes opens with one line naming the source
+- [x] references/thesis.md includes in every line
+including Notes, never “原文” / “原观点”
 
 ### PASS target.worldline-feature-media
 
@@ -367,7 +376,7 @@ Operational constraints apply before first use and remain reusable within the se
 
 Latest mainline Alva skill updates remain integrated after rebasing the refactor.
 
-- [x] version: v1.53.1
+- [x] version: v1.56.2
 - [x] Capability Help
 - [x] feedback
 - [x] api/feedback.md
@@ -394,6 +403,9 @@ Latest mainline Alva skill updates remain integrated after rebasing the refactor
 - [x] references/request-routing.md includes Suggest Automation when recurring value justifies the setup
 - [x] references/api/feedback.md includes ask in the user's language
 - [x] references/api/feedback.md includes Submit only after the user clearly agrees
+- [x] references/api/feedback.md includes the request is the consent
+- [x] references/api/feedback.md includes --source user_reported
+- [x] references/api/feedback.md includes feedback_id
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes If an Alva-owned issue blocks or materially degrades the task
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes [feedback flow](references/api/feedback.md)
 - [x] platform failure feedback remains visible at entry: SKILL.md#Completion Criteria includes submit only after user confirmation
@@ -419,6 +431,8 @@ Preserve exact selected Thesis text, require selection for new drafts, resolve a
 - [x] references/thesis.md includes --entity-stances
 - [x] references/thesis.md includes Treat every returned ID as an opaque string
 - [x] references/thesis.md includes The author can correct a direction.
+- [x] references/thesis.md includes `uncertainAssetIds`: the assets whose stance the direction
+- [x] references/thesis.md includes Never publish an uncertain stance without asking.
 - [x] references/thesis.md includes Do not summarize
 - [x] references/thesis.md includes After creation, `thesis get` is the sole source for the preview
 - [x] references/thesis.md includes currentVersion.number
@@ -1801,6 +1815,18 @@ your own view directly."
 - [x] Thesis start rules: references/thesis.md#Thesis start includes Do not offer a third "My own view" button
 - [x] Thesis start rules: references/thesis.md#Thesis start includes For a directly typed view, use only assets the user's words unambiguously
 - [x] Thesis start rules: references/thesis.md#Thesis start includes If that is unclear, ask which asset
+
+### PASS target.worldline-match-items-reads
+
+Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; pages are followed to an empty token; searchItems, which the SDK drops, is gone.
+
+- [x] excludes searchItems
+- [x] references/search.md includes A ranked read: `matchItems({rerankQuery, queries: [rerankQuery], minSimilarity, rankWindowSize
+- [x] references/search.md includes `matchItems({keywordQueries, updateTime: {startTime}})`
+- [x] references/search.md includes then `matchItems` with `entities: ["entities/" + entityId]`
+- [x] references/search.md includes `matchItems` with `attribution: {parties:
+- [x] references/search.md includes follow `nextPageToken` with the same request until it is empty
+- [x] references/search.md includes keep the window to days, not weeks
 
 ## retained
 
