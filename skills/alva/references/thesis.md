@@ -513,6 +513,12 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
   publishes like any other Update; do not ask for a separate confirmation or
   explain it unless asked.
 - `tracking`: `UNSET`, `ON` or `OFF`. `ON` and `OFF` are permanent.
+- `uncertainAssetIds`: the assets whose stance the direction judgment was
+  unsure of. In the preview, show each one's stance marked “（方向待确认）” /
+  "(direction to confirm)" and ask the author whether it is right; publish
+  only after the author confirms the preview or corrects the direction
+  (below). Never publish an uncertain stance without asking. A missing or
+  empty list means every stance was judged with confidence.
 
 The author can correct a direction. When the author says in this conversation
 that a ticker should be long, short or have no direction, use that direction
