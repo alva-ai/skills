@@ -28,7 +28,7 @@ published outputs. Design: alfs `docs/changelogs/2026-12-15-personal-data-lake.m
 
 ## 3. Decisions
 
-- Merge after toolkit-ts#270 is released and alfs-lake serves in the target
+- Merge after toolkit-ts#270 is released and alfs-server serves LakeService in the target
   environment, so the commands exist when the skill teaches them.
 
 ## 4. Change
