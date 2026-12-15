@@ -1761,6 +1761,8 @@
             "--entity-stances",
             "Treat every returned ID as an opaque string",
             "The author can correct a direction.",
+            "`uncertainAssetIds`: the assets whose stance the direction",
+            "Never publish an uncertain stance without asking.",
             "Do not summarize",
             "After creation, `thesis get` is the sole source for the preview",
             "currentVersion.number",
