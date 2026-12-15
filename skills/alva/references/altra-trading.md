@@ -462,9 +462,9 @@ How it trades:
   marketable now, sized by the simulation's own `allocate` arithmetic on the key's holdings and
   the venue's lots and minimums.
 - A new target cancels the previous target's open orders first. A pair whose order ended short
-  (partly filled and canceled, expired, or cut to the venue's largest order) gets another order
-  on a later run, at most 5 per target and pair; a filled order finishes the pair (price drift
-  is not chased).
+  (partly filled and canceled, expired, or cut to the venue's largest order) gets another order,
+  at most 5 per target and pair: a sale within the same run's wait, a buy on a later run. A
+  filled order finishes the pair (price drift is not chased).
 - Every order carries the target's label and a fixed idempotency key per round, so a rerun, a
   retry or an overlapping run never places it twice. Do not add your own retries.
 
