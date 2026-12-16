@@ -1847,7 +1847,7 @@ your own view directly."
 
 ### PASS target.worldline-match-items-reads
 
-Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; pages are followed to an empty token; searchItems, which the SDK drops, is gone.
+Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; a ranked read's window is the period the question needs; pages are followed to an empty token; searchItems, which the SDK drops, is gone.
 
 - [x] excludes searchItems
 - [x] references/search.md includes A ranked read: `matchItems({rerankQuery, queries: [rerankQuery], minSimilarity, rankWindowSize
@@ -1855,7 +1855,7 @@ Worldline reads use matchItems: a question is a ranked read graded against reran
 - [x] references/search.md includes then `matchItems` with `entities: ["entities/" + entityId]`
 - [x] references/search.md includes `matchItems` with `attribution: {parties:
 - [x] references/search.md includes follow `nextPageToken` with the same request until it is empty
-- [x] references/search.md includes keep the window to days, not weeks
+- [x] references/search.md includes Set the window to the period that the question needs
 
 ### PASS target.trading-keys
 

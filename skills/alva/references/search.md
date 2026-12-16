@@ -118,9 +118,11 @@ It has no page token. Send the question as `rerankQuery` and as
 words), so that each grade sees the item's closest passage. A request with
 `rerankQuery` cannot have `entities` or `keywordQueries`. On a listing or an
 attribution read without `rankWindowSize`, `rerankQuery` keeps only the useful
-matches of each page. A ranked read reads its whole window, so keep the window
-to days, not weeks: a long window is slow. Run several questions as parallel
-reads and deduplicate by `item.name`. Prefer `createAsyncWorldlineClient()` for
+matches of each page. A ranked read reads its whole window, so a longer window
+is slower. Set the window to the period that the question needs. Use days for
+recent news, and weeks or months for a trend, a debate or the history of a
+view. Run several questions as parallel reads and deduplicate by `item.name`.
+Prefer `createAsyncWorldlineClient()` for
 independent reads; the synchronous client blocks the script even inside
 `Promise.all`. The example's questions, window and result count are starting
 values to adapt, not limits on research depth.
@@ -131,7 +133,7 @@ Run with `alva run --code` (or an existing script):
 (async () => {
   const { createAsyncWorldlineClient, resolvePassageText } = require("@alva/worldline");
   const client = createAsyncWorldlineClient();
-  const since = new Date(Date.now() - 7 * 86400000).toISOString();
+  const since = new Date(Date.now() - 30 * 86400000).toISOString();
   const questions = ["HBM contract pricing"];
   const floor = q => (q.split(/\s+/).length <= 2 ? 0.2 : 0.25);
   const reads = await Promise.allSettled(questions.map(q => client.matchItems({
