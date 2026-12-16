@@ -1835,6 +1835,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-confirm-with-exact-override"],
   },
   {
+    id: "thesis-single-ticker-reversal-direct-publishes",
+    file: "references/thesis.md",
+    remove: "reverses a direction on an Update or Remix without explicit\nweights from the author (even for a single ticker: shares reset to equal and\nfully invested, so any cash would be invested)",
+    replacement: "reverses a direction on an Update that holds other tickers",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
+  {
     id: "thesis-implicit-reallocation-direct-publishes",
     file: "references/thesis.md",
     remove: "implicitly changes other tickers' positions without explicit\nweights from the author",
