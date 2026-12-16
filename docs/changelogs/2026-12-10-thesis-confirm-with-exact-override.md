@@ -22,7 +22,7 @@ Add one narrow exception:
   - Any Agent-drafted or paraphrased text;
   - Adding any ticker absent from that preview or resolving a new ticker;
   - Changing the return setting (`--track-return`), or requesting a direction that cannot be stored under the Thesis's return state (for example, setting a direction on a research Thesis whose return is off);
-  - Reversing a direction on an Update or Remix without explicit weights from the author, even for a single ticker: shares reset to equal and fully invested, so a 30% long with 70% cash would become a 100% short (found in review of alva-ai/sdk-monorepo#802);
+  - Opening or reversing a long or short on an Update or Remix without explicit weights from the author, even for a single ticker: shares reset to equal and fully invested, so a 30% long with 70% cash, or a ticker listed with no direction and 100% cash, would become a 100% short (found in review of alva-ai/sdk-monorepo#802);
   - Otherwise implicitly changing other tickers' positions without explicit weights from the author;
   - Introducing a new conflict or error (such as a body stating the explicit opposite direction, weights over 100%, an archived Thesis or active-limit error, or unresolved Notes).
 

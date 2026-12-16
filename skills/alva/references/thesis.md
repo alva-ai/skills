@@ -746,9 +746,10 @@ whenever the Agent drafts or paraphrases any text, adds any ticker absent from
 that preview or resolves a new ticker, changes the return setting
 (`--track-return`), cannot store a requested direction under the Thesis's
 return state (for example, setting a direction on a research Thesis whose
-return is off), reverses a direction on an Update or Remix without explicit
-weights from the author (even for a single ticker: shares reset to equal and
-fully invested, so any cash would be invested), otherwise
+return is off), opens or reverses a long or short on an Update or Remix
+without explicit weights from the author (even for a single ticker, including
+one listed with no direction: shares reset to equal and fully invested, so any
+cash would be invested), otherwise
 implicitly changes other tickers' positions without explicit
 weights from the author, or introduces a new conflict or
 error (such as a body stating the explicit opposite direction, weights over
