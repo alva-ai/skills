@@ -3936,7 +3936,7 @@
       "id": "target.worldline-match-items-reads",
       "group": "target",
       "target": "corpus",
-      "description": "Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; pages are followed to an empty token; searchItems, which the SDK drops, is gone.",
+      "description": "Worldline reads use matchItems: a question is a ranked read graded against rerankQuery, words are keywordQueries, a company is an entity listing and a party an attribution read; a ranked read's window is the period the question needs; pages are followed to an empty token; searchItems, which the SDK drops, is gone.",
       "file_includes": [
         {
           "file": "references/search.md",
@@ -3946,7 +3946,7 @@
             "then `matchItems` with `entities: [\"entities/\" + entityId]`",
             "`matchItems` with `attribution: {parties:",
             "follow `nextPageToken` with the same request until it is empty",
-            "keep the window to days, not weeks"
+            "Set the window to the period that the question needs"
           ]
         }
       ],
