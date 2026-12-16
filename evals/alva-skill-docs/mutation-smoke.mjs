@@ -1806,6 +1806,41 @@ const MUTATIONS = [
     replacement: "`<caller home>/.alva/udf/<playbook_id>/`; `~` expands to it.",
     expectFailedCases: ["target.udf-caller-identity"],
   },
+  {
+    id: "thesis-exact-override-still-repreviews",
+    file: "references/thesis.md",
+    remove: "When a publish reply to an earlier full Create or Update\npublication preview also specifies exact, unambiguous changes from this closed\nlist—a listed ticker's direction, removing a listed ticker, visibility, Signal\nfilters on Create, explicit valid position weights, or a verbatim wording\nswap/deletion supplied word for word by the author—apply them and publish\ndirectly without a second preview",
+    replacement: "Any change to the body, visibility, assets, stances, the return setting, or Signals voids\nthe confirmation: show the new preview.",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
+  {
+    id: "thesis-edit-without-publish-direct-publishes",
+    file: "references/thesis.md",
+    remove: "When a reply to an earlier full Create or Update publication preview requests\nchanges without an explicit publish instruction, show the new preview and wait\nfor confirmation.",
+    replacement: "When a reply to an earlier full Create or Update publication preview requests\nchanges, publish directly.",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
+  {
+    id: "thesis-agent-paraphrase-skips-preview",
+    file: "references/thesis.md",
+    remove: "Still show a new preview\nwhenever the Agent drafts or paraphrases any text, adds any ticker absent from\nthat preview or resolves a new ticker, changes the return setting\n(`--track-return`), cannot store a requested direction under the Thesis's\nreturn state",
+    replacement: "The Agent may paraphrase, add tickers, and ignore return state without showing a new preview",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
+  {
+    id: "thesis-proposal-override-direct-publishes",
+    file: "references/thesis.md",
+    remove: "This exception applies only to Create and Update\npublication previews, not to rebalance proposals (modifying a proposal's\nweights or terms starts a normal Update preview) or to an existing Thesis's\nseparate `signal-preferences set` confirmation.",
+    replacement: "This exception also applies to rebalance proposals and signal-preferences updates.",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
+  {
+    id: "thesis-implicit-reallocation-direct-publishes",
+    file: "references/thesis.md",
+    remove: "implicitly changes other tickers' positions without explicit\nweights from the author",
+    replacement: "may implicitly re-weight unchanged holdings without asking",
+    expectFailedCases: ["target.thesis-confirm-with-exact-override"],
+  },
 ];
 
 function parseArgs(argv) {

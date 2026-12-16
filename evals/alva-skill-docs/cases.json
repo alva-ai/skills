@@ -3251,6 +3251,32 @@
       ]
     },
     {
+      "id": "target.thesis-confirm-with-exact-override",
+      "group": "target",
+      "target": "corpus",
+      "description": "A publish reply to an earlier full Create or Update preview that specifies exact, unambiguous overrides from the closed list (direction of a listed ticker, removing a listed ticker, visibility, Signal filters on Create, explicit valid weights, or verbatim wording swap/deletion) publishes directly without a second preview, while edit-only replies, rebalance proposals, existing-Thesis signal-preferences, Agent-drafted text, tickers absent from that preview, return-setting changes, unstorable directions, implicit reallocation of other tickers, and new conflicts still require a new preview.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "except for a direct-publish\noverride under [Confirmation](#confirmation)",
+            "unless this turn confirms an earlier\nfull preview with an explicit publish instruction and meets the direct-publish\nexception in [Confirmation](#confirmation)",
+            "a body stating the explicit\nopposite call still requires a new preview so the author sees the conflict\nnote",
+            "When a reply to an earlier full Create or Update publication preview requests\nchanges without an explicit publish instruction, show the new preview and wait\nfor confirmation.",
+            "When a publish reply to an earlier full Create or Update\npublication preview also specifies exact, unambiguous changes from this closed\nlist—a listed ticker's direction, removing a listed ticker, visibility, Signal\nfilters on Create, explicit valid position weights, or a verbatim wording\nswap/deletion supplied word for word by the author—apply them and publish\ndirectly without a second preview",
+            "This exception applies only to Create and Update\npublication previews, not to rebalance proposals (modifying a proposal's\nweights or terms starts a normal Update preview) or to an existing Thesis's\nseparate `signal-preferences set` confirmation.",
+            "Still show a new preview\nwhenever the Agent drafts or paraphrases any text, adds any ticker absent from\nthat preview or resolves a new ticker, changes the return setting\n(`--track-return`), cannot store a requested direction under the Thesis's\nreturn state",
+            "implicitly changes other tickers' positions without explicit\nweights from the author",
+            "Only when publishing applied a direct-publish override\nunder [Confirmation](#confirmation) (outside onboarding, which still uses its\nverbatim sentence), name that applied override in one short phrase.",
+            "proceed without asking again (or apply a direct-publish override under\n[Confirmation](#confirmation))"
+          ],
+          "excludes": [
+            "Any change to the body, visibility, assets, stances, the return setting, or Signals voids\nthe confirmation: show the new preview."
+          ]
+        }
+      ]
+    },
+    {
       "id": "target.thesis-summary",
       "group": "target",
       "target": "corpus",

@@ -306,7 +306,8 @@ publishes. There is no separate draft step and no "preview this" action: the
 draft is the preview. Lead into it with at most one short line; do not
 restate the view in prose before showing the body, and do not repeat the
 body's points in Notes. Let the user revise it naturally; each revised
-candidate is shown again as a full preview. When the user selects text to
+candidate is shown again as a full preview, except for a direct-publish
+override under [Confirmation](#confirmation). When the user selects text to
 publish, follow Create below. A candidate already shown as a full publication
 preview is confirmed by that explicit selection; it need not be confirmed
 again.
@@ -540,8 +541,12 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 
 The author can correct a direction. When the author says in this conversation
 that a ticker should be long, short or have no direction, use that direction
-for the ticker and preview again, marking it “（按你的指定）” / "(as you set
-it)"; the body need not change. Only the author's explicit words about that
+for the ticker; the body need not change. Preview again, marking it
+“（按你的指定）” / "(as you set it)", unless this turn confirms an earlier
+full preview with an explicit publish instruction and meets the direct-publish
+exception in [Confirmation](#confirmation) (a body stating the explicit
+opposite call still requires a new preview so the author sees the conflict
+note). Only the author's explicit words about that
 ticker count: the Agent never changes a direction on its own, and never infers
 one from research or general discussion. If the body states the opposite call explicitly, add one
 Notes line that readers see the body and the label disagree, and offer a
@@ -723,9 +728,30 @@ considered, that confirmation is their decision to publish despite them.
 Previously discussed Notes and ordinary editorial suggestions need no new
 approval. Research or rewriting alone never authorizes publication.
 
-Any change to the body, visibility, assets, stances, the return setting, or Signals voids
-the confirmation: show the new preview. Recheck asset identities and directions
-when they change; a wording-only edit reuses unchanged verified IDs and does
+When a reply to an earlier full Create or Update publication preview requests
+changes without an explicit publish instruction, show the new preview and wait
+for confirmation. When a publish reply to an earlier full Create or Update
+publication preview also specifies exact, unambiguous changes from this closed
+list—a listed ticker's direction, removing a listed ticker, visibility, Signal
+filters on Create, explicit valid position weights, or a verbatim wording
+swap/deletion supplied word for word by the author—apply them and publish
+directly without a second preview, then state the applied change in one short
+phrase in the published reply (noting no return if clearing the last direction
+on a new Thesis makes it a research Thesis; onboarding turns still keep their
+verbatim completion sentence). This exception applies only to Create and Update
+publication previews, not to rebalance proposals (modifying a proposal's
+weights or terms starts a normal Update preview) or to an existing Thesis's
+separate `signal-preferences set` confirmation. Still show a new preview
+whenever the Agent drafts or paraphrases any text, adds any ticker absent from
+that preview or resolves a new ticker, changes the return setting
+(`--track-return`), cannot store a requested direction under the Thesis's
+return state (for example, setting a direction on a research Thesis whose
+return is off), implicitly changes other tickers' positions without explicit
+weights from the author (for example, reversing a direction on an Update or
+Remix that would re-weight unchanged holdings), or introduces a new conflict or
+error (such as a body stating the explicit opposite direction, weights over
+100%, an archived Thesis or active-limit error, or unresolved Notes). Recheck
+asset identities and directions when they change; a wording-only edit reuses unchanged verified IDs and does
 not require extraction.
 Stop if declined.
 
@@ -814,7 +840,9 @@ The fence above documents the contract only. Required structure:
 The preview is a completion card, not another confirmation gate. Report the
 result in one short sentence, such as “已发布。” / "Published.", then the card:
 do not restate the visibility, positions, Signals or other settings, and
-offer no link action.
+offer no link action. Only when publishing applied a direct-publish override
+under [Confirmation](#confirmation) (outside onboarding, which still uses its
+verbatim sentence), name that applied override in one short phrase.
 
 A published Update ends the same way: after `update` succeeds, read it with
 `thesis get` and emit this block for the new `currentVersion.number`.
@@ -965,7 +993,8 @@ nothing was stored: say the Update changed nothing, never that it was
 published. Wait for
 the author to select that version. If the author
 has already seen that exact version as a full Update preview and selected it,
-proceed without asking again; a short version attached to an offer is not a
+proceed without asking again (or apply a direct-publish override under
+[Confirmation](#confirmation)); a short version attached to an offer is not a
 preview, and accepting the offer asks for the preview. Refer clearly to exact text supplied by the
 author instead of repeating it.
 For text edits, omit `--medias`: the current `currentVersion.media` carries
