@@ -29,8 +29,8 @@ it again by time, entity (ticker), tag, field conditions or text.
   - `data` is a JSON object, plus optional searchable `text`.
   - Optional `time`, `entities`, `tags` and `source` (`kind`, `url`,
     `collector`, `run`).
-  - A record may carry an **object**: file bytes (PDF, HTML, image, at most
-    64 MiB) with their text.
+  - A record may carry an **object**: file bytes (PDF, HTML, image, video,
+    audio, archive; up to 5 GiB within the quota) with their text.
 - **Writing the same content again is free.** It returns `SKIPPED` and makes
   no new version. `ifAbsent` also skips existing keys whose content changed.
 - `~/lake/CATALOG.json` and `~/lake/<name>/DATASET.json` describe the lake:
@@ -53,6 +53,9 @@ alva lake query --entities CRWV --from 2026-09-01T00:00:00Z --text "power capaci
 alva lake query --datasets coreweave-news --where '{"data.title":{"contains":"GW"}}'
 alva lake records get --dataset coreweave-news --key https://...
 alva lake objects get --dataset chip-research --key <key> > cowos.pdf
+alva lake objects put --dataset calls --file ./nvda-q3-call.mp4 --content-type video/mp4 \
+  --text-file ./nvda-q3-call.txt --entities NVDA --mode upsert --create
+alva lake objects get --dataset calls --key <key> --output ./nvda-q3-call.mp4
 ```
 
 - `--create` on a write creates a missing dataset with the spec flags.
@@ -60,6 +63,16 @@ alva lake objects get --dataset chip-research --key <key> > cowos.pdf
   numbers its records and refuses `--key`. For files you may upload again,
   create the dataset with `--mode upsert`; an object's key is then `--key` or its
   content hash, so a re-upload is `SKIPPED`.
+- **Large files** (over 48 MiB, up to 5 GiB): `objects put --file <local
+  file>` sends them straight to object storage in resumable 16 MiB chunks
+  (SHA-256 and MD5 are computed locally and checked) and prints the same
+  write result. They get no automatic text, so pass a transcript or summary
+  with `--text-file`. `--path` (ALFS) objects stay at most 64 MiB; for a
+  larger file, download it locally first. In an upsert dataset a re-upload of
+  the same content is `SKIPPED` before any byte is sent.
+- `objects get` returns at most 32 MiB per read (`--offset`/`--size`). For a
+  whole object of any size use `--output <local file>`; it prints
+  `{path, size, contentType, sha256}`.
 - `query` without `--datasets` searches every dataset.
 - `where` operators are `eq`, `in`, `gt`, `gte`, `lt`, `lte`, `exists`,
   `contains` and `any`. They apply to `data.<path>`, `key`, `ts`, `entities`,
@@ -91,8 +104,9 @@ The other calls on the `lake()` client match `alva lake`:
 object with `name`), `lake().query({ entities, from, where, text })`,
 `lake().getRecord`, `lake().readObject`, and
 `lake().putObject('chip-research', { path: '~/attachments/cowos.pdf', text, entities })`
-to store an ALFS file (or `{ name, content }` for bytes you hold). Unknown
-option names throw with the valid list.
+to store an ALFS file (or `{ name, content }` for bytes you hold). Files
+over 48 MiB, up to 5 GiB, go straight to object storage in resumable 8 MiB
+chunks; give their `text`. Unknown option names throw with the valid list.
 
 Key collected items by a stable identity (URL, filing id), so reruns skip what
 is already kept. Keep one dataset per kind of item and add sources as tags or
@@ -104,7 +118,8 @@ is already kept. Keep one dataset per kind of item and add sources as tags or
   entities or datasets, and do not retry the same query.
 - `DATA_LAKE_BACKPRESSURE`, `DATA_LAKE_BUSY`: retry shortly.
 - `DATA_LAKE_QUOTA_EXCEEDED`: per user, 100 datasets, 2 GiB and 1M keyed
-  records. Tell the user and offer to delete an old dataset; deletion needs
+  records. An unfinished large upload holds its size against the 2 GiB until
+  it completes or expires (8 days). Tell the user and offer to delete an old dataset; deletion needs
   their explicit consent and `--confirm <name>`.
 - A batch holds at most 1000 records (16 MiB). One record's `data` and `text`
   are 1 MiB each.
