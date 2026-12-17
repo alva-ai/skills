@@ -543,8 +543,9 @@ const params = {
   `interval` `5min` | `1h` | `1d`), `/delivery-prices` (settlement prices in USD; `start_time`
   and `end_time` required).
 
-**Run it.** A run with options needs a USD account and an option data source; without them it
-is `invalid` (`option_base_currency_required`, `option_provider_required`).
+**Run it.** A run that names an option anywhere (also only as an input or a trigger) needs an
+option data source, and a run with an option in `universe` needs a USD account; without them
+it is `invalid` (`option_provider_required`, `option_base_currency_required`).
 
 ```javascript
 const { defineStrategy, run, market, qty, arraysOptionProvider } = require("@alva/altra2");
@@ -591,7 +592,7 @@ const strategy = defineStrategy({
   });
   if (r.status !== "complete") return r;
   return {
-    events: r.records.orderEvents.filter((e) => e.kind.startsWith("filled") || e.kind === "settled"),
+    events: r.records.orderEvents.filter((e) => e.kind !== "placed"), // fills, blocked, settled
     lastSample: r.records.samples.at(-1),
     gaps: r.gaps.slice(0, 20),
   };
@@ -601,17 +602,26 @@ const strategy = defineStrategy({
 **Check the window yourself.** A `complete` run with empty `gaps` does not prove the options
 had quotes over the whole range:
 
-- A range that starts before a contract's first snapshot is accepted. The contract simply has
-  no price until then (`no_price`), orders fill at the first snapshot, and nothing is listed in
-  `gaps`. Set `range.from` at or after 2026-12-17 03:45 UTC and after the contract was listed,
-  and read the time of the first fill. A `from` in the future is `bad_range`.
-- With the default `1d` execution interval a contract trades only at 00:00 UTC; a window
-  without a 00:00 snapshot completes with no fills and no gaps. Set `execution` to `5m`
-  (`1m` is `option_interval_unsupported`, also for an option used only as a trigger or input).
-- Before a longer backtest, read `/quotes` for each contract over the window (`interval=1h`) and
-  check the first and last `timestamp` and that `ask_price` (to buy) or `bid_price` (to sell)
-  is present. `gaps` lists a snapshot the recorder missed at a bar's open (nothing fills there,
-  the mark is the last recorded one) and a missing delivery price, not every hole.
+- A range that starts before a contract's first snapshot can complete without a gap: the
+  contract has no price until then (`no_price`), and a bar trigger on it first fires one
+  interval after its first snapshot. Set `range.from` at or after 2026-12-17 03:45 UTC and
+  after the contract was listed, and read the time of the first fill. A `from` in the future is
+  `bad_range`. A window in which a contract has no snapshot at all does not complete (`failed`,
+  or `invalid` with `instrument_no_data`).
+- With the default `1d` execution interval a contract trades only at 00:00 UTC; a window whose
+  snapshots are all off that grid can complete with no fills and no gaps. Set `execution` to
+  `5m` (`1m` is `option_interval_unsupported`, also for an option used only as a trigger or
+  input).
+- A fill needs a quote on the order's side at that snapshot. Read the `blocked` events
+  (`no_quote`) next to the fills: an order that waited filled later, at another price.
+- Before a longer backtest, read `/quotes` with `interval=5min` for each contract over the
+  window, following `pagination.cursor` while `has_more` is true (a page is 1,000 rows by
+  default; one contract has up to 288 a day). Check the first and last `timestamp`, and that
+  `ask_price` (to buy) or `bid_price` (to sell) is present at the snapshots where the strategy
+  trades. `1h` and `1d` return only the last snapshot of each hour or day: enough for a coarse
+  survey, not for this check. `gaps` lists a snapshot the recorder missed at a bar's open
+  (nothing fills there, the mark is the last recorded one) and a missing delivery price, not
+  every hole.
 
 For forward paper trading, use the same `sim` and `optionProvider` in a live strategy
 ([A Live Strategy as an Automation](#a-live-strategy-as-an-automation)) scheduled every 5 to 15
@@ -634,7 +644,8 @@ How options are simulated:
   Fill events add `priceBtc` and `index` to the USD `price`.
 - **Fees.** Deribit's schedule, on every fill: `min(0.0003 BTC × index, 12.5% × price)` per
   contract, plus `feeBps` if set. Under `market` rules a resting limit buy placed while flat or
-  long reserves its premium plus the 12.5% cap.
+  long reserves its premium plus the 12.5% cap and `feeBps`, and is rejected
+  (`insufficient_funds`) without that much cash.
 - **Shorts.** `market(option, "sell", qty(n))` from flat opens a short: it fills at the bid and
   the premium, less the fee, is added to cash; buying back fills at the ask. A short is a
   negative quantity valued at the mark. A spread is two orders, one per leg; there is no
@@ -649,8 +660,8 @@ How options are simulated:
   equity; a negative weight is a short of that value. Size comes from the mark, the fill from
   the ask or bid: with a wide spread a buy costs much more than its weight (a 10% weight at a
   100 USD mark and a 600 USD ask spends 60%, if cash allows). Check the spread in the chain, or
-  order a quantity with a limit. A contract marked at zero cannot be sized by weight
-  (`no_price`); an order with a quantity still trades.
+  order a quantity with a limit. A contract marked at zero cannot be sized by a nonzero weight
+  (`no_price`); a weight of zero still closes it, and an order with a quantity still trades.
 - **Expiry.** Options are European and settle in cash at 08:00 UTC on the expiry date. The run
   cancels the contract's open orders (`instrument_expired`) and settles the position at
   Deribit's delivery price `S`: `max(S − K, 0)` USD per contract for a call and `max(K − S, 0)`
@@ -727,7 +738,8 @@ stated data and execution assumptions.
 
 - No FX conversion: a portfolio mixing USD, HKD, KRW and CNY has equity and weights in mixed
   units. Keep one quote currency per strategy when the totals matter.
-- Crypto bars come from the relay's default exchange, whatever venue the code names.
+- Crypto spot and perpetual bars come from the relay's default exchange, whatever venue the
+  code names.
 - Deribit BTC options: simulation only, quotes from 2026-12-17 03:45 UTC on at five-minute
   snapshots, no margin or liquidation for short options (equity can go below zero), no Greeks
   or implied volatility in `ctx`, no spreads as one order, no ETH.
