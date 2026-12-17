@@ -680,7 +680,7 @@
             "`min(0.0003 BTC × index, 12.5% × price)`",
             "settle in cash at 08:00 UTC on the expiry date",
             "`awaiting_delivery_price`",
-            "as_of: asOf, // the chain as it was then, not today's",
+            "as_of: asOf, // historical chain at the decision time",
             "never from `Date.now()`",
             "state: { attempted: true }, // an order was sent; nothing is held yet",
             "ctx.account.positions.find((p) => p.instrument === CALL)",

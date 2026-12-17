@@ -57,20 +57,26 @@ reported from fills. No other example in `altra-trading.md` names an option.
   observed on altra2 1.6.2, with its event fields), and filled then settled at expiry (from the
   engine's event definition; no contract expires in the recorded window). In each the order is
   sent once and the report matches the fills. The stand-in checks the example's reporting, not
-  the engine's admission rules. On the v1.59.0 text all nine tests fail.
+  the engine's admission rules. On the v1.59.0 text all ten tests fail.
 - The same examples run on the real engine with scripted Arrays responses in
   alva-ai/sdk-monorepo (`skills/alpi-slim-skill/test/deribit-option-examples.test.mjs`); that
   test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 9 of 9, including a real
   settlement at expiry (payoff 1,200, fee 4.59, `heldAtEnd` 0).
 - `cases.json`: eight more required strings in the section and the dashboard exception.
+- Stumble's review of this PR (P2): the chain example is pasted into the single-quoted
+  `alva run --code '...'` command of `data-skills.md`, and an apostrophe in one of its comments
+  ended the shell string. The comment has no apostrophe now, and a tenth test assembles that
+  command from the two documents, checks it with `bash -n`, and runs the program against a fake
+  runtime (it asks the chain route with `as_of`). With the apostrophe back the test fails.
 
 ## 5. Verification
 
-- `skill-doc-eval.mjs`: 2,259 checks, none failed. `option-examples.test.mjs`: 9 of 9.
+- `skill-doc-eval.mjs`: 2,259 checks, none failed. `option-examples.test.mjs`: 10 of 10.
 - Live, as printed, on STG with the installed `@alva/altra2` 1.6.2 and production Arrays
   (2026-12-17): the run example returns `filledQty` and `heldAtEnd` 0.5, one fill at 04:05 UTC at
-  31.544268 USD, fee 1.97151675, nothing blocked, nothing rejected, `lastSample` null, no gaps. The chain parameters are the
-  ones the Slim example sends, which returned the 04:00:00 UTC snapshot.
+  31.544268 USD, fee 1.97151675, nothing blocked, nothing rejected, `lastSample` null, no gaps.
+  The assembled `alva run --code` command with the chain example returns 22 rows of the
+  04:00:00 UTC snapshot.
 
 ## 6. Release
 

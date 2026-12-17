@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 
 // Runs the two copyable examples of the Deribit BTC Options section, as printed, so that what
@@ -59,6 +62,50 @@ test("the chain example picks the contract as of the start of the backtest", () 
 });
 
 // Fill events as altra2 1.6.2 emitted them for a 0.0007 BTC ask and for a 1 BTC ask.
+test("the chain example pasted into the Calling Arrays command is valid shell and asks as of then", async () => {
+  // data-skills.md wraps the whole program in a single-quoted `alva run --code '...'`: one
+  // apostrophe in the pasted lines, even in a comment, ends the shell string.
+  const dataSkills = readFileSync(
+    new URL("../../skills/alva/references/data-skills.md", import.meta.url),
+    "utf8",
+  );
+  const commands = [...dataSkills.matchAll(/```bash\n(alva run --code '.*?)```/gsu)]
+    .map((m) => m[1])
+    .filter((c) => c.includes("// from the endpoint document"));
+  assert.equal(commands.length, 1);
+  const template = /\n {2}const path = .*?\n {2}\};\n/su;
+  assert.match(commands[0], template);
+  const indented = chainCode.replace(/^(?=.)/gmu, "  ");
+  const command = commands[0].replace(template, () => `\n${indented}`);
+  assert.ok(command.includes("as_of: asOf"));
+
+  const file = join(mkdtempSync(join(tmpdir(), "option-chain-")), "command.sh");
+  writeFileSync(file, command);
+  execFileSync("bash", ["-n", file]); // throws on a syntax error
+
+  // The program the shell would pass, run against a fake runtime.
+  const programs = [...command.matchAll(/alva run --code '([^']*)'/gu)].map((m) => m[1]);
+  assert.equal(programs.length, 1);
+  let requested;
+  const result = await runInNewContext(programs[0], {
+    require: (id) => {
+      if (id === "secret-manager") return { loadPlaintext: () => "test-jwt" };
+      if (id === "net/http")
+        return {
+          fetch: async (url) => {
+            requested = new URL(url);
+            return { ok: true, status: 200, json: () => ({ success: true, data: [{ trading_pair: CALL }] }) };
+          },
+        };
+      throw new Error(`the script required ${id}`);
+    },
+  });
+  assert.equal(result.count, 1);
+  assert.equal(requested.pathname, "/api/v1/crypto/options/chain");
+  assert.equal(Number(requested.searchParams.get("as_of")), FROM);
+  assert.equal(Number(requested.searchParams.get("expiry_start")), FROM + 7 * 86400);
+});
+
 const fill = (m, orderId, qty, priceBtc = 0.0007) => ({
   seq: 0, at: minute(m), orderId, instrument: CALL, side: "buy", kind: "filled_at_open",
   qty, price: priceBtc * 45000, fee: priceBtc === 1 ? 2.7 : 1.96875, priceBtc, index: 45000,

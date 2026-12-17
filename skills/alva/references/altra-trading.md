@@ -524,7 +524,7 @@ const path = "/api/v1/crypto/options/chain";
 const asOf = Math.floor(Date.parse("2026-12-17T04:00:00Z") / 1000);
 const params = {
   symbol: "BTC", option_type: "call", strike_min: 55000, strike_max: 65000,
-  as_of: asOf, // the chain as it was then, not today's
+  as_of: asOf, // historical chain at the decision time
   expiry_start: asOf + 7 * 86400, expiry_end: asOf + 45 * 86400,
 };
 ```
