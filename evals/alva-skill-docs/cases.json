@@ -1690,7 +1690,7 @@
         }
       ],
       "includes": [
-        "version: v1.57.0",
+        "version: v1.58.0",
         "Capability Help",
         "feedback",
         "api/feedback.md",
