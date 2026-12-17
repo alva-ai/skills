@@ -205,6 +205,15 @@ Chart Card spec. Business overrides:
 > output. After running the backtest, separately fetch the traded symbols' OHLCV
 > data (e.g. from exchange API or OHLCV provider), then project it into each
 > symbol's `candles[]`. Do not skip the candlestick chart.
+>
+> **Options exception**: a Deribit BTC option has no OHLCV (Arrays records quote
+> snapshots, not trades). For an option symbol keep `candles: []` and project
+> the mark in USD (`mark_price × index_price` from
+> `/api/v1/crypto/options/quotes`) into `marks: [{ time, mark }]`; render it as
+> an ECharts `line` series in the same Chart Card, with `mark: null` and
+> `connectNulls: false` for a snapshot the recorder missed. Do not build candles
+> from marks, interpolate, or fill gaps. Trade markers stay, at the fill time and
+> price. See [Deribit BTC Options](./altra-trading.md#deribit-btc-options).
 
 #### Trade Log Markers
 

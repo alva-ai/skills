@@ -679,7 +679,15 @@
             "**a buy at the ask, a sell at the bid**",
             "`min(0.0003 BTC × index, 12.5% × price)`",
             "settle in cash at 08:00 UTC on the expiry date",
-            "`awaiting_delivery_price`"
+            "`awaiting_delivery_price`",
+            "as_of: asOf, // historical chain at the decision time",
+            "never from `Date.now()`",
+            "state: { attempted: true }, // an order was sent; nothing is held yet",
+            "ctx.account.positions.find((p) => p.instrument === CALL)",
+            "Never keep a flag such as `bought` in `state` to mean a position",
+            "`notAccepted`: commands the engine rejected or cut when they were sent",
+            "**Chart it.** An option has no OHLCV",
+            "do not build candles from marks"
           ]
         },
         {
@@ -687,6 +695,14 @@
           "heading": "Trading a Live Strategy",
           "includes": [
             "issue `option_live_unsupported`"
+          ]
+        },
+        {
+          "file": "references/design-playbook-trading-strategy.md",
+          "heading": "Candlestick Chart (ECharts)",
+          "includes": [
+            "**Options exception**: a Deribit BTC option has no OHLCV",
+            "Do not build candles"
           ]
         }
       ]

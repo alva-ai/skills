@@ -519,10 +519,13 @@ The chain is the lookup for these options: do not resolve them with `alva tradin
 
 ```javascript
 const path = "/api/v1/crypto/options/chain";
+// The instant the strategy chooses, in Unix seconds: here the start of the backtest below.
+// Only for a strategy that starts now: Math.floor(Date.now() / 1000).
+const asOf = Math.floor(Date.parse("2026-12-17T04:00:00Z") / 1000);
 const params = {
   symbol: "BTC", option_type: "call", strike_min: 55000, strike_max: 65000,
-  expiry_start: Math.floor(Date.now() / 1000) + 7 * 86400, // Unix seconds
-  expiry_end: Math.floor(Date.now() / 1000) + 45 * 86400,
+  as_of: asOf, // historical chain at the decision time
+  expiry_start: asOf + 7 * 86400, expiry_end: asOf + 45 * 86400,
 };
 ```
 
@@ -535,9 +538,10 @@ const params = {
   bid) at that snapshot. There are no Greeks; derive them from `mark_iv` when needed.
 - **For a backtest, pick as of the decision time, not today.** Today's chain lacks contracts
   that have expired and has contracts that were not listed yet: choosing from it is look-ahead.
-  Pass `as_of` (Unix seconds, the instant the strategy would have chosen) and compute the
-  expiry window from that same instant. Without `as_of` the snapshot is the current one, which
-  is right only for a strategy that starts now.
+  The example does this: `as_of` is the instant the strategy would have chosen (Unix seconds)
+  and the expiry window is computed from that same instant, never from `Date.now()`. Check
+  that each row's `timestamp` is at or before it. Without `as_of` the snapshot is the current
+  one, which is right only for a strategy that starts now.
 - `symbol` accepts only `BTC`. An empty `data` has two causes: no contract passes the filters,
   or no snapshot was recorded in the 15 minutes before `as_of` (or now). Repeat with only
   `symbol` and the same `as_of` to tell them apart; an older snapshot is never substituted.
@@ -573,15 +577,26 @@ const strategy = defineStrategy({
   universe: [CALL],
   execution: { [CALL]: "5m" }, // options: 5m or longer; the default 1d fills only at 00:00 UTC
   trigger: { kind: "bar", instrument: CALL, interval: "5m" },
-  state: { initial: { bought: false } },
+  state: { initial: { attempted: false } },
   decide: (ctx) => {
-    if (ctx.state.bought) return { kind: "decided", commands: [] };
-    return {
-      kind: "decided",
-      commands: [market(CALL, "buy", qty(0.5))], // half a contract = 0.5 BTC of exposure
-      state: { bought: true },
-      reason: "buy half a contract",
-    };
+    if (!ctx.state.attempted) {
+      return {
+        kind: "decided",
+        commands: [market(CALL, "buy", qty(0.5))], // half a contract = 0.5 BTC of exposure
+        state: { attempted: true }, // an order was sent; nothing is held yet
+        reason: "buy half a contract",
+      };
+    }
+    // What is held comes from the account, not from having sent an order: the order can wait
+    // for a quote and fill later, fill in part, or be rejected. Never assume it filled.
+    const held = ctx.account.positions.find((p) => p.instrument === CALL)?.qty ?? 0;
+    const open = ctx.account.openOrders.some((o) => o.instrument === CALL);
+    const reason = open
+      ? "order still open, " + held + " filled so far"
+      : held > 0
+        ? "holding " + held
+        : "no position and no open order: rejected or canceled, not retried";
+    return { kind: "decided", commands: [], reason };
   },
 });
 
@@ -594,13 +609,53 @@ const strategy = defineStrategy({
     optionProvider,
   });
   if (r.status !== "complete") return r;
+  const events = r.records.orderEvents;
+  const signed = (e) => (e.side === "buy" ? e.qty : -e.qty);
+  const fills = events.filter((e) => e.kind.startsWith("filled"));
+  const settled = events.filter((e) => e.kind === "settled");
   return {
-    events: r.records.orderEvents.filter((e) => e.kind !== "placed"), // fills, blocked, settled
-    lastSample: r.records.samples.at(-1),
+    // Executed quantity, from fills only: a placed or blocked order is not a position.
+    filledQty: fills.reduce((sum, e) => sum + signed(e), 0),
+    // Held when the window ends: fills less what settled at expiry.
+    heldAtEnd: [...fills, ...settled].reduce((sum, e) => sum + signed(e), 0),
+    fills,
+    blockedOrCanceled: events.filter((e) => ["blocked", "canceled", "expired"].includes(e.kind)),
+    notAccepted: r.records.decisions
+      .flatMap((d) => d.outcomes.map((o) => ({ at: d.at, ...o })))
+      .filter((o) => o.status !== "accepted"),
+    settled,
+    lastSample: r.records.samples.at(-1) ?? null, // null when the window is too short for one
     gaps: r.gaps.slice(0, 20),
   };
 })();
 ```
+
+The result separates what happened to the order. Read all of it before saying anything was
+bought:
+
+- `fills` and `filledQty`: what was executed, with time, quantity and price. A market order can
+  fill late (blocked at 04:05 for a missing ask, filled at 04:15), in part (cash covers less
+  than the quantity), or never. `heldAtEnd` is the position when the window ends: the fills
+  less what was settled at expiry. State the position from these two, not from a decision's
+  `reason`: a reason is written before that activation's orders execute, so the last one can
+  say "order still open" for an order that fills at that same instant.
+- `blockedOrCanceled`: an order that waited or ended without (fully) filling, with its reason
+  (`no_quote`, `insufficient_funds`, `instrument_expired`).
+- `notAccepted`: commands the engine rejected or cut when they were sent, with their issue
+  codes (`below_lot`, `instrument_expired`, `no_price`). A rejected command places no order and
+  has no order event.
+
+In `decide`, read what is held from `ctx.account.positions` and what is still working from
+`ctx.account.openOrders`. Never keep a flag such as `bought` in `state` to mean a position:
+state changes when the command is sent, not when it fills.
+
+**Chart it.** An option has no OHLCV: Arrays records quote snapshots, not trades. On a strategy
+dashboard, an option replaces the candlestick with a line of the mark in USD (`mark_price` ×
+`index_price` from `/quotes`), with the fills as markers at their own time and price. A
+snapshot the recorder missed stays a break in the line: do not build candles from marks,
+interpolate, or carry the last value forward. The candlestick rule still holds for the other
+symbols of the strategy, such as BTC spot or a perp
+([Trading Strategy Playbook](design-playbook-trading-strategy.md)).
 
 **Check the window yourself.** A `complete` run with empty `gaps` does not prove the options
 had quotes over the whole range:
@@ -618,8 +673,9 @@ had quotes over the whole range:
   input).
 - A fill needs a quote on the order's side at that snapshot. A `blocked` event (`no_quote`)
   is not a fill: that order may fill at a later snapshot, stay open, or never fill. Match
-  events by `orderId` and report a position only from its fill events, with their time,
-  quantity and price.
+  events by `orderId` to say what each order executed (time, quantity, price). What is still
+  held is the contract's signed fills and `settled` events together: a settlement at expiry
+  closes the position under its own `orderId`, without another fill.
 - Before a longer backtest, read `/quotes` with `interval=5min` for each contract over the
   window, following `pagination.cursor` while `has_more` is true (a page is 1,000 rows by
   default; one contract has up to 288 a day). Check the first and last `timestamp`, and that
