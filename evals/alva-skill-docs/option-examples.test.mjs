@@ -1,0 +1,187 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+// Runs the two copyable examples of the Deribit BTC Options section, as printed, so that what
+// they do is checked and not only their wording: the contract is picked as of the backtest's
+// decision time, and the strategy and its report follow fills, not the fact that an order was
+// sent. @alva/altra2 is not available in this repository, so the engine here is a script of
+// what altra2 1.6.2 was observed to do in each case; the same examples run on the real engine
+// in alva-ai/sdk-monorepo (skills/alpi-slim-skill/test/deribit-option-examples.test.mjs).
+const doc = readFileSync(
+  new URL("../../skills/alva/references/altra-trading.md", import.meta.url),
+  "utf8",
+);
+const start = doc.indexOf("## Deribit BTC Options\n");
+const section = doc.slice(start, doc.indexOf("\n## ", start + 1));
+const blocks = [...section.matchAll(/```javascript\n(.*?)```/gsu)].map((m) => m[1]);
+const [chainCode, runCode] = blocks;
+const withoutComments = (code) => code.replace(/(^|[ \t]+)\/\/ .*$/gmu, "");
+
+const CALL = "DERIBIT_OPTION_BTC261225C60000_USD";
+const FROM = Date.parse("2026-12-17T04:00:00Z") / 1000;
+const minute = (m) => (FROM + m * 60) * 1000;
+// Values built inside the example come from another realm: compare them by content.
+const same = (actual, expected) => assert.equal(JSON.stringify(actual), JSON.stringify(expected));
+
+test("the section has a chain example and a run example that follow its rules", () => {
+  assert.equal(blocks.length, 2);
+  for (const code of blocks.map(withoutComments)) {
+    assert.doesNotMatch(code, /Date\.now|new Date\(\)/u);
+    assert.doesNotMatch(code, /\bbought\b/u);
+  }
+  assert.match(runCode, /range: \{ from: "2026-12-17T04:00:00Z", to: "2026-12-17T05:00:00Z" \}/u);
+});
+
+test("the chain example picks the contract as of the start of the backtest", () => {
+  // A clock that fails: reading the current time in a backtest example is look-ahead.
+  class NoClockDate extends Date {
+    constructor(...args) {
+      if (args.length === 0) throw new Error("the example read the current time");
+      super(...args);
+    }
+    static now() {
+      throw new Error("the example read the current time");
+    }
+  }
+  const { path, params } = new Function("Date", `${chainCode}; return { path, params };`)(
+    NoClockDate,
+  );
+  assert.equal(path, "/api/v1/crypto/options/chain");
+  assert.equal(params.symbol, "BTC");
+  assert.equal(params.as_of, FROM);
+  assert.equal(params.expiry_start, FROM + 7 * 86400);
+  assert.equal(params.expiry_end, FROM + 45 * 86400);
+});
+
+const fill = (m, orderId, qty) => ({
+  seq: 0, at: minute(m), orderId, instrument: CALL, side: "buy", kind: "filled_at_open",
+  qty, price: 31.5, fee: 1.96875, priceBtc: 0.0007, index: 45000,
+});
+const blocked = (m, orderId, reason) => ({
+  seq: 0, at: minute(m), orderId, instrument: CALL, side: "buy", kind: "blocked", reason,
+});
+// Each case: how the engine admits the command, and the account and order events the
+// strategy then sees at each later five-minute activation.
+const cases = {
+  "fills at the first snapshot": {
+    admit: "accepted",
+    events: [fill(5, 1, 0.5)],
+    after: () => ({ held: 0.5, open: false }),
+    expect: { filledQty: 0.5, fills: 1, blocked: [], notAccepted: 0, last: "holding 0.5" },
+  },
+  "blocked at 04:05 for a missing ask, filled at 04:15": {
+    admit: "accepted",
+    events: [blocked(5, 1, "no_quote"), fill(15, 1, 0.5)],
+    after: (m) => (m < 15 ? { held: 0, open: true } : { held: 0.5, open: false }),
+    expect: { filledQty: 0.5, fills: 1, blocked: ["no_quote"], notAccepted: 0, last: "holding 0.5" },
+  },
+  "never quoted": {
+    admit: "accepted",
+    events: [blocked(5, 1, "no_quote")],
+    after: () => ({ held: 0, open: true }),
+    expect: {
+      filledQty: 0, fills: 0, blocked: ["no_quote"], notAccepted: 0,
+      last: "order still open, 0 filled so far",
+    },
+  },
+  "cash covers 0.2 of the 0.5 ordered": {
+    admit: "accepted",
+    events: [fill(5, 1, 0.2), blocked(10, 1, "insufficient_funds")],
+    after: () => ({ held: 0.2, open: true }),
+    expect: {
+      filledQty: 0.2, fills: 1, blocked: ["insufficient_funds"], notAccepted: 0,
+      last: "order still open, 0.2 filled so far",
+    },
+  },
+  "rejected when sent": {
+    admit: "rejected",
+    events: [],
+    after: () => ({ held: 0, open: false }),
+    expect: {
+      filledQty: 0, fills: 0, blocked: [], notAccepted: 1,
+      last: "no position and no open order: rejected or canceled, not retried",
+    },
+  },
+};
+
+/** A stand-in for @alva/altra2 that drives the example's own `decide` through one case. */
+function scriptedEngine(scenario) {
+  const calls = { providerPaths: [] };
+  return {
+    calls,
+    defineStrategy: (definition) => definition,
+    market: (instrument, side, quantity) => ({ kind: "market", instrument, side, quantity }),
+    qty: (n) => n,
+    arraysOptionProvider: (fetchPage) => ({ fetchPage }),
+    async run({ strategy, range, sim, optionProvider }) {
+      same(range, { from: "2026-12-17T04:00:00Z", to: "2026-12-17T05:00:00Z" });
+      assert.equal(sim.baseCurrency, "USD");
+      assert.equal(typeof optionProvider.fetchPage, "function");
+      same(strategy.universe, [CALL]);
+      same(strategy.execution, { [CALL]: "5m" });
+      let state = strategy.state.initial;
+      const decisions = [];
+      let sent = 0;
+      for (let m = 5; m <= 60; m += 5) {
+        const seen = sent === 0 ? { held: 0, open: false } : scenario.after(m - 5);
+        const ctx = {
+          now: minute(m),
+          state,
+          orderEvents: [],
+          account: {
+            cash: 10_000,
+            equity: 10_000,
+            positions: seen.held > 0 ? [{ instrument: CALL, qty: seen.held }] : [],
+            openOrders: seen.open ? [{ instrument: CALL, orderId: 1 }] : [],
+          },
+        };
+        const decision = await strategy.decide(ctx);
+        assert.equal(decision.kind, "decided");
+        if (decision.state) state = decision.state;
+        const outcomes = decision.commands.map((command, index) => {
+          sent += 1;
+          same(command, { kind: "market", instrument: CALL, side: "buy", quantity: 0.5 });
+          return scenario.admit === "accepted"
+            ? { index, kind: "market", status: "accepted", orderIds: [1], issues: [] }
+            : { index, kind: "market", status: "rejected", orderIds: [], issues: [{ code: "below_lot" }] };
+        });
+        decisions.push({ at: ctx.now, commands: decision.commands, outcomes, reason: decision.reason });
+      }
+      calls.sent = sent;
+      return {
+        status: "complete",
+        records: { decisions, orderEvents: scenario.events, samples: [{ at: minute(60) }] },
+        gaps: [],
+      };
+    },
+  };
+}
+
+for (const [name, scenario] of Object.entries(cases)) {
+  test(`the run example, order ${name}: one order, reported from its fills`, async () => {
+    const engine = scriptedEngine(scenario);
+    const result = await runInNewContext(runCode, {
+      require: (id) => {
+        if (id === "@alva/altra2") return engine;
+        if (id === "net/http") return { fetch: async () => ({ ok: true, json: async () => ({}) }) };
+        if (id === "secret-manager") return { loadPlaintext: () => "test-jwt" };
+        throw new Error(`the example required ${id}`);
+      },
+    });
+    // Whatever happens to the order, the strategy sends it once and never assumes it filled.
+    assert.equal(engine.calls.sent, 1);
+    const { expect } = scenario;
+    assert.equal(result.filledQty, expect.filledQty);
+    assert.equal(result.fills.length, expect.fills);
+    same(result.blockedOrCanceled.map((e) => e.reason), expect.blocked);
+    assert.equal(result.notAccepted.length, expect.notAccepted);
+    if (expect.notAccepted) {
+      assert.equal(result.notAccepted[0].status, "rejected");
+      assert.equal(result.notAccepted[0].at, minute(5));
+    }
+    assert.equal(result.lastDecision, expect.last);
+    same(result.gaps, []);
+  });
+}

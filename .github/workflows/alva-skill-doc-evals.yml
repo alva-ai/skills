@@ -174,3 +174,6 @@ jobs:
 
       - name: Run documented data recipe scripts against a mock runtime
         run: node --test evals/alva-skill-docs/recipe-scripts.test.mjs
+
+      - name: Run the Deribit BTC option examples against a scripted engine
+        run: node --test evals/alva-skill-docs/option-examples.test.mjs

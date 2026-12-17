@@ -1,0 +1,69 @@
+# fix(alva): the Deribit BTC option examples follow the section's own rules
+
+Requested by Yumin on 2026-12-17, from Stumble's review of the merged sync
+alva-ai/sdk-monorepo#823 (`@alva/skill` v1.59.0). Follow-up to
+`2026-12-17-altra2-deribit-btc-options.md`. The Slim Skill carries the same change
+(alva-ai/sdk-monorepo, `docs/changelogs/2026-12-17-slim-option-examples-follow-rules.md`).
+Implementation: Claude Code. Independent review: Codex.
+
+## 1. Problem
+
+The prose of the section is right, but its copyable examples did not follow it, and an Agent
+copies code. Three P2 findings:
+
+1. The text says to pick a contract as of the historical decision time, while the chain example
+   computed its expiry window from `Date.now()` and passed no `as_of`: look-ahead when copied
+   into a backtest.
+2. The run example set `state.bought = true` when it sent the order and reported
+   `orderEvents` without the rejected commands. An order can be blocked at 04:05 for a missing
+   quote and fill only at 04:15, fill in part, never fill, or be rejected when sent; rejected
+   commands are in `decisions[].outcomes`, not in `orderEvents`.
+3. The section says options have quote snapshots, while the trading-strategy dashboard spec
+   requires an OHLCV candlestick for every traded symbol.
+
+## 2. Behavior
+
+- B1 The chain example passes `as_of` (the start of the backtest in the run example) and
+  computes the expiry window from the same instant. The text says to use the current time only
+  for a strategy that starts now.
+- B2 The run example keeps `attempted` in state (an order was sent), reads what is held from
+  `ctx.account.positions` and what is still open from `ctx.account.openOrders`, sends the order
+  once, and returns `filledQty` and `fills` (from fill events only), `blockedOrCanceled`,
+  `notAccepted` (rejected or cut commands with their issue codes), `settled`, the last
+  decision's reason, the last sample and gaps. A paragraph after it says how to read each.
+- B3 "Chart it": an option has no OHLCV; chart the USD mark as a line with fill markers, keep a
+  missed snapshot as a break, never build candles from marks. The dashboard spec's candlestick
+  rule gets an "Options exception" pointing here.
+
+## 3. Audit of the section's examples
+
+The section has two code blocks. Both were checked against every rule of the prose: as-of
+selection, USD conversion with the row's `index_price`, an empty side stays empty, `execution`
+of five minutes, a USD account and an option provider, a fixed recorded window, position
+reported from fills. No other example in `altra-trading.md` names an option.
+
+## 4. Tests
+
+- `evals/alva-skill-docs/option-examples.test.mjs` (new, in CI) runs both examples as printed.
+  The chain example runs with a clock that throws, and must ask for `as_of` equal to the start
+  of the run example's window. The run example runs against a scripted stand-in for
+  `@alva/altra2` (this public repository cannot load the engine) in five cases observed on
+  altra2 1.6.2: fill at the first snapshot, blocked at 04:05 and filled at 04:15, never quoted,
+  partial fill for lack of cash, rejected when sent. In each the order is sent once and the
+  report matches the fills. On the v1.59.0 text all seven tests fail.
+- The same examples run on the real engine with scripted Arrays responses in
+  alva-ai/sdk-monorepo (`skills/alpi-slim-skill/test/deribit-option-examples.test.mjs`); that
+  test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 7 of 7.
+- `cases.json`: eight more required strings in the section and the dashboard exception.
+
+## 5. Verification
+
+- `skill-doc-eval.mjs`: 2,259 checks, none failed. `option-examples.test.mjs`: 7 of 7.
+- Live, as printed, on STG with the installed `@alva/altra2` 1.6.2 and production Arrays
+  (2026-12-17): the run example returns `filledQty` 0.5, one fill at 04:05 UTC at 31.544268 USD,
+  fee 1.97151675, nothing blocked, nothing rejected, no gaps. The chain parameters are the
+  ones the Slim example sends, which returned the 04:00:00 UTC snapshot.
+
+## 6. Release
+
+Next skill version after v1.59.0; needs nothing new on PRD (`@alva/altra2` 1.6.2 is live).
