@@ -75,8 +75,8 @@ reported from fills. No other example in `altra-trading.md` names an option.
 - Live, as printed, on STG with the installed `@alva/altra2` 1.6.2 and production Arrays
   (2026-12-17): the run example returns `filledQty` and `heldAtEnd` 0.5, one fill at 04:05 UTC at
   31.544268 USD, fee 1.97151675, nothing blocked, nothing rejected, `lastSample` null, no gaps.
-  The assembled `alva run --code` command with the chain example returns 22 rows of the
-  04:00:00 UTC snapshot.
+  The assembled `alva run --code` command with the chain example reported 22 matches of the
+  04:00:00 UTC snapshot and displayed the first 20 (the template's preview limit).
 
 ## 6. Release
 
