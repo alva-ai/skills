@@ -651,6 +651,43 @@
       ]
     },
     {
+      "id": "target.altra-deribit-btc-options",
+      "group": "target",
+      "target": "corpus",
+      "description": "The Agent knows altra2 paper-trades Deribit BTC options long only, states the limits (no real orders, no history before recording began), picks contracts from the Arrays chain and runs with a USD account and an option provider.",
+      "section_includes": [
+        {
+          "file": "references/altra-trading.md",
+          "heading": "Deribit BTC Options",
+          "includes": [
+            "**Simulation only.**",
+            "**Long only.**",
+            "`short_forbidden`",
+            "**No history before 2026-12-17 03:45 UTC.**",
+            "model-priced or invented option prices",
+            "DERIBIT_OPTION_BTC261225C60000_USD",
+            "copy `trading_pair` from the current chain; never build it",
+            "/api/v1/crypto/options/chain",
+            "USD price = BTC price × `index_price` of the same row",
+            "arraysOptionProvider(",
+            "baseCurrency: \"USD\"",
+            "execution: { [CALL]: \"5m\" }",
+            "**a buy at the ask, a sell at the bid**",
+            "`min(0.0003 BTC × index, 12.5% × price)`",
+            "settle in cash at 08:00 UTC on the expiry date",
+            "`awaiting_delivery_price`"
+          ]
+        },
+        {
+          "file": "references/altra-trading.md",
+          "heading": "Trading a Live Strategy",
+          "includes": [
+            "issue `option_live_unsupported`"
+          ]
+        }
+      ]
+    },
+    {
       "id": "retained.alpi",
       "group": "retained",
       "target": "corpus",
