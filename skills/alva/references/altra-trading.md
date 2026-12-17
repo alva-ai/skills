@@ -587,8 +587,8 @@ const strategy = defineStrategy({
         reason: "buy half a contract",
       };
     }
-    // What is held comes from the account, which changes only on a fill. The order can wait
-    // for a quote and fill later, fill in part, or be rejected: never assume it filled.
+    // What is held comes from the account, not from having sent an order: the order can wait
+    // for a quote and fill later, fill in part, or be rejected. Never assume it filled.
     const held = ctx.account.positions.find((p) => p.instrument === CALL)?.qty ?? 0;
     const open = ctx.account.openOrders.some((o) => o.instrument === CALL);
     const reason = open
@@ -673,8 +673,9 @@ had quotes over the whole range:
   input).
 - A fill needs a quote on the order's side at that snapshot. A `blocked` event (`no_quote`)
   is not a fill: that order may fill at a later snapshot, stay open, or never fill. Match
-  events by `orderId` and report a position only from its fill events, with their time,
-  quantity and price.
+  events by `orderId` to say what each order executed (time, quantity, price). What is still
+  held is the contract's signed fills and `settled` events together: a settlement at expiry
+  closes the position under its own `orderId`, without another fill.
 - Before a longer backtest, read `/quotes` with `interval=5min` for each contract over the
   window, following `pagination.cursor` while `has_more` is true (a page is 1,000 rows by
   default; one contract has up to 288 a day). Check the first and last `timestamp`, and that

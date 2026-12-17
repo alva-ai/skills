@@ -6,9 +6,12 @@ import { runInNewContext } from "node:vm";
 // Runs the two copyable examples of the Deribit BTC Options section, as printed, so that what
 // they do is checked and not only their wording: the contract is picked as of the backtest's
 // decision time, and the strategy and its report follow fills, not the fact that an order was
-// sent. @alva/altra2 is not available in this repository, so the engine here is a script of
-// what altra2 1.6.2 was observed to do in each case; the same examples run on the real engine
-// in alva-ai/sdk-monorepo (skills/alpi-slim-skill/test/deribit-option-examples.test.mjs).
+// sent. @alva/altra2 is not available in this repository, so the engine here is a stand-in
+// that scripts the admission and the events of each case and checks only what the example
+// reports. Six cases replay what altra2 1.6.2 emitted; the settlement case is synthetic (it
+// puts an expiry inside the example's hour, with the fields the engine emits at a real one).
+// The same examples run on the real engine in alva-ai/sdk-monorepo
+// (skills/alpi-slim-skill/test/deribit-option-examples.test.mjs).
 const doc = readFileSync(
   new URL("../../skills/alva/references/altra-trading.md", import.meta.url),
   "utf8",
@@ -102,13 +105,15 @@ const cases = {
     expect: { filledQty: 0.5, fills: 1, blocked: ["no_quote"], notAccepted: 0 },
   },
   "filled, then settled in cash at expiry": {
-    // A settlement closes the position: `sell` for a long one, with its own orderId.
+    // Synthetic: no contract expires in this hour. A settlement closes the position with its
+    // own orderId (`sell` for a long one); 4.59 is the delivery fee altra2 1.6.2 charged for
+    // 0.5 contracts at a delivery price of 61,200: 0.5 × min(0.00015 × 61200, 12.5% × 1200).
     admit: "accepted",
     events: [
       fill(5, 1, 0.5),
       {
         seq: 0, at: minute(55), orderId: 2, instrument: CALL, side: "sell", kind: "settled",
-        qty: 0.5, price: 1200, fee: 3.4, deliveryPrice: 61200,
+        qty: 0.5, price: 1200, fee: 4.59, deliveryPrice: 61200,
       },
     ],
     after: (m) => ({ held: m < 55 ? 0.5 : 0, open: false }),

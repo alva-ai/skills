@@ -33,6 +33,8 @@ copies code. Three P2 findings:
   their issue codes), `settled`, the last sample (`null` in a window too short for one) and
   gaps. A paragraph after it says how to read each, and that a decision's `reason` is written
   before that activation's orders execute, so it is not the place to read a position from.
+  The window checklist now says what is held is the signed fills and `settled` events together
+  (it said to report a position only from fill events, which keeps an expired position).
 - B3 "Chart it": an option has no OHLCV; chart the USD mark as a line with fill markers, keep a
   missed snapshot as a break, never build candles from marks. The dashboard spec's candlestick
   rule gets an "Options exception" pointing here.
@@ -58,7 +60,8 @@ reported from fills. No other example in `altra-trading.md` names an option.
   the engine's admission rules. On the v1.59.0 text all nine tests fail.
 - The same examples run on the real engine with scripted Arrays responses in
   alva-ai/sdk-monorepo (`skills/alpi-slim-skill/test/deribit-option-examples.test.mjs`); that
-  test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 8 of 8.
+  test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 9 of 9, including a real
+  settlement at expiry (payoff 1,200, fee 4.59, `heldAtEnd` 0).
 - `cases.json`: eight more required strings in the section and the dashboard exception.
 
 ## 5. Verification
