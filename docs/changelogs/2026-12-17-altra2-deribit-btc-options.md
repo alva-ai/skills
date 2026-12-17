@@ -37,9 +37,9 @@ Implementation: Claude Code. Independent review: Codex.
   waiting for a delivery price.
 - B6 It checks the window itself: a `complete` run with empty `gaps` is not proof of quotes over
   the whole range (a range starting before the first snapshot can complete; the default daily
-  interval trades only at 00:00 UTC; an order without a quote on its side waits). It reads
-  `blocked` events and the five-minute `/quotes` rows, with paging; hourly rows are only the
-  last snapshot of each hour.
+  interval trades only at 00:00 UTC; an order without a quote on its side waits and may never
+  fill). It reports positions only from fill events, and checks the five-minute `/quotes`
+  rows, with paging; hourly rows are only the last snapshot of each hour.
 - B5 It does not turn on live execution for options (`unsupported_live`, issue
   `option_live_unsupported`).
 

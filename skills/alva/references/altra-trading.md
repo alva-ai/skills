@@ -603,17 +603,20 @@ const strategy = defineStrategy({
 had quotes over the whole range:
 
 - A range that starts before a contract's first snapshot can complete without a gap: the
-  contract has no price until then (`no_price`), and a bar trigger on it first fires one
-  interval after its first snapshot. Set `range.from` at or after 2026-12-17 03:45 UTC and
-  after the contract was listed, and read the time of the first fill. A `from` in the future is
-  `bad_range`. A window in which a contract has no snapshot at all does not complete (`failed`,
-  or `invalid` with `instrument_no_data`).
+  contract has no price until then (`no_price`), and a bar trigger on it first fires when its
+  first bar on the trigger's interval closes (the `5m` bar that opens at 03:45 closes, and
+  fires, at 03:50). Set `range.from` at or after 2026-12-17 03:45 UTC and after the contract
+  was listed, and read the time of the first fill. A `from` in the future is `bad_range`. A
+  contract with no usable data for the window makes the run `failed`, or `invalid` with
+  `instrument_no_data`.
 - With the default `1d` execution interval a contract trades only at 00:00 UTC; a window whose
   snapshots are all off that grid can complete with no fills and no gaps. Set `execution` to
   `5m` (`1m` is `option_interval_unsupported`, also for an option used only as a trigger or
   input).
-- A fill needs a quote on the order's side at that snapshot. Read the `blocked` events
-  (`no_quote`) next to the fills: an order that waited filled later, at another price.
+- A fill needs a quote on the order's side at that snapshot. A `blocked` event (`no_quote`)
+  is not a fill: that order may fill at a later snapshot, stay open, or never fill. Match
+  events by `orderId` and report a position only from its fill events, with their time,
+  quantity and price.
 - Before a longer backtest, read `/quotes` with `interval=5min` for each contract over the
   window, following `pagination.cursor` while `has_more` is true (a page is 1,000 rows by
   default; one contract has up to 288 a day). Check the first and last `timestamp`, and that
@@ -661,7 +664,8 @@ How options are simulated:
   the ask or bid: with a wide spread a buy costs much more than its weight (a 10% weight at a
   100 USD mark and a 600 USD ask spends 60%, if cash allows). Check the spread in the chain, or
   order a quantity with a limit. A contract marked at zero cannot be sized by a nonzero weight
-  (`no_price`); a weight of zero still closes it, and an order with a quantity still trades.
+  (`no_price`); a weight of zero still orders a close and an order with a quantity is still
+  placed, and both fill only when there is a quote on their side.
 - **Expiry.** Options are European and settle in cash at 08:00 UTC on the expiry date. The run
   cancels the contract's open orders (`instrument_expired`) and settles the position at
   Deribit's delivery price `S`: `max(S − K, 0)` USD per contract for a call and `max(K − S, 0)`
