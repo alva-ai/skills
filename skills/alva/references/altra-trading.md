@@ -6,8 +6,8 @@ definition runs both as a backtest and as a live strategy that persists its deci
 and equity to a Feed. Do not hand-roll trading loops: they easily introduce look-ahead bias.
 
 altra2 covers US, Hong Kong, Shanghai/Shenzhen and Korea equities and crypto spot and
-perpetuals on Binance and Hyperliquid. It also paper-trades Deribit BTC options, long only
-([Deribit BTC Options](#deribit-btc-options)).
+perpetuals on Binance and Hyperliquid. It also paper-trades Deribit BTC options, in simulation
+only ([Deribit BTC Options](#deribit-btc-options)).
 
 > **v1 is deprecated.** `FeedAltra` (`require("@alva/feed").FeedAltraModule`, or `@alva/altra`)
 > is legacy. Do not use it for new strategies. Read
@@ -74,6 +74,9 @@ alva trading-pairs resolve --symbol BTC --market BINANCE --instrument-type perp 
   that altra2 does not trade: the run returns `instrument_unsupported`.
 - If a run returns `instrument_not_canonical`, its message contains guesses built from the
   text. They are hints, not lookups; search again and use what the CLI returns.
+- Deribit BTC options are the exception to this section: take their `trading_pair` from the
+  Arrays option chain, as of the decision time, and check recorded quotes instead of OHLCV
+  ([Deribit BTC Options](#deribit-btc-options)).
 
 The lookup proves naming and catalog membership, not OHLCV availability. Before the full-range
 backtest, run Altra with the selected symbol over a bounded smoke window that covers the
@@ -223,7 +226,8 @@ cancel("L60000"); // by tag
   cash cannot cover them. **`canceled · unfunded` after a fill is a normal partial fill.**
 - **`market`** fills at the next open with slippage. **`limit`** rests until filled (at the open
   if the bar gaps through, otherwise at the limit price), canceled or expired. **`stop`**
-  triggers at `stopPrice` and fills like a market order.
+  triggers at `stopPrice` and fills like a market order. Deribit options fill differently, at
+  recorded ask and bid quotes ([Deribit BTC Options](#deribit-btc-options)).
 - Time in force: `gtc()` (default), `gtd(until)`, `ioc()` (next open only). `tag` must be unique
   among live orders.
 - Quantities follow venue lots under `market` rules, including notional orders.
@@ -491,20 +495,24 @@ How it trades:
 From `@alva/altra2` 1.6.0 a strategy can buy and sell Deribit's BTC-settled BTC options on
 paper. State these limits to the user before building:
 
-- **Simulation only.** No real option orders: `execute` refuses options.
-- **Long only.** Buy calls and puts, sell what you hold. Writing (shorting) an option, covered
-  calls and spreads with a short leg are rejected (`short_forbidden`), also under `ideal` rules.
+- **Simulation only.** No real option orders: live execution refuses options.
+- **Shorts have no margin model.** An option can be sold to open, so spreads and covered or
+  naked shorts can be simulated, but Deribit's margin and liquidation are not: a short that
+  goes deep in the money keeps losing and equity can go below zero. A real account would have
+  been margin-called or could not have opened the position. Say this whenever a strategy has a
+  short leg, and do not present such a result as achievable on a real account.
 - **BTC on Deribit only.** No ETH, no USDC-settled contracts, no other venue.
 - **No history before 2026-12-17 03:45 UTC.** Option quotes exist only from the moment Arrays
-  began recording Deribit's chain; Deribit publishes no historical quotes. A backtest cannot
-  start earlier, and an "options strategy over the last year" cannot be run: say so and offer a
-  forward paper run (a live strategy) or a spot/perp backtest instead. Never substitute
-  model-priced or invented option prices.
+  began recording Deribit's chain; Deribit publishes no historical quotes. An "options strategy
+  over the last year" cannot be run: say so and offer a forward paper run (a live strategy) or a
+  spot/perp backtest instead. Never substitute model-priced or invented option prices.
 
 **Pick a contract.** The code is `DERIBIT_OPTION_BTC{YYMMDD}{C|P}{STRIKE}_USD`:
 `DERIBIT_OPTION_BTC261225C60000_USD` is the 60,000 call expiring 2026-12-25 08:00 UTC. Contracts
-are listed and expire every day, so copy `trading_pair` from the current chain; never build it.
-With the [Calling Arrays](data-skills.md#calling-arrays) script (contract checked 2026-12-17):
+are listed and expire every day, so copy `trading_pair` from the option chain; never build it.
+The chain is the lookup for these options: do not resolve them with `alva trading-pairs`
+(`resolve --pair` does not know option contracts). With the
+[Calling Arrays](data-skills.md#calling-arrays) script (contract checked 2026-12-17):
 
 ```javascript
 const path = "/api/v1/crypto/options/chain";
@@ -522,17 +530,24 @@ const params = {
 - USD price = BTC price × `index_price` of the same row. `bid_price` or `ask_price` is absent
   when that side of the book is empty: such a contract cannot be bought (no ask) or sold (no
   bid) at that snapshot. There are no Greeks; derive them from `mark_iv` when needed.
-- `symbol` accepts only `BTC`. `as_of` (Unix seconds) reads a past snapshot; an empty `data`
-  means none was recorded in the 15 minutes before it.
+- **For a backtest, pick as of the decision time, not today.** Today's chain lacks contracts
+  that have expired and has contracts that were not listed yet: choosing from it is look-ahead.
+  Pass `as_of` (Unix seconds, the instant the strategy would have chosen) and compute the
+  expiry window from that same instant. Without `as_of` the snapshot is the current one, which
+  is right only for a strategy that starts now.
+- `symbol` accepts only `BTC`. An empty `data` has two causes: no contract passes the filters,
+  or no snapshot was recorded in the 15 minutes before `as_of` (or now). Repeat with only
+  `symbol` and the same `as_of` to tell them apart; an older snapshot is never substituted.
 - Other endpoints: `/api/v1/crypto/options/contracts` (the list, `status` `active` | `expired`
   | `all`), `/quotes` (one contract's history: `trading_pair`, `start_time`, `end_time`,
-  `interval` `5min` | `1h` | `1d`), `/delivery-prices` (daily settlement price in USD).
+  `interval` `5min` | `1h` | `1d`), `/delivery-prices` (settlement prices in USD; `start_time`
+  and `end_time` required).
 
 **Run it.** A run with options needs a USD account and an option data source; without them it
 is `invalid` (`option_base_currency_required`, `option_provider_required`).
 
 ```javascript
-const { defineStrategy, market, qty, run, arraysOptionProvider } = require("@alva/altra2");
+const { defineStrategy, run, market, qty, arraysOptionProvider } = require("@alva/altra2");
 const http = require("net/http");
 
 const CALL = "DERIBIT_OPTION_BTC261225C60000_USD"; // trading_pair from the chain
@@ -569,7 +584,8 @@ const strategy = defineStrategy({
 (async () => {
   const r = await run({
     strategy,
-    range: { from: "2026-12-18T00:00:00Z", to: "2026-12-19T00:00:00Z" }, // not before 2026-12-17 03:45 UTC
+    // A recorded window. `from` must be in the past and not before 2026-12-17 03:45 UTC.
+    range: { from: "2026-12-17T04:00:00Z", to: "2026-12-17T05:00:00Z" },
     sim: { initialCash: 10_000, baseCurrency: "USD" },
     optionProvider,
   });
@@ -582,6 +598,21 @@ const strategy = defineStrategy({
 })();
 ```
 
+**Check the window yourself.** A `complete` run with empty `gaps` does not prove the options
+had quotes over the whole range:
+
+- A range that starts before a contract's first snapshot is accepted. The contract simply has
+  no price until then (`no_price`), orders fill at the first snapshot, and nothing is listed in
+  `gaps`. Set `range.from` at or after 2026-12-17 03:45 UTC and after the contract was listed,
+  and read the time of the first fill. A `from` in the future is `bad_range`.
+- With the default `1d` execution interval a contract trades only at 00:00 UTC; a window
+  without a 00:00 snapshot completes with no fills and no gaps. Set `execution` to `5m`
+  (`1m` is `option_interval_unsupported`, also for an option used only as a trigger or input).
+- Before a longer backtest, read `/quotes` for each contract over the window (`interval=1h`) and
+  check the first and last `timestamp` and that `ask_price` (to buy) or `bid_price` (to sell)
+  is present. `gaps` lists a snapshot the recorder missed at a bar's open (nothing fills there,
+  the mark is the last recorded one) and a missing delivery price, not every hole.
+
 For forward paper trading, use the same `sim` and `optionProvider` in a live strategy
 ([A Live Strategy as an Automation](#a-live-strategy-as-an-automation)) scheduled every 5 to 15
 minutes. `universe` is static: a live strategy cannot pick up contracts as they list, and
@@ -590,33 +621,50 @@ editing `universe` replays the run from `start` (`rebuilt`). Keep expired contra
 How options are simulated:
 
 - **Size.** One contract is 1 BTC of exposure. Quantities are contracts: minimum 0.1, step 0.1
-  under `market` rules.
-  `ctx.account`, cash, fees and P&L are in USD; a position is valued at the mark. The BTC
-  collateral of a real Deribit account is not modelled.
-- **Bars.** `ctx.bars(option)` is the mark in USD (mark × index) on the execution interval. An
-  option has no price before its first recorded snapshot (`no_price`).
+  under `market` rules (continuous under `ideal`). `ctx.account`, cash, fees and P&L are in USD;
+  a position is valued at the mark. The BTC collateral of a real Deribit account is not
+  modelled.
+- **Bars.** `ctx.bars(option)` is the mark in USD (mark × index) on the execution interval,
+  from Arrays' recorded snapshots, not from the bar relay. An option has no price before its
+  first recorded snapshot (`no_price`).
 - **Fills.** An order fills at the first snapshot on the execution interval at or after it is
-  placed: **a buy at the ask, a sell at the bid**. `slippageBps` does not apply. With no quote on
-  its side the order waits (`blocked`, `no_quote`); an `ioc` order is canceled. A limit or stop
-  compares with its own side's quote (a buy with the ask). Fill events add `priceBtc` and `index`
-  to the USD `price`.
+  placed: **a buy at the ask, a sell at the bid**, nothing in between snapshots. `slippageBps`
+  does not apply. With no quote on its side the order waits (`blocked`, `no_quote`); an `ioc`
+  order is canceled. A limit or stop compares with its own side's quote (a buy with the ask).
+  Fill events add `priceBtc` and `index` to the USD `price`.
 - **Fees.** Deribit's schedule, on every fill: `min(0.0003 BTC × index, 12.5% × price)` per
-  contract, plus `feeBps` if set. A resting limit buy reserves its premium plus the 12.5% cap.
+  contract, plus `feeBps` if set. Under `market` rules a resting limit buy placed while flat or
+  long reserves its premium plus the 12.5% cap.
+- **Shorts.** `market(option, "sell", qty(n))` from flat opens a short: it fills at the bid and
+  the premium, less the fee, is added to cash; buying back fills at the ask. A short is a
+  negative quantity valued at the mark. A spread is two orders, one per leg; there is no
+  combined order and no requirement that a short be covered. Under `market` rules only the
+  general rules for shorts apply: the premium received is held against that position (it does
+  not fund other buys), and a new short is cut so gross position value at the mark stays within
+  `sim.maxGrossLeverage` × equity (`blocked`, `leverage`, when nothing fits). A buy-back that
+  free cash cannot pay in full is cut and, in an `allocate`, not retried: to close a spread
+  with little cash, sell the long leg first or repeat the `allocate`. With equity below zero an
+  `allocate` that names or holds an option accepts only zero weights (`bad_base`).
 - **`allocate`.** A weight on an option is the position's value at the mark as a share of
-  equity. It buys at the ask, so it costs slightly more than the weight. Negative weights are
-  rejected.
+  equity; a negative weight is a short of that value. Size comes from the mark, the fill from
+  the ask or bid: with a wide spread a buy costs much more than its weight (a 10% weight at a
+  100 USD mark and a 600 USD ask spends 60%, if cash allows). Check the spread in the chain, or
+  order a quantity with a limit. A contract marked at zero cannot be sized by weight
+  (`no_price`); an order with a quantity still trades.
 - **Expiry.** Options are European and settle in cash at 08:00 UTC on the expiry date. The run
-  cancels the contract's open orders (`instrument_expired`) and pays the position
-  `max(S − K, 0)` USD per contract for a call and `max(K − S, 0)` for a put, where `S` is
-  Deribit's delivery price, less a delivery fee `min(0.00015 BTC × S, 12.5% × payoff)`;
-  options expiring on a day other than Friday pay no delivery fee. The order event `settled`
-  carries `qty`, `price` (the payoff), `fee` and `deliveryPrice`. Later orders on the contract
-  are rejected (`instrument_expired`). There is no automatic roll: buying the next contract is
-  the strategy's decision.
-- **Waiting for data.** Until Arrays has the delivery price of an expiry (normally minutes
-  after 08:00 UTC), a stored run stops just before it (`coverage` reason
-  `awaiting_delivery_price`) and a backtest ends there and lists it in `gaps`. A snapshot the
-  recorder missed is listed in `gaps`: nothing fills there and the mark is the last recorded.
+  cancels the contract's open orders (`instrument_expired`) and settles the position at
+  Deribit's delivery price `S`: `max(S − K, 0)` USD per contract for a call and `max(K − S, 0)`
+  for a put. A long position receives the payoff, a short one pays it; both pay a delivery fee
+  `min(0.00015 BTC × S, 12.5% × payoff)`, except options expiring on a day other than Friday,
+  which pay none. The order event `settled` carries `qty` (positive), `price` (the payoff),
+  `fee`, `deliveryPrice` and `side` (`sell` for a long, `buy` for a short). Later orders on the
+  contract are rejected (`instrument_expired`). There is no automatic roll: trading the next
+  contract is the strategy's decision.
+- **Waiting for data.** Until Arrays has the delivery price of an expiry (normally within the
+  hour after 08:00 UTC), a stored run stops just before it (`coverage` reason
+  `awaiting_delivery_price`) and a backtest ends there and lists it in `gaps`. A stored run
+  also waits at an option's last closed bar while newer snapshots have not arrived, without the
+  7-day limit of other instruments.
 
 ## Testing
 
@@ -680,9 +728,9 @@ stated data and execution assumptions.
 - No FX conversion: a portfolio mixing USD, HKD, KRW and CNY has equity and weights in mixed
   units. Keep one quote currency per strategy when the totals matter.
 - Crypto bars come from the relay's default exchange, whatever venue the code names.
-- Deribit BTC options: simulation only, long only, quotes from 2026-12-17 03:45 UTC on at
-  five-minute snapshots, no Greeks or implied volatility in `ctx`, no margin, no spreads as one
-  order, no ETH.
+- Deribit BTC options: simulation only, quotes from 2026-12-17 03:45 UTC on at five-minute
+  snapshots, no margin or liquidation for short options (equity can go below zero), no Greeks
+  or implied volatility in `ctx`, no spreads as one order, no ETH.
 - No history for delisted tickers; A-share history starts in 2017. HK board lots are
   approximated as 1 share.
 - Recursive features in stored runs are approximate (recomputed from `warmup`).
