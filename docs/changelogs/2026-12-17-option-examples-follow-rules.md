@@ -29,8 +29,10 @@ copies code. Three P2 findings:
 - B2 The run example keeps `attempted` in state (an order was sent), reads what is held from
   `ctx.account.positions` and what is still open from `ctx.account.openOrders`, sends the order
   once, and returns `filledQty` and `fills` (from fill events only), `blockedOrCanceled`,
-  `notAccepted` (rejected or cut commands with their issue codes), `settled`, the last
-  decision's reason, the last sample and gaps. A paragraph after it says how to read each.
+  `heldAtEnd` (fills less what settled at expiry), `notAccepted` (rejected or cut commands with
+  their issue codes), `settled`, the last sample (`null` in a window too short for one) and
+  gaps. A paragraph after it says how to read each, and that a decision's `reason` is written
+  before that activation's orders execute, so it is not the place to read a position from.
 - B3 "Chart it": an option has no OHLCV; chart the USD mark as a line with fill markers, keep a
   missed snapshot as a break, never build candles from marks. The dashboard spec's candlestick
   rule gets an "Options exception" pointing here.
@@ -47,21 +49,24 @@ reported from fills. No other example in `altra-trading.md` names an option.
 - `evals/alva-skill-docs/option-examples.test.mjs` (new, in CI) runs both examples as printed.
   The chain example runs with a clock that throws, and must ask for `as_of` equal to the start
   of the run example's window. The run example runs against a scripted stand-in for
-  `@alva/altra2` (this public repository cannot load the engine) in five cases observed on
-  altra2 1.6.2: fill at the first snapshot, blocked at 04:05 and filled at 04:15, never quoted,
-  partial fill for lack of cash, rejected when sent. In each the order is sent once and the
-  report matches the fills. On the v1.59.0 text all seven tests fail.
+  `@alva/altra2` (this public repository cannot load the engine) in seven cases: fill at the
+  first snapshot, blocked at 04:05 and filled at 04:15, never quoted, partial fill for lack of
+  cash, blocked until the last snapshot and filled at 05:00, rejected when sent (these six as
+  observed on altra2 1.6.2, with its event fields), and filled then settled at expiry (from the
+  engine's event definition; no contract expires in the recorded window). In each the order is
+  sent once and the report matches the fills. The stand-in checks the example's reporting, not
+  the engine's admission rules. On the v1.59.0 text all nine tests fail.
 - The same examples run on the real engine with scripted Arrays responses in
   alva-ai/sdk-monorepo (`skills/alpi-slim-skill/test/deribit-option-examples.test.mjs`); that
-  test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 7 of 7.
+  test was run locally against this file too (`ALVA_OPTION_DOC_SCRIPT`), 8 of 8.
 - `cases.json`: eight more required strings in the section and the dashboard exception.
 
 ## 5. Verification
 
-- `skill-doc-eval.mjs`: 2,259 checks, none failed. `option-examples.test.mjs`: 7 of 7.
+- `skill-doc-eval.mjs`: 2,259 checks, none failed. `option-examples.test.mjs`: 9 of 9.
 - Live, as printed, on STG with the installed `@alva/altra2` 1.6.2 and production Arrays
-  (2026-12-17): the run example returns `filledQty` 0.5, one fill at 04:05 UTC at 31.544268 USD,
-  fee 1.97151675, nothing blocked, nothing rejected, no gaps. The chain parameters are the
+  (2026-12-17): the run example returns `filledQty` and `heldAtEnd` 0.5, one fill at 04:05 UTC at
+  31.544268 USD, fee 1.97151675, nothing blocked, nothing rejected, `lastSample` null, no gaps. The chain parameters are the
   ones the Slim example sends, which returned the 04:00:00 UTC snapshot.
 
 ## 6. Release

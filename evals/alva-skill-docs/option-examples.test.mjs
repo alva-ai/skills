@@ -55,9 +55,10 @@ test("the chain example picks the contract as of the start of the backtest", () 
   assert.equal(params.expiry_end, FROM + 45 * 86400);
 });
 
-const fill = (m, orderId, qty) => ({
+// Fill events as altra2 1.6.2 emitted them for a 0.0007 BTC ask and for a 1 BTC ask.
+const fill = (m, orderId, qty, priceBtc = 0.0007) => ({
   seq: 0, at: minute(m), orderId, instrument: CALL, side: "buy", kind: "filled_at_open",
-  qty, price: 31.5, fee: 1.96875, priceBtc: 0.0007, index: 45000,
+  qty, price: priceBtc * 45000, fee: priceBtc === 1 ? 2.7 : 1.96875, priceBtc, index: 45000,
 });
 const blocked = (m, orderId, reason) => ({
   seq: 0, at: minute(m), orderId, instrument: CALL, side: "buy", kind: "blocked", reason,
@@ -69,13 +70,13 @@ const cases = {
     admit: "accepted",
     events: [fill(5, 1, 0.5)],
     after: () => ({ held: 0.5, open: false }),
-    expect: { filledQty: 0.5, fills: 1, blocked: [], notAccepted: 0, last: "holding 0.5" },
+    expect: { filledQty: 0.5, fills: 1, blocked: [], notAccepted: 0 },
   },
   "blocked at 04:05 for a missing ask, filled at 04:15": {
     admit: "accepted",
     events: [blocked(5, 1, "no_quote"), fill(15, 1, 0.5)],
     after: (m) => (m < 15 ? { held: 0, open: true } : { held: 0.5, open: false }),
-    expect: { filledQty: 0.5, fills: 1, blocked: ["no_quote"], notAccepted: 0, last: "holding 0.5" },
+    expect: { filledQty: 0.5, fills: 1, blocked: ["no_quote"], notAccepted: 0 },
   },
   "never quoted": {
     admit: "accepted",
@@ -83,17 +84,35 @@ const cases = {
     after: () => ({ held: 0, open: true }),
     expect: {
       filledQty: 0, fills: 0, blocked: ["no_quote"], notAccepted: 0,
-      last: "order still open, 0 filled so far",
     },
   },
   "cash covers 0.2 of the 0.5 ordered": {
     admit: "accepted",
-    events: [fill(5, 1, 0.2), blocked(10, 1, "insufficient_funds")],
+    events: [fill(5, 1, 0.2, 1), blocked(10, 1, "insufficient_funds")],
     after: () => ({ held: 0.2, open: true }),
     expect: {
       filledQty: 0.2, fills: 1, blocked: ["insufficient_funds"], notAccepted: 0,
-      last: "order still open, 0.2 filled so far",
     },
+  },
+  "blocked until the last snapshot, filled at 05:00": {
+    // The strategy never sees this fill: its last decision is taken before the order executes.
+    admit: "accepted",
+    events: [blocked(5, 1, "no_quote"), fill(60, 1, 0.5)],
+    after: () => ({ held: 0, open: true }),
+    expect: { filledQty: 0.5, fills: 1, blocked: ["no_quote"], notAccepted: 0 },
+  },
+  "filled, then settled in cash at expiry": {
+    // A settlement closes the position: `sell` for a long one, with its own orderId.
+    admit: "accepted",
+    events: [
+      fill(5, 1, 0.5),
+      {
+        seq: 0, at: minute(55), orderId: 2, instrument: CALL, side: "sell", kind: "settled",
+        qty: 0.5, price: 1200, fee: 3.4, deliveryPrice: 61200,
+      },
+    ],
+    after: (m) => ({ held: m < 55 ? 0.5 : 0, open: false }),
+    expect: { filledQty: 0.5, heldAtEnd: 0, fills: 1, blocked: [], notAccepted: 0 },
   },
   "rejected when sent": {
     admit: "rejected",
@@ -101,7 +120,6 @@ const cases = {
     after: () => ({ held: 0, open: false }),
     expect: {
       filledQty: 0, fills: 0, blocked: [], notAccepted: 1,
-      last: "no position and no open order: rejected or canceled, not retried",
     },
   },
 };
@@ -152,7 +170,8 @@ function scriptedEngine(scenario) {
       calls.sent = sent;
       return {
         status: "complete",
-        records: { decisions, orderEvents: scenario.events, samples: [{ at: minute(60) }] },
+        // One hour is too short for a sample: the real runs return none.
+        records: { decisions, orderEvents: scenario.events, samples: [] },
         gaps: [],
       };
     },
@@ -181,7 +200,10 @@ for (const [name, scenario] of Object.entries(cases)) {
       assert.equal(result.notAccepted[0].status, "rejected");
       assert.equal(result.notAccepted[0].at, minute(5));
     }
-    assert.equal(result.lastDecision, expect.last);
+    assert.equal(result.heldAtEnd, expect.heldAtEnd ?? expect.filledQty);
+    assert.equal(result.settled.length, expect.heldAtEnd === undefined ? 0 : 1);
+    assert.equal(result.lastSample, null);
+    assert.equal(result.lastDecision, undefined);
     same(result.gaps, []);
   });
 }

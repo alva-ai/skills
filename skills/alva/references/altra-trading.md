@@ -610,18 +610,21 @@ const strategy = defineStrategy({
   });
   if (r.status !== "complete") return r;
   const events = r.records.orderEvents;
+  const signed = (e) => (e.side === "buy" ? e.qty : -e.qty);
   const fills = events.filter((e) => e.kind.startsWith("filled"));
+  const settled = events.filter((e) => e.kind === "settled");
   return {
-    // Report a position only from fills: a placed or blocked order is not a position.
-    filledQty: fills.reduce((sum, e) => sum + (e.side === "buy" ? e.qty : -e.qty), 0),
+    // Executed quantity, from fills only: a placed or blocked order is not a position.
+    filledQty: fills.reduce((sum, e) => sum + signed(e), 0),
+    // Held when the window ends: fills less what settled at expiry.
+    heldAtEnd: [...fills, ...settled].reduce((sum, e) => sum + signed(e), 0),
     fills,
     blockedOrCanceled: events.filter((e) => ["blocked", "canceled", "expired"].includes(e.kind)),
     notAccepted: r.records.decisions
       .flatMap((d) => d.outcomes.map((o) => ({ at: d.at, ...o })))
       .filter((o) => o.status !== "accepted"),
-    settled: events.filter((e) => e.kind === "settled"),
-    lastDecision: r.records.decisions.at(-1)?.reason,
-    lastSample: r.records.samples.at(-1),
+    settled,
+    lastSample: r.records.samples.at(-1) ?? null, // null when the window is too short for one
     gaps: r.gaps.slice(0, 20),
   };
 })();
@@ -632,7 +635,10 @@ bought:
 
 - `fills` and `filledQty`: what was executed, with time, quantity and price. A market order can
   fill late (blocked at 04:05 for a missing ask, filled at 04:15), in part (cash covers less
-  than the quantity), or never.
+  than the quantity), or never. `heldAtEnd` is the position when the window ends: the fills
+  less what was settled at expiry. State the position from these two, not from a decision's
+  `reason`: a reason is written before that activation's orders execute, so the last one can
+  say "order still open" for an order that fills at that same instant.
 - `blockedOrCanceled`: an order that waited or ended without (fully) filling, with its reason
   (`no_quote`, `insufficient_funds`, `instrument_expired`).
 - `notAccepted`: commands the engine rejected or cut when they were sent, with their issue
