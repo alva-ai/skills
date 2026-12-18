@@ -8,6 +8,8 @@ After successful readback in private chat, offer two targeted prompts and a dire
 
 ## Verification and release
 
-From this repository the three V1 commands in the primary record passed. The documentation evaluation covered 165 cases and 2303 checks. Mutation smoke caught 258 changes. All 10 option examples passed. These checks do not run a model or write user files.
+The publication route, confirmation step and opening of the preview section now direct the agent to the guide before it returns the card. A marker added in this turn suppresses future offers only. This covers agents that read just the preview instructions or stop immediately after writing the marker.
 
-Local implementation. Independent review and live verification of tool order and cross-chat state remain open. Release after both clients. To stop the guide, revert these instructions and preserve user files.
+V1 passed 165 cases, 2308 checks and 10 option examples. Mutation smoke caught all 260 changes.
+
+In an isolated sandbox connected to STG, one returning author published twice in separate chats with no hints. The first response included the question and a single PresentActions call 1.799 seconds after the card. The second read the marker and ended at the card without rewriting Memory. This sample does not cover client delivery or rendering. Release after both clients. To stop the guide, revert these instructions and preserve user files.

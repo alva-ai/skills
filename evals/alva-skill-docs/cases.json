@@ -1798,7 +1798,27 @@
       "group": "target",
       "target": "corpus",
       "description": "Limit the post-publication offer to eligible private creation and a verified global marker.",
+      "section_includes": [
+        {
+          "file": "references/thesis.md",
+          "heading": "Confirmation",
+          "includes": ["read and apply the [Signal Agent guide](#signal-agent-guide)"]
+        },
+        {
+          "file": "references/thesis.md",
+          "heading": "Created Thesis preview",
+          "includes": [
+            "check the [Signal Agent guide](#signal-agent-guide) before replying",
+            "MUST continue after the card with the [Signal Agent guide](#signal-agent-guide) question and call `PresentActions`",
+            "A marker written this turn suppresses only future offers"
+          ]
+        }
+      ],
       "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": ["follow the [Signal Agent guide](references/thesis.md#signal-agent-guide) before replying"]
+        },
         {
           "file": "references/thesis.md",
           "includes": [

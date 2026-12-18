@@ -1002,7 +1002,7 @@
             "includes": [
               "Include returning users",
               "freshly read",
-              "present, stop here",
+              "was present before this turn",
               "Only major changes",
               "Macro only",
               "Customize your Signal Agent"
