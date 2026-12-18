@@ -1794,6 +1794,33 @@
       ]
     },
     {
+      "id": "target.thesis-signal-guide",
+      "group": "target",
+      "target": "corpus",
+      "description": "Limit the post-publication offer to eligible private creation and a verified global marker.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "ordinary private chat (including Create with Alva)",
+            "Include returning users regardless of publication history",
+            "skip the question and actions",
+            "verify it before offering actions",
+            "https://alva.ai/thesis/N?open=signal-settings",
+            "- Signal Agent customization guide handled."
+          ]
+        },
+        {
+          "file": "references/memory.md",
+          "includes": [
+            "- Signal Agent customization guide handled.",
+            "may silently write only",
+            "Other conversational writes still require feedback"
+          ]
+        }
+      ]
+    },
+    {
       "id": "target.thesis-create-preview-card",
       "group": "target",
       "target": "corpus",

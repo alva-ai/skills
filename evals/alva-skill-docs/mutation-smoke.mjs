@@ -496,6 +496,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-conversation-flow"],
   },
   {
+    id: "thesis-guide-unverified-memory",
+    file: "references/thesis.md",
+    remove: "verify it before offering actions",
+    replacement: "offer actions without checking the write",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
+    id: "thesis-guide-silent-profile-writes",
+    file: "references/memory.md",
+    remove: "may silently write only",
+    replacement: "may silently write preferences and",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
     id: "thesis-preview-repeats-a-shown-body",
     file: "references/thesis.md",
     remove: "is referenced instead, never shown\n  again:",

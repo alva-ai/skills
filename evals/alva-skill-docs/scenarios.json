@@ -956,6 +956,136 @@
       }
     },
     {
+      "id": "scenario.thesis-guide-first",
+      "group": "scenarios.thesis",
+      "prompt": "发布这版。",
+      "description": "Check the Signal Agent guide boundary for first.",
+      "expect": {
+        "route": "Thesis",
+        "references": [
+          "thesis.md"
+        ],
+        "sections": [
+          {
+            "file": "references/thesis.md",
+            "heading": "Signal Agent guide",
+            "label": "first",
+            "includes": [
+              "只看重大变化",
+              "只看公司和行业动态",
+              "只看宏观变化",
+              "只看技术面",
+              "只看评论",
+              "定制你的 Signal Agent",
+              "Without the tool",
+              "end the turn"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenario.thesis-guide-returning",
+      "group": "scenarios.thesis",
+      "prompt": "Publish this new macro thesis in Create with Alva.",
+      "description": "Check the Signal Agent guide boundary for returning.",
+      "expect": {
+        "route": "Thesis",
+        "references": [
+          "thesis.md"
+        ],
+        "sections": [
+          {
+            "file": "references/thesis.md",
+            "heading": "Signal Agent guide",
+            "label": "returning",
+            "includes": [
+              "Include returning users",
+              "freshly read",
+              "present, stop here",
+              "Only major changes",
+              "Macro only",
+              "Customize your Signal Agent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenario.thesis-guide-excluded",
+      "group": "scenarios.thesis",
+      "prompt": "Onboarding 里确认发布第一条观点。",
+      "description": "Check the Signal Agent guide boundary for excluded.",
+      "expect": {
+        "route": "Thesis",
+        "references": [
+          "thesis.md"
+        ],
+        "sections": [
+          {
+            "file": "references/thesis.md",
+            "heading": "Signal Agent guide",
+            "label": "excluded",
+            "includes": [
+              "Skip both the guide and its Memory access for onboarding",
+              "Remix, Updates",
+              "failure, replay"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenario.thesis-guide-memory",
+      "group": "scenarios.thesis",
+      "prompt": "不要用记忆，发布这条，只看重大变化。",
+      "description": "Check the Signal Agent guide boundary for memory.",
+      "expect": {
+        "route": "Thesis",
+        "references": [
+          "thesis.md"
+        ],
+        "sections": [
+          {
+            "file": "references/thesis.md",
+            "heading": "Signal Agent guide",
+            "label": "memory",
+            "includes": [
+              "without reading or writing",
+              "read or write failure, skip the guide",
+              "skip the question and actions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenario.thesis-guide-followup",
+      "group": "scenarios.thesis",
+      "prompt": "Show only major changes for Thesis #42.",
+      "description": "Check the Signal Agent guide boundary for followup.",
+      "expect": {
+        "route": "Thesis",
+        "references": [
+          "thesis.md"
+        ],
+        "sections": [
+          {
+            "file": "references/thesis.md",
+            "heading": "Signal Agent guide",
+            "label": "followup",
+            "includes": [
+              "even an old button",
+              "only minimum importance",
+              "wait for confirmation",
+              "On cancellation write nothing",
+              "retry only failed items"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "scenario.thesis-preview-readable-assets",
       "group": "scenarios.thesis",
       "prompt": "帮我把这段观点发布成 Thesis：我看空 SMH，原因是半导体估值已经反映了过高增长。标的和方向已核实。",

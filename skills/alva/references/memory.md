@@ -331,6 +331,12 @@ feature memory, then link it from that scope's `MEMORY.md`.
    proposal/validator queue or hidden review state.
 9. **Every conversational write → confirm in chat:** 📌 Memory updated:
    {one-sentence summary}. Internal Journal/Dream maintenance completes silently.
+   The [Signal Agent guide](thesis.md#signal-agent-guide) may silently write only
+   `- Signal Agent customization guide handled.` in the global
+   `~/memory/packs/feature-guides/state.md` and the required index links.
+   Keep this user-editable. Never store Thesis details, sources or preferences
+   with it or copy the marker to a profile or Journal. Other conversational
+   writes still require feedback.
 10. **Use original user evidence for durable user memory** — Journal prose,
     assistant output, automation output, third-party claims, inference, and
     repeated behavior are not user confirmation.
