@@ -112,6 +112,39 @@ it.
   `alva trading keys describe`, never a `BrokerAccount ID` from `alva trading
   accounts`.
 
+### Asking for a key in chat
+
+In the main chat with Alva (not group chats, tasks or other sessions), when
+the user wants one of their own scheduled tasks to trade, for example "run my
+Mag 7 tracker on my Binance account, $500 max":
+
+1. **The task must be the user's own and run as the user.** Deploy it with
+   `alva deploy` (no run-as), with the account in its args. Someone else's
+   playbook is copied into the user's own task first; a key is never given to
+   someone else's task.
+2. **The account must already be bound** with trading access. Find it with
+   `alva trading accounts`. If the user has none for that exchange or broker,
+   do not ask for a key: tell them to connect it in Alva's trading settings,
+   then come back.
+3. **Call `RequestTradingKey`** (main chat only) with the task id, the
+   account ids, `kinds`, the pairs the user named (`symbols`; leave it empty
+   with `any_symbol: true` only when the user explicitly wants any pair of
+   the kinds), `direction`, `funded_usd` (the
+   key's total capital cap: "$500 max" is `"500"`) and `expires_in_days`
+   (what the user said, else 90, at most 180). The tool creates the key id and
+   the holder; you never write them. Then say in one sentence what will be
+   authorized and end the turn.
+4. The user confirms with a passkey in the card (App or web). On IM there is
+   no card: the reply links to Alva. **Do not trigger the task until the next
+   message says the key was authorized.** If the user cancelled, say nothing
+   was authorized and offer to try again.
+5. **Trigger the first run** (`alva deploy trigger <id>`) and tell the user it
+   is running. The run finds its key with `alva trading keys list`; if it
+   finds none (not signed, revoked, expired) it stops and says so.
+
+Never ask the user to paste exchange API keys, wallet keys or logins into the
+chat.
+
 ### Workflow
 
 Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {preview,place,list,get,cancel}`.
@@ -124,7 +157,8 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
 
    An empty list means this task is not authorized, or its key was revoked or
    expired. Stop and tell the user to authorize this scheduled task in the Alva
-   web app or App.
+   web app or App (or to ask Alva in the main chat, which shows the
+   authorization card). Never place an order without a key.
 
 2. **Always `describe` first and save `key.id`:**
 
