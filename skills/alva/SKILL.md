@@ -129,9 +129,9 @@ available with one plain sentence, rather than a routine closing question.
 4. **Use Altra for trading.** Backtests, simulations, positions, targets,
    signals, order logic, and rebalancing use Altra (`@alva/altra2`) with
    canonical trading pairs; v1 `FeedAltra` is deprecated (a Thesis's shares: [Positions](references/thesis.md#positions)). Interactive live orders
-   require a dry run and explicit per-order confirmation. Scheduled execution
-   uses a passkey-authorized [trading key](references/api/trading.md#trading-keys) or the consent exception in
-   [agent-schedules.md](references/agent-schedules.md); never apply it to chat.
+   require a dry run and explicit per-order confirmation; on a passkey-authorized [trading key](references/api/trading.md#trading-keys) the passkey signature is that confirmation.
+   Trading keys work in a scheduled task running as its owner and in the user's own conversations (Alva channel and IM direct chats; never group chats); in a conversation, ask for a key with `RequestTradingKey` (commands: `alva trading keys --help`).
+   Scheduled execution may instead use the consent exception in [agent-schedules.md](references/agent-schedules.md); never apply it to chat.
 5. **Playbooks read live data.** Charts, tables, and metric cards read declared
    feeds in the browser via `AlvaToolkit.AlvaClient`. Freeze values only for an
    explicitly requested static snapshot. One-off chat charts may inline fetched
@@ -169,7 +169,7 @@ for "NVDA today" or "does the latest earnings report support this thesis?".
 | Dashboard, screener app, hosted report, or other shareable investing app | [playbook-creation.md](references/playbook-creation.md): reuse before a new build, live feeds, design, draft, lint, and release |
 | Add tickers to or remove them from the watchlist, or follow or unfollow people | [Watchlist and people follows](references/request-routing.md#watchlist-and-people-follows): act only on the user's request, write every requested ticker in one call, and report changed, unchanged, and unresolved items |
 | Manage an existing Automation, Playbook, alert, or subscription | [request-routing.md](references/request-routing.md#existing-resource-management): identify the existing resource, change only the requested state, and verify it |
-| Backtest, portfolio simulation, signal, rebalance, or execute an order (including scheduled-task trading keys) | [altra-trading.md](references/altra-trading.md) (`@alva/altra2`); also [api/trading.md](references/api/trading.md) (`alva trading keys` in scheduled tasks, or `execute`/`subscribe`) or [api/broker.md](references/api/broker.md) for execution. Read [altra-v1-legacy.md](references/altra-v1-legacy.md) only to maintain an existing v1 `FeedAltra` script; never for a new strategy |
+| Backtest, portfolio simulation, signal, rebalance, or execute an order (including trading keys) | [altra-trading.md](references/altra-trading.md) (`@alva/altra2`); also [api/trading.md](references/api/trading.md) (`alva trading keys` in scheduled tasks and the user's own conversations, or `execute`/`subscribe`) or [api/broker.md](references/api/broker.md) for execution. Read [altra-v1-legacy.md](references/altra-v1-legacy.md) only to maintain an existing v1 `FeedAltra` script; never for a new strategy |
 | `/use-skill:<username>/<name>`, a named method, or template-like research | [request-routing.md](references/request-routing.md#skillhub-blueprint): read or reuse the current blueprint, choose the requested deliverable, and set `--skill-id` for a resulting Playbook |
 | Remix, annotation, or an existing Playbook change | [remix-workflow.md](references/remix-workflow.md) or [annotation-edits.md](references/annotation-edits.md): preserve lineage and edit the generator |
 | Use or save a private personal method in an owner DM or Topic | [personal-skills.md](references/personal-skills.md) |

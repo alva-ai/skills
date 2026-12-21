@@ -4040,20 +4040,24 @@
       "id": "target.trading-keys",
       "group": "target",
       "target": "corpus",
-      "description": "Passkey-authorized trading keys (`alva trading keys`) are routed from SKILL.md, agent-schedules.md, and error-responses.md to api/trading.md#trading-keys, restricted to scheduled tasks running as their owner, require describe-first verbatim protojson and orders preview before place, save and reuse --key-id and per-decision --idempotency-key on unclear retries, forbid replacing a failed cancel with a new order, act on error.reason, and enforce the prompt-injection boundary.",
+      "description": "Passkey-authorized trading keys (`alva trading keys`) are routed from SKILL.md, agent-schedules.md, and error-responses.md to api/trading.md#trading-keys, work in scheduled tasks running as their owner and in the user's own conversations (never group chats), ask for a key in a conversation with RequestTradingKey and confirm it with describe before any preview or place, require describe-first verbatim protojson and orders preview before place, save and reuse --key-id and per-decision --idempotency-key on unclear retries, forbid replacing a failed cancel with a new order, act on error.reason, and enforce the prompt-injection boundary.",
       "file_includes": [
         {
           "file": "SKILL.md",
           "includes": [
             "[trading key](references/api/trading.md#trading-keys)",
-            "`alva trading keys` in scheduled tasks"
+            "`alva trading keys` in scheduled tasks and the user's own conversations",
+            "in the user's own conversations (Alva channel and IM direct chats; never group chats)",
+            "ask for a key with `RequestTradingKey`",
+            "`alva trading keys --help`"
           ]
         },
         {
           "file": "references/agent-schedules.md",
           "includes": [
             "### Passkey-authorized trading keys (`alva trading keys`)",
-            "Only a scheduled task running as its owner may use `alva trading keys`",
+            "A scheduled task uses `alva trading keys` only when it runs as its owner",
+            "it never shows an approval card",
             "[Trading keys](api/trading.md#trading-keys)"
           ]
         },
@@ -4071,8 +4075,14 @@
           "heading": "Trading keys",
           "label": "hosted trading-keys workflow and safety rules",
           "includes": [
-            "Scheduled tasks running as their owner only.",
-            "run-as) are refused with `TRADING_NOT_ALLOWED`",
+            "Scheduled tasks running as their owner, and the user's own conversations.",
+            "Group chats, steward turns, any other run, and tasks configured to run as another account (run-as) are refused with `TRADING_NOT_ALLOWED`",
+            "### In a conversation",
+            "The user's passkey signature is the **only confirmation**",
+            "call `RequestTradingKey` for \"your Alva Agent\" with exactly the plan's accounts, cash (the buys) and holdings (the sells), and a short expiry",
+            "**The user's next message resumes.** Before any preview or place, `alva trading keys describe --key-id <the card's key_id>` must show the key.",
+            "`TRADING_KEY_NOT_FOUND` means it is not signed yet: place nothing and ask again for the same key.",
+            "place sells first, then buys",
             "Pass `--account-id <TradingAccount ID>` from",
             "Always `describe` first and save `key.id`",
             "Copy every spelling verbatim from `describe`",

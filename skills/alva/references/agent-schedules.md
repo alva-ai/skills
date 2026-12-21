@@ -195,9 +195,11 @@ Hosted trading in `alxd` uses a separate authorization path from
 `~/memory/auto-trade-consent.md`: the user signs a passkey-authorized trading
 key in the Alva web app or App that binds one scheduled task to fixed exchange
 accounts (`TradingAccount ID`s), instruments, direction, USD funding, and
-expiry. Only a scheduled task running as its owner may use `alva trading keys`
-(chat sessions, steward turns, other runs, and run-as tasks are refused with
-`TRADING_NOT_ALLOWED`). Follow [Trading keys](api/trading.md#trading-keys) for
+expiry. A scheduled task uses `alva trading keys` only when it runs as its
+owner (run-as tasks, steward turns, and other runs are refused with
+`TRADING_NOT_ALLOWED`), and it never shows an approval card: it trades within
+the key signed for it. (The user's own conversations trade with keys signed
+for "your Alva Agent" instead.) Follow [Trading keys](api/trading.md#trading-keys) for
 the `list` → `describe` → `orders preview` → `orders place` workflow, retry and
 idempotency rules, refusal handling, and prompt-injection guardrails.
 

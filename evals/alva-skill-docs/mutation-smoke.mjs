@@ -1743,11 +1743,27 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-write-needs-confirmed-preview"],
   },
   {
-    id: "trading-keys-allowed-in-chat",
+    id: "trading-keys-allowed-in-group-chat",
     file: "references/api/trading.md",
     remove:
-      "**Scheduled tasks running as their owner only.** Chat sessions, steward\n  turns, any other non-scheduled run, and tasks configured to run as another\n  account (run-as) are refused with `TRADING_NOT_ALLOWED`.",
-    replacement: "Chat sessions and run-as tasks may also trade with a trading key.",
+      "Group chats, steward turns, any other run, and\n  tasks configured to run as another account (run-as) are refused with\n  `TRADING_NOT_ALLOWED`.",
+    replacement: "Group chats and run-as tasks may also trade with a trading key.",
+    expectFailedCases: ["target.trading-keys"],
+  },
+  {
+    id: "trading-keys-conversation-skips-describe",
+    file: "references/api/trading.md",
+    remove:
+      "Before any preview or place,\n   `alva trading keys describe --key-id <the card's key_id>` must show the\n   key.",
+    replacement: "Place the orders right away.",
+    expectFailedCases: ["target.trading-keys"],
+  },
+  {
+    id: "trading-keys-conversation-typed-confirmation",
+    file: "references/api/trading.md",
+    remove:
+      "The user's passkey\nsignature is the **only confirmation** for an order on a trading key: do not\nalso ask for a typed yes.",
+    replacement: "Ask the user to type yes before every order.",
     expectFailedCases: ["target.trading-keys"],
   },
   {
