@@ -4046,7 +4046,8 @@
           "file": "SKILL.md",
           "includes": [
             "[trading key](references/api/trading.md#trading-keys)",
-            "`alva trading keys` in scheduled tasks"
+            "`alva trading keys` in scheduled tasks",
+            "`RequestTradingKey`"
           ]
         },
         {
@@ -4054,7 +4055,8 @@
           "includes": [
             "### Passkey-authorized trading keys (`alva trading keys`)",
             "Only a scheduled task running as its owner may use `alva trading keys`",
-            "[Trading keys](api/trading.md#trading-keys)"
+            "[Trading keys](api/trading.md#trading-keys)",
+            "then ask for its key with `RequestTradingKey`"
           ]
         },
         {
@@ -4066,6 +4068,16 @@
         }
       ],
       "section_includes": [
+        {
+          "file": "references/api/trading.md",
+          "heading": "Asking for a key in chat",
+          "label": "asking for a trading key from the main chat",
+          "includes": [
+            "**Call `RequestTradingKey`** (main chat only)",
+            "`any_symbol: true` only when the user explicitly wants any pair",
+            "Do not trigger the task until the next"
+          ]
+        },
         {
           "file": "references/api/trading.md",
           "heading": "Trading keys",

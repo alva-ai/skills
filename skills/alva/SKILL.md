@@ -131,7 +131,7 @@ available with one plain sentence, rather than a routine closing question.
    canonical trading pairs; v1 `FeedAltra` is deprecated (a Thesis's shares: [Positions](references/thesis.md#positions)). Interactive live orders
    require a dry run and explicit per-order confirmation. Scheduled execution
    uses a passkey-authorized [trading key](references/api/trading.md#trading-keys) or the consent exception in
-   [agent-schedules.md](references/agent-schedules.md); never apply it to chat.
+   [agent-schedules.md](references/agent-schedules.md); never apply it to chat. Main chat asks for a task's key with `RequestTradingKey` ([how](references/api/trading.md#asking-for-a-key-in-chat)).
 5. **Playbooks read live data.** Charts, tables, and metric cards read declared
    feeds in the browser via `AlvaToolkit.AlvaClient`. Freeze values only for an
    explicitly requested static snapshot. One-off chat charts may inline fetched

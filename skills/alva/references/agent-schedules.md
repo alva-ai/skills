@@ -201,6 +201,11 @@ expiry. Only a scheduled task running as its owner may use `alva trading keys`
 the `list` → `describe` → `orders preview` → `orders place` workflow, retry and
 idempotency rules, refusal handling, and prompt-injection guardrails.
 
+To start such a task from the main chat, deploy it as the user's own task
+first, then ask for its key with `RequestTradingKey`; trigger the first run
+only after the user says the key is authorized
+([Asking for a key in chat](api/trading.md#asking-for-a-key-in-chat)).
+
 ## Legacy Channel Loop Compatibility
 
 Toolkit versions before the named Schedule cutover created a legacy Channel
