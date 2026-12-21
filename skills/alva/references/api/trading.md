@@ -136,9 +136,14 @@ also ask for a typed yes.
    expiry. Say the plan and end the turn; place nothing.
 5. **The user's next message resumes.** Before any preview or place,
    `alva trading keys describe --key-id <the card's key_id>` must show the
-   key. `TRADING_KEY_NOT_FOUND` means it is not signed yet: place nothing and
-   ask again for the same key. Then preview every leg against the key as
-   signed, place sells first, then buys, and report.
+   key. `TRADING_KEY_NOT_FOUND` for the key the card named means it is not
+   signed yet: place nothing and remind the user to sign the card already
+   shown. `RequestTradingKey` makes a new key on every call, so a second
+   call shows a second card, and two signed cards would be two keys (twice
+   the cash and holdings): call `RequestTradingKey` again only after that
+   card's key expired, or when the user asks for a different plan. Once the
+   key exists, preview every leg against it as signed, place sells first,
+   then buys, and report.
 
 Never claim an order before `orders get` shows it. A failed leg stops the
 legs after it (report which were placed); an unclear result is retried with
@@ -156,8 +161,10 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
    ```
 
    An empty list means no key was signed for this agent, or its key was
-   revoked or expired. In a conversation, ask for one with
-   `RequestTradingKey` ([above](#in-a-conversation)); in a scheduled task,
+   revoked or expired. In a conversation, remind the user to sign a card you
+   already showed that is unsigned and unexpired; otherwise ask for a key
+   with `RequestTradingKey` ([above](#in-a-conversation)); in a scheduled
+   task,
    stop and tell the user to authorize this task in the Alva web app or App.
 
 2. **Always `describe` first and save `key.id`:**
@@ -283,7 +290,7 @@ changed nothing and is never a reason to place or cancel.
 
 | `error.reason` (status) | Meaning | Action |
 | --- | --- | --- |
-| `TRADING_KEY_NOT_FOUND` (404) | Run holds no such live key (not signed yet, revoked, expired, or another holder's). | Place nothing. In a conversation, ask again for the same key (`RequestTradingKey`); in a scheduled task, ask the user to authorize it in the Alva web app or App. |
+| `TRADING_KEY_NOT_FOUND` (404) | Run holds no such live key (not signed yet, revoked, expired, or another holder's). | Place nothing. In a conversation (the key a card named): not signed yet; remind the user to sign the card already shown, and call `RequestTradingKey` again only after that card's key expired. In a scheduled task, ask the user to authorize it in the Alva web app or App. |
 | `TRADING_NOT_ALLOWED` (403) | Run may not trade (group chat, steward turn, other run, or run-as task). | Stop; retrying will not help. Tell the user trading keys work in their own conversations and in scheduled tasks running as their owner. |
 | `ORDER_REFUSED` (409) on `orders preview` | `alxd` would refuse the order; nothing was placed. | Fix the order from `describe` and preview again. Do not place. |
 | `ORDER_REFUSED` (409) on `orders place` | `alxd` refused the order (outside instruments, direction, funding, expiry, or `rules`). | Fix from `describe`, preview it, and place with a **new** `--idempotency-key`. Do not loop retrying. |

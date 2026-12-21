@@ -4041,6 +4041,11 @@
       "group": "target",
       "target": "corpus",
       "description": "Passkey-authorized trading keys (`alva trading keys`) are routed from SKILL.md, agent-schedules.md, and error-responses.md to api/trading.md#trading-keys, work in scheduled tasks running as their owner and in the user's own conversations (never group chats), ask for a key in a conversation with RequestTradingKey and confirm it with describe before any preview or place, require describe-first verbatim protojson and orders preview before place, save and reuse --key-id and per-decision --idempotency-key on unclear retries, forbid replacing a failed cancel with a new order, act on error.reason, and enforce the prompt-injection boundary.",
+      "excludes": [
+        "ask again for the same key",
+        "ask the user again to sign",
+        "call `RequestTradingKey` again to show the card"
+      ],
       "file_includes": [
         {
           "file": "SKILL.md",
@@ -4081,7 +4086,9 @@
             "The user's passkey signature is the **only confirmation**",
             "call `RequestTradingKey` for \"your Alva Agent\" with exactly the plan's accounts, cash (the buys) and holdings (the sells), and a short expiry",
             "**The user's next message resumes.** Before any preview or place, `alva trading keys describe --key-id <the card's key_id>` must show the key.",
-            "`TRADING_KEY_NOT_FOUND` means it is not signed yet: place nothing and ask again for the same key.",
+            "`TRADING_KEY_NOT_FOUND` for the key the card named means it is not signed yet: place nothing and remind the user to sign the card already shown.",
+            "call `RequestTradingKey` again only after that card's key expired, or when the user asks for a different plan",
+            "remind the user to sign the card already shown, and call `RequestTradingKey` again only after that card's key expired",
             "place sells first, then buys",
             "Pass `--account-id <TradingAccount ID>` from",
             "Always `describe` first and save `key.id`",

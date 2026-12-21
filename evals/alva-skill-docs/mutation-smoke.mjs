@@ -1759,6 +1759,22 @@ const MUTATIONS = [
     expectFailedCases: ["target.trading-keys"],
   },
   {
+    id: "trading-keys-unsigned-card-requested-again",
+    file: "references/api/trading.md",
+    remove:
+      "place nothing and remind the user to sign the card already\n   shown. `RequestTradingKey` makes a new key on every call, so a second\n   call shows a second card, and two signed cards would be two keys (twice\n   the cash and holdings): call `RequestTradingKey` again only after that\n   card's key expired, or when the user asks for a different plan.",
+    replacement: "place nothing and call `RequestTradingKey` again to show the card.",
+    expectFailedCases: ["target.trading-keys"],
+  },
+  {
+    id: "trading-keys-refusal-requests-unsigned-card-again",
+    file: "references/api/trading.md",
+    remove:
+      "remind the user to sign the card already shown, and call `RequestTradingKey` again only after that card's key expired.",
+    replacement: "ask again for the same key (`RequestTradingKey`).",
+    expectFailedCases: ["target.trading-keys"],
+  },
+  {
     id: "trading-keys-conversation-typed-confirmation",
     file: "references/api/trading.md",
     remove:

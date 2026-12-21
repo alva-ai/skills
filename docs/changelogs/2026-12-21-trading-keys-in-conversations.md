@@ -52,8 +52,12 @@ prompt and the CLI help.
        the turn.
     4. The user's next message resumes the flow.
        `describe --key-id <the card's key_id>` must show the key before any
-       preview or place. `TRADING_KEY_NOT_FOUND` means the key is not signed
-       yet.
+       preview or place. `TRADING_KEY_NOT_FOUND` for the key the card named
+       means it is not signed yet: place nothing and remind the user to sign
+       the card already shown. `RequestTradingKey` makes a new key on every
+       call, so it is called again only after that card's key expired (or
+       for a different plan); otherwise two signed cards would be two keys
+       (the rule of alva-ai/sandbox-agent-ts#526).
   - The passkey signature is the only confirmation. Never claim an order
     before `orders get` shows it.
   - Empty key lists, the `TRADING_KEY_NOT_FOUND` and `TRADING_NOT_ALLOWED`
@@ -67,8 +71,11 @@ prompt and the CLI help.
   - `target.trading-keys` now covers the conversation rules.
   - The mutation `trading-keys-allowed-in-chat` became
     `trading-keys-allowed-in-group-chat`.
-  - Two new mutations: a conversation that skips `describe` before placing,
-    and a typed confirmation instead of the passkey.
+  - New mutations: a conversation that skips `describe` before placing, a
+    typed confirmation instead of the passkey, and two that request an
+    unsigned, unexpired card again (in the flow and in the refusal table).
+    The case also excludes "ask again for the same key" anywhere in the
+    skill.
   - `SKILL.md` stays at 240 lines, the size limit.
 
 ## 3. Verification
@@ -76,7 +83,7 @@ prompt and the CLI help.
 | Command | Result |
 | --- | --- |
 | `node evals/alva-skill-docs/skill-doc-eval.mjs --skill-dir skills/alva` | 159/159 cases; 1378/1378 checks |
-| `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva` | 258/258 mutations failed as expected, including the three trading-key mutations above |
+| `node evals/alva-skill-docs/mutation-smoke.mjs --skill-dir skills/alva` | 260/260 mutations failed as expected, including the five trading-key mutations above |
 | `node --test` on `durable-agent`, `recipe-scripts` and `option-examples` | 29/29 tests |
 
 ## 4. Release
