@@ -614,12 +614,12 @@ default rules below, and Alva then also reads the published body for sizing
 
 - Sizing the author states, in the conversation or in the body being
   published, is sizing: settle the exact share of every long and short with
-  them and publish explicit weights, unless an order waits (next rule). Add
-  `"weight"`, a fraction of the whole Thesis with at most four decimals (0.4 is
-  40%; a third is 0.3333), to every bullish or bearish entry of
-  `--entity-stances`, never to only some; the rest is cash and the total is at
-  most 1. “加仓到 80%” is 0.8; “再加 20%” adds 0.2 to the current share; “减半”
-  halves it. When a change would pass 100%, say so
+  them and, unless an order waits (next rule),
+  publish explicit weights. Add `"weight"`, a fraction of the whole
+  Thesis with at most four decimals (0.4 is 40%; a third is 0.3333), to every
+  bullish or bearish entry of `--entity-stances`, never to only some; the rest
+  is cash and the total is at most 1. “加仓到 80%” is 0.8; “再加 20%” adds 0.2
+  to the current share; “减半” halves it. When a change would pass 100%, say so
   and ask which ticker gives up share. An amount without a number (“加点”,
   “小仓位”) needs one: ask for the share. A ticker already at 100% cannot take
   more: say so. Share counts and money amounts are not shares: ask for the
@@ -628,17 +628,19 @@ default rules below, and Alva then also reads the published body for sizing
   or an event (“跌到 285 买入 50%”, or “GOOG 285 立即购买” while it trades at
   another price), holds nothing until then. Publish with no `"weight"` on any
   ticker: a weight buys at publication. Alva reads the shares from the body
-  instead, so it must state the plan with any size the author gave and, when
-  the Update adds a ticker or changes a share, the resulting share of every
-  other long and short (“NVDA 40%”, not “减半”); propose the wording when it
-  does not. Preview the ticker at 0% with its plan: “仓位：GOOG 看多 0%（到 285
+  instead, so the body must state the plan with any size the author gave and,
+  when the Update adds a ticker or changes a share, the resulting share of every
+  other long and short (“NVDA 40%”, not “减半”); propose the wording when the
+  body does not. Preview the ticker at 0% with its plan: “仓位：GOOG 看多 0%（到 285
   再买 50%），现金 100%” / "Positions: GOOG Bullish 0% (buys 50% at 285), cash
   100%". When `returnPreview` gives it no direction, say “这个标的现在没有方向，
   暂不计入收益。” / "This ticker has no direction yet, so it doesn't count in the
   return."; if `research` is also true, say the order will not run in a
-  [research Thesis](#research-theses). Once the author says it was bought, it no
-  longer waits: publish an Update with explicit weights and the plan's size,
-  asking for the share only when the plan had none.
+  [research Thesis](#research-theses). Once the author says it was bought, it
+  holds the plan's size; ask for the share only when the plan had none. Publish
+  that Update with explicit weights only when no other order waits. While one
+  does, still send no weight and state both in the body: “已持有 GOOG 50%；NVDA
+  跌到 150 再买 50%” previews as GOOG 50%, NVDA 0%, cash 50%.
 - No order waits, and neither the author nor the body says anything about size:
   publish without weights and do not suggest sizing. A new Thesis shares
   equally, fully invested. An Update keeps the current shares when its tickers and directions
@@ -748,8 +750,8 @@ changes without an explicit publish instruction, show the new preview and wait
 for confirmation. When a publish reply to an earlier full Create or Update
 publication preview also specifies exact, unambiguous changes from this closed
 list—a listed ticker's direction, removing a listed ticker, visibility, Signal
-filters on Create, explicit valid position weights (not while an order waits),
-or a verbatim wording swap/deletion supplied word for word by the author—apply them and publish
+filters on Create, explicit valid position weights, or a verbatim wording
+swap/deletion supplied word for word by the author—apply them and publish
 directly without a second preview, then state the applied change in one short
 phrase in the published reply (noting no return if clearing the last direction
 on a new Thesis makes it a research Thesis; onboarding turns still keep their
@@ -764,7 +766,8 @@ return state (for example, setting a direction on a research Thesis whose
 return is off), opens or reverses a long or short on an Update or Remix
 without explicit weights from the author (even for a single ticker, including
 one listed with no direction: shares reset to equal and fully invested, so any
-cash would be invested), otherwise
+cash would be invested), changes a share while an
+[order waits](#positions), otherwise
 implicitly changes other tickers' positions without explicit
 weights from the author, or introduces a new conflict or
 error (such as a body stating the explicit opposite direction, weights over
