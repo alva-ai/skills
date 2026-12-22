@@ -863,7 +863,7 @@ const MUTATIONS = [
   {
     id: "thesis-start-topic-omits-stance-buttons",
     file: "references/thesis.md",
-    remove: "Then call `PresentActions` with exactly two localized `send_prompt`",
+    remove: "Offer the two cases with `PresentActions` as exactly two localized `send_prompt`",
     replacement: "Ask for a typed reply instead of presenting",
     expectFailedCases: ["target.thesis-start"],
   },
