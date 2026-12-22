@@ -273,13 +273,49 @@ Subcommands: `alva trading keys {list,describe}` and `alva trading keys orders {
      in protojson spelling like `SIDE_BUY`; only `order` and `request` use
      protojson spelling), `label` (null, or the label its placer gave it:
      `altra:...` marks an [altra2 strategy's order](#altra2-strategies-on-a-trading-key)).
-   - `status` is `SUBMITTING`, `OPEN`, `PARTIALLY_FILLED`, `FILLED`,
-     `CANCELED`, `REJECTED`, `EXPIRED`, or `UNKNOWN`. Treat any unrecognized
+   - `status` is `SUBMITTING`, `AWAITING_APPROVAL` (an
+     [IBKR order](#ibkr-orders-the-user-approves) the user has not submitted
+     yet), `OPEN`, `PARTIALLY_FILLED`, `FILLED`, `CANCELED`, `REJECTED`,
+     `EXPIRED`, or `UNKNOWN`. Treat any unrecognized
      status as **not final** and read the order again later.
    - `orders cancel` takes its own `--idempotency-key` and requires `--key-id`;
      cancelling twice never takes effect twice. If a cancel is refused or
      unclear, read the order with `orders get` (it may still be open or already
      filled). **Never place a new order to replace a failed cancel.**
+
+### IBKR orders the user approves
+
+On an IBKR account, `orders place` sends no order to the market: it **drafts**
+one, and the user submits it in IBKR. The typed order is `ibkrStock` (US
+stocks); build it from `describe` like any other.
+
+- **After placing**, `status` is `AWAITING_APPROVAL` and the draft holds its
+  reserve. Tell the user the order (side, quantity, ticker, limit price) and
+  that nothing trades until they open
+  [IBKR's order instructions](https://ndcdyn.interactivebrokers.com/sso/resolver?action=ACCT-MGMT-MAIN#/orders/instructions),
+  then Review & Submit it **without changing its terms**: an order submitted
+  with other terms is the user's own, the draft ends `CANCELED`, and the key
+  does not track it. Then end the turn; do not wait or poll: Alva notifies the
+  user when the order fills, is rejected or is canceled. Never say the order
+  is placed at the market or filled.
+- **When the user says they approved it**, read `orders get` once. Alva checks
+  a draft about once a minute, so `AWAITING_APPROVAL` right after approval is
+  normal: say so and offer to check again. After approval, `status` follows
+  the IBKR order.
+- **Sells and buys** of one plan are all drafts: draft them in order, and say
+  that a buy that needs a sale's proceeds must wait until that sale fills.
+- **One draft of the same terms at a time.** Read the open orders before
+  drafting: two identical drafts cannot be told apart once submitted, and both
+  end `UNKNOWN` with their reserve held.
+- **To cancel**: `orders cancel` withdraws a draft still `AWAITING_APPROVAL`.
+  Once the user has submitted it, only the user can cancel it, in IBKR.
+- **Read `error`** when an order ends: not enough cash (the user must add
+  funds or ask for a smaller order; `preview` also refuses a buy the account
+  cannot pay for), or the draft left IBKR (deleted, expired, or submitted with
+  other terms). Tell the user; place a new draft only when they ask.
+- **Not for automations.** A scheduled task's key cannot hold an IBKR account.
+- Do not fall back to `alva broker`, `alva trading execute` or an `ibkr_mcp`
+  account for an account `alva trading keys describe` lists.
 
 ### Refusals (`error.reason`)
 
