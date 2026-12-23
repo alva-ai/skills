@@ -524,25 +524,32 @@ dataGraph.registerRawData({
   fields: [num("sumOpenInterestValue")],
   fn: (fromExclusive, toInclusive) => {
     // Altra passes milliseconds; Arrays takes Unix seconds, both ends inclusive.
-    const start = Math.floor(fromExclusive / 1000) + 1;
+    // The data starts in 2020. One call returns at most 1000 daily rows, so split.
+    const start = Math.max(Math.floor(fromExclusive / 1000) + 1, 1577836800);
     const end = Math.floor(toInclusive / 1000);
-    const resp = http.syncFetch(
-      `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&time_type=OBSERVED_AT&start_time=${start}&end_time=${end}&interval=1d&limit=1000`,
-      { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
-    );
-    const result = JSON.parse(resp.text());
-
-    if (!result.success) {
-      throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+    const step = 900 * 86400;
+    const rows = [];
+    for (let from = start; from <= end; from += step) {
+      const to = Math.min(from + step - 1, end);
+      const resp = http.syncFetch(
+        `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&time_type=OBSERVED_AT&start_time=${from}&end_time=${to}&interval=1d&limit=1000`,
+        { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
+      );
+      const result = JSON.parse(resp.text());
+      if (!result.success) {
+        throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+      }
+      if (result.data.length >= 1000) throw new Error("Row limit reached: use a smaller step");
+      rows.push(...result.data);
     }
-    if (result.data.length === 1000) throw new Error("Window over the row limit: split it");
 
     return {
-      // Arrays returns newest first; Altra needs oldest first.
-      data: result.data.reverse().map((d) => ({
-        date: d.observed_at * 1000, // MUST use the observation time for PIT safety
-        sumOpenInterestValue: d.sum_open_interest_value,
-      })),
+      data: rows
+        .map((d) => ({
+          date: d.observed_at * 1000, // MUST use the observation time for PIT safety
+          sumOpenInterestValue: d.sum_open_interest_value,
+        }))
+        .sort((a, b) => a.date - b.date), // Altra needs oldest first
     };
   },
 });
@@ -553,7 +560,9 @@ milliseconds: `observed_at * 1000` for an Arrays HTTP response. This is the
 only PIT-safe timestamp -- it represents when the data became available, not
 when the event occurred. When `fn` calls an Arrays endpoint, first follow
 [Data For A Backtest](data-skills.md#data-for-a-backtest) for whether it can be
-used and which time parameters to pass.
+used and which time parameters to pass. For a response without `observed_at`, or
+content usable later than it, follow the `availableAt` rules in
+[External Events](altra-trading.md#external-events).
 
 ---
 

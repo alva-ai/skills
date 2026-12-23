@@ -310,7 +310,8 @@ events: [
     the content out of a run where the time of day matters.
   - The endpoint returns the version known at the cutoff, or the response has no observation
     time (a price-target consensus): fetch with the cutoff at a decision time and use that
-    cutoff. Revisions stored as separate rows keep their own `observed_at`.
+    cutoff. Revisions stored as separate rows keep their own `observed_at`. So does a snapshot
+    whose `observed_at` is its fetch time: deliver it once, not at every cutoff that returns it.
   - Old values are overwritten: a corrected value keeps the original `observed_at`, and no
     cutoff shows the earlier one. State that limit in the result.
   - `observed_at_source` is `inferred` or `published`: the time is an estimate. Say so in the

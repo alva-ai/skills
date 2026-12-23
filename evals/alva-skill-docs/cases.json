@@ -2673,7 +2673,7 @@
           "includes": [
             "first follow [Data For A Backtest](data-skills.md#data-for-a-backtest)",
             "date: d.observed_at * 1000",
-            "time_type=OBSERVED_AT&start_time=${start}&end_time=${end}"
+            "time_type=OBSERVED_AT&start_time=${from}&end_time=${to}"
           ]
         },
         {
