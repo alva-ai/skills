@@ -496,6 +496,34 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-conversation-flow"],
   },
   {
+    id: "thesis-create-skips-guide",
+    file: "references/thesis.md",
+    remove: "read and apply the [Signal Agent guide](#signal-agent-guide)",
+    replacement: "return the card immediately",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
+    id: "thesis-preview-skips-guide",
+    file: "references/thesis.md",
+    remove: "check the [Signal Agent guide](#signal-agent-guide) before replying",
+    replacement: "always end at the card",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
+    id: "thesis-guide-unverified-memory",
+    file: "references/thesis.md",
+    remove: "verify it before offering actions",
+    replacement: "offer actions without checking the write",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
+    id: "thesis-guide-silent-profile-writes",
+    file: "references/memory.md",
+    remove: "may silently write only",
+    replacement: "may silently write preferences and",
+    expectFailedCases: ["target.thesis-signal-guide"],
+  },
+  {
     id: "thesis-preview-repeats-a-shown-body",
     file: "references/thesis.md",
     remove: "is referenced instead, never shown\n  again:",
@@ -940,7 +968,7 @@ const MUTATIONS = [
   {
     id: "thesis-created-preview-recaps-settings",
     file: "references/thesis.md",
-    remove: "do not restate the visibility, positions, Signals or other settings, and\noffer no link action.",
+    remove: "do not restate the visibility, positions, Signals or other settings, and\n  offer no link action.",
     replacement: "restate the visibility, positions and Signals, and offer the Thesis link.",
     expectFailedCases: ["target.thesis-create-preview-card", "target.thesis-onboarding-first-thesis"],
   },
