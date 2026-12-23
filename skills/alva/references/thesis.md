@@ -492,7 +492,9 @@ Leave out an asset the body names only as an example, a comparison, a
 customer, supplier or competitor, or in passing. In "I'm bullish on $TSM.
 Whether Nvidia or AMD wins, TSMC makes the chips", the only asset is TSM.
 When an Update's body still names an asset the Thesis already has, keep it
-unless the author drops it. Do not list what you left out or ask about it.
+unless the author drops it. Leave out one the new body no longer names, unless
+the author asks to keep it or the Update sells all of it. Do not list what you
+left out or ask about it.
 
 Pass each target's ticker to `--tickers` in the
 directions call below: the catalog looks it up without a model. Read

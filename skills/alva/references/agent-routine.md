@@ -82,7 +82,8 @@ must not contain them.
   under the body, which is never published.
 - Assets and directions: `alva thesis asset-candidates --text '<exact body>' --tickers '<ticker,ticker>' --no-discovery`
   with the tickers the view takes a side on or is about, not ones it names only
-  as an example, a comparison or in passing. Read `tickerMatches` first: an entry that
+  as an example, a comparison, a customer, supplier or competitor, or in
+  passing. Read `tickerMatches` first: an entry that
   is not `RESOLVED` → ask which asset, or leave it out. For a chosen
   `AMBIGUOUS` asset, call again with the other tickers still in `--tickers`
   and its ID in `--entity-ids`, so no asset drops out of the selection;
