@@ -516,37 +516,53 @@ interest, on-chain metrics, sentiment).
 const http = require("net/http");
 const secret = require("secret-manager");
 const ARRAYS_JWT = secret.loadPlaintext("ARRAYS_JWT");
-const ARRAYS_BASE = "https://data-tools.prd.space.id";
+const ARRAYS_BASE = "https://data-tools.prd.arrays.org";
 
 dataGraph.registerRawData({
   name: "btc_open_interest",
   description: "BTC perpetual futures open interest",
-  fields: [num("sumOpenInterest"), num("sumOpenInterestValue")],
+  fields: [num("sumOpenInterestValue")],
   fn: (fromExclusive, toInclusive) => {
-    const resp = http.syncFetch(
-      `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&start_time=${fromExclusive}&end_time=${toInclusive}&interval=1d`,
-      { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
-    );
-    const result = JSON.parse(resp.text());
-
-    if (!result.success) {
-      throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+    // Altra passes milliseconds; Arrays takes Unix seconds, both ends inclusive.
+    // The data starts in 2020. One call returns at most 1000 daily rows, so split.
+    const start = Math.max(Math.floor(fromExclusive / 1000) + 1, 1577836800);
+    const end = Math.floor(toInclusive / 1000);
+    const step = 900 * 86400;
+    const rows = [];
+    for (let from = start; from <= end; from += step) {
+      const to = Math.min(from + step - 1, end);
+      const resp = http.syncFetch(
+        `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&time_type=OBSERVED_AT&start_time=${from}&end_time=${to}&interval=1d&limit=1000`,
+        { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
+      );
+      const result = JSON.parse(resp.text());
+      if (!result.success) {
+        throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+      }
+      if (result.data.length >= 1000) throw new Error("Row limit reached: use a smaller step");
+      rows.push(...result.data);
     }
 
     return {
-      data: result.data.map((d) => ({
-        date: d.observedAt, // MUST use observedAt for PIT safety
-        sumOpenInterest: d.sum_open_interest,
-        sumOpenInterestValue: d.sum_open_interest_value,
-      })),
+      data: rows
+        .map((d) => ({
+          date: d.observed_at * 1000, // MUST use the observation time for PIT safety
+          sumOpenInterestValue: d.sum_open_interest_value,
+        }))
+        .sort((a, b) => a.date - b.date), // Altra needs oldest first
     };
   },
 });
 ```
 
-**Raw data PIT rule**: Always use `observedAt` as the `date` field. This is the
+**Raw data PIT rule**: Always use the observation time as the `date` field, in
+milliseconds: `observed_at * 1000` for an Arrays HTTP response. This is the
 only PIT-safe timestamp -- it represents when the data became available, not
-when the event occurred.
+when the event occurred. When `fn` calls an Arrays endpoint, first follow
+[Data For A Backtest](data-skills.md#data-for-a-backtest) for whether it can be
+used and which time parameters to pass. For a response without `observed_at`, or
+content usable later than it, follow the `availableAt` rules in
+[External Events](altra-trading.md#external-events).
 
 ---
 
@@ -803,7 +819,7 @@ return bars.map((bar, i) => ({
 }));
 ```
 
-**Raw data**: Use `observedAt` (when data became available), not `eventTime` or
+**Raw data**: Use the observation time (`observed_at`, when data became available), not `eventTime` or
 calculated timestamps.
 
 ---

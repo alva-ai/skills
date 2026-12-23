@@ -300,7 +300,22 @@ events: [
 ```
 
 - `availableAt` is when the information could be known: the engine schedules by it. Use the
-  provider's publication/observation time, never the event time or a crawl/backfill time.
+  provider's publication/observation time, or the time another Automation produced its signal.
+  Never use the event time or the time your own script fetched or backfilled the row.
+- **Arrays data:** first read the endpoint's **Backtest** line
+  ([Data For A Backtest](data-skills.md#data-for-a-backtest)). `availableAt` is the row's
+  `observed_at`, when Arrays first had it, in Unix seconds (multiply by 1000), except:
+  - The line says the content was usable later (parsed or fetched after `observed_at`): add
+    the delay it gives. When it gives none (SEC earnings releases), do not guess one: leave
+    the content out of a run where the time of day matters.
+  - The endpoint returns the version known at the cutoff, or the response has no observation
+    time (a price-target consensus): fetch with the cutoff at a decision time and use that
+    cutoff. Revisions stored as separate rows keep their own `observed_at`. So does a snapshot
+    whose `observed_at` is its fetch time: deliver it once, not at every cutoff that returns it.
+  - Old values are overwritten: a corrected value keeps the original `observed_at`, and no
+    cutoff shows the earlier one. State that limit in the result.
+  - `observed_at_source` is `inferred` or `published`: the time is an estimate. Say so in the
+    result.
 - `(source, id)` identifies an event; a higher `revision` supersedes earlier ones. `payload` is
   JSON (`null` when empty).
 - Events at or before the run start are not delivered (`records.lateEvents`).
@@ -546,9 +561,9 @@ const params = {
   or no snapshot was recorded in the 15 minutes before `as_of` (or now). Repeat with only
   `symbol` and the same `as_of` to tell them apart; an older snapshot is never substituted.
 - Other endpoints: `/api/v1/crypto/options/contracts` (the list, `status` `active` | `expired`
-  | `all`), `/quotes` (one contract's history: `trading_pair`, `start_time`, `end_time`,
-  `interval` `5min` | `1h` | `1d`), `/delivery-prices` (settlement prices in USD; `start_time`
-  and `end_time` required).
+  | `all`; current state only, so never pick a backtest's contract from it), `/quotes` (one
+  contract's history: `trading_pair`, `start_time`, `end_time`, `interval` `5min` | `1h` |
+  `1d`), `/delivery-prices` (settlement prices in USD; `start_time` and `end_time` required).
 
 **Run it.** A run that names an option anywhere (also only as an input or a trigger) needs an
 option data source, and a run with an option in `universe` needs a USD account; without them
@@ -788,6 +803,8 @@ Report with every result:
 
 - Coverage and `gaps`, survivorship (no delisted history), corporate actions (prices are
   split-adjusted without dividends), and which conclusions they affect.
+- Each Arrays endpoint used whose **Backtest** line says `with limits` or `partial`, the limit
+  that applies, and the first usable cutoff when it shortened the range.
 - Out-of-sample or walk-forward results, and the number of parameter trials and how the winner
   was chosen.
 - Benchmark, return, volatility, maximum drawdown, trade count, turnover, fees and slippage.
