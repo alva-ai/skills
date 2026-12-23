@@ -558,11 +558,9 @@ dataGraph.registerRawData({
 **Raw data PIT rule**: Always use the observation time as the `date` field, in
 milliseconds: `observed_at * 1000` for an Arrays HTTP response. This is the
 only PIT-safe timestamp -- it represents when the data became available, not
-when the event occurred. When `fn` calls an Arrays endpoint, first follow
-[Data For A Backtest](data-skills.md#data-for-a-backtest) for whether it can be
-used and which time parameters to pass. For a response without `observed_at`, or
-content usable later than it, follow the `availableAt` rules in
-[External Events](altra-trading.md#external-events).
+when the event occurred. When `fn` calls an Arrays endpoint, follow
+[Data For A Backtest](data-skills.md#data-for-a-backtest) and the `availableAt`
+exceptions in [External Events](altra-trading.md#external-events).
 
 ---
 
@@ -1062,4 +1060,4 @@ runTests({
 - Feature output uses `bar.endTime` (NOT `bar.date`)
 - Indicator computed from `closes[i]` is available at bar CLOSE, not bar START
 - Strategy triggers fire when bar CLOSES
-- Raw data uses `observedAt` as date field
+- Raw data uses the observation time (`observed_at`) as date field
