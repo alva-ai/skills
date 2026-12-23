@@ -1,0 +1,27 @@
+# docs(alva): check an Arrays endpoint's Backtest line before a backtest uses it
+
+Related: alva-ai/arrays-skills#31 (in the live docs since v1.1.27), alva-ai/arrays-core#311.
+
+## Problem
+
+Every checked Arrays endpoint document now starts with a **Backtest** line: whether the
+endpoint can be used in a backtest, which time parameters to pass and from which date. An agent
+using a common recipe never saw it, because recipes skip the endpoint document. The Altra
+guide also told agents not to use a crawl time for `availableAt`, which could be read as ruling
+out `observed_at`, the first time Arrays had the row.
+
+## Change
+
+- `data-skills.md`: new section "Data For A Backtest". A backtest reads the endpoint document
+  first, recipes included, and follows its Backtest line. Names the recipes that need care.
+- `altra-trading.md`: `availableAt` is `observed_at` for Arrays data; the option contract list
+  is current state only; results name the limited endpoints they used.
+- `request-routing.md`: the backtest gate links to the new section.
+
+The endpoint list stays in the Arrays documents, so a status change needs no skill change.
+
+## Verification
+
+Doc evals (new case `target.backtest-data`), mutation smoke and the three example test files
+pass. `alva data-skills endpoint` returned the Backtest line from production for `stocks-kline`,
+`earnings-calendar` and `company-detail`. No agent run was made.

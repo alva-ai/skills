@@ -299,8 +299,13 @@ events: [
 // trigger: { kind: "event", source: "earnings" }; in decide: ctx.events
 ```
 
-- `availableAt` is when the information could be known: the engine schedules by it. Use the
-  provider's publication/observation time, never the event time or a crawl/backfill time.
+- `availableAt` is when the information could be known: the engine schedules by it. For Arrays
+  data use the row's `observed_at` (Unix seconds, so multiply by 1000), the first time Arrays
+  had the row; if the endpoint returns none, use the field its document names instead. For
+  other sources use the provider's publication time. Never use the event time or the time your
+  own script fetched or backfilled the row.
+- Before using an Arrays endpoint here, read its **Backtest** line:
+  [Data For A Backtest](data-skills.md#data-for-a-backtest).
 - `(source, id)` identifies an event; a higher `revision` supersedes earlier ones. `payload` is
   JSON (`null` when empty).
 - Events at or before the run start are not delivered (`records.lateEvents`).
@@ -546,7 +551,7 @@ const params = {
   or no snapshot was recorded in the 15 minutes before `as_of` (or now). Repeat with only
   `symbol` and the same `as_of` to tell them apart; an older snapshot is never substituted.
 - Other endpoints: `/api/v1/crypto/options/contracts` (the list, `status` `active` | `expired`
-  | `all`), `/quotes` (one contract's history: `trading_pair`, `start_time`, `end_time`,
+  | `all`; current state only, so never pick a backtest's contract from it), `/quotes` (one contract's history: `trading_pair`, `start_time`, `end_time`,
   `interval` `5min` | `1h` | `1d`), `/delivery-prices` (settlement prices in USD; `start_time`
   and `end_time` required).
 
@@ -788,6 +793,8 @@ Report with every result:
 
 - Coverage and `gaps`, survivorship (no delisted history), corporate actions (prices are
   split-adjusted without dividends), and which conclusions they affect.
+- Each Arrays endpoint used whose **Backtest** line says `with limits` or `partial`, the limit
+  that applies, and the first usable cutoff when it shortened the range.
 - Out-of-sample or walk-forward results, and the number of parameter trials and how the winner
   was chosen.
 - Benchmark, return, volatility, maximum drawdown, trade count, turnover, fees and slippage.

@@ -10,7 +10,8 @@ Take the first route that covers the need:
 
 1. **Recipe.** Find the need in the index below and call that recipe; no
    catalog, endpoint or runtime-document read is needed for those
-   self-contained read-only calls.
+   self-contained read-only calls. Exception: [data for a
+   backtest](#data-for-a-backtest).
 2. **Endpoint discovery.** For any other Arrays data, call [endpoint
    discovery](#endpoint-discovery) first. Do not guess a skill id or endpoint
    file from memory, and do not start from `alva data-skills list`.
@@ -182,13 +183,49 @@ alva run --code '(async () => {
   runtime modules. The script sends `ARRAYS_JWT` only to
   `data-tools.prd.arrays.org`; never reuse it for another host.
 
+## Data For A Backtest
+
+A backtest or event study may use only what was known at each past decision
+time. Before calling an Arrays endpoint for one, recipes included, read the
+endpoint's current document and follow the **Backtest** line at its top. For a
+recipe, the skill and file are on its Contract line:
+`alva data-skills endpoint <skill> <file>`.
+
+- The line says whether the endpoint can be used (`yes`, `with limits`,
+  `partial` or `no`), which time parameters to pass, the first usable cutoff
+  and the limits. The skill's shared rules define the four values.
+- Pass the time parameters the line names, usually `time_type=OBSERVED_AT` with
+  `end_time` at the decision time. The default `time_type` is often the bar or
+  event date and does not limit rows to what was known. `recent_days` counts
+  from now, so set explicit times.
+- One fetch for the whole range shows each row as known at the end of the range.
+  When a row can be revised in between, fetch at each decision time instead.
+- With `no`, or no Backtest line, do not use the endpoint as past data. With
+  `with limits` or `partial`, use only the fields, symbols and dates the line
+  allows.
+- Do not start before the first usable cutoff. It was measured on one symbol;
+  check the first available data for yours.
+- A 400, a 500 or a timeout means unavailable, not "no data". Never fill the
+  gap with current data.
+
+Recipes that need the most care:
+
+- Company profile (2), X post by URL (10) and the real-time quotes in 12 return
+  only the current state: not for a backtest.
+- Stock metrics (8): only indicators that splits do not change, such as
+  `RSI_14`. P/E, market cap and moving averages can show recalculated values at
+  past dates.
+- Earnings dates (13): for the calendar as it stood at a past time, pass `as_of`
+  with `time_type=EVENT_DATE`, from 2026-04-01.
+
 ## Common recipes
 
 Contracts checked 2026-10-21; recipes 7–10 on 2026-10-29; recipe 1's
 parameters and recipes 11–14 on 2026-12-02. Use these for read-only retrieval;
 return the result from the async function. New transformations, feeds and
 persistent scripts still use the runtime and relevant pitfalls documentation,
-but may rely on a recipe's stated contract without re-reading the endpoint. On
+but may rely on a recipe's stated contract without re-reading the endpoint,
+except for [data for a backtest](#data-for-a-backtest). On
 a contract error or unexpected response, refresh the named endpoint or SDK doc
 before adapting; an empty result is not proof of absence. Preserve the fallback
 rules below.
