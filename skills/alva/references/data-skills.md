@@ -187,30 +187,38 @@ alva run --code '(async () => {
 
 A backtest or event study may use only what was known at each past decision
 time. Before calling an Arrays endpoint for one, recipes included, read the
-endpoint's current document and follow the **Backtest** line at its top. For a
-recipe, the skill and file are on its Contract line:
+endpoint's current document and follow its **Backtest** line:
 `alva data-skills endpoint <skill> <file>`.
 
+- Use the document and the line of the exact path you call. A recipe's Contract
+  line names its main endpoint only: non-US bars in recipe 1 have their own
+  document, `stocks-non-us-kline`. A document covering two paths can have two
+  lines with different answers.
 - The line says whether the endpoint can be used (`yes`, `with limits`,
   `partial` or `no`), which time parameters to pass, the first usable cutoff
   and the limits. The skill's shared rules define the four values.
 - Pass the time parameters the line names, usually `time_type=OBSERVED_AT` with
-  `end_time` at the decision time. The default `time_type` is often the bar or
-  event date and does not limit rows to what was known. `recent_days` counts
-  from now, so set explicit times.
+  `end_time` at the decision time, together with the parameters the endpoint
+  requires; some need `start_time` as well. The default `time_type` is often
+  the bar or event date and does not limit rows to what was known.
+  `recent_days` counts from now, so set explicit times.
 - One fetch for the whole range shows each row as known at the end of the range.
-  When a row can be revised in between, fetch at each decision time instead.
+  Where the document says earlier versions are kept, fetch at each decision time
+  instead, unless every revision is its own row. Where old values are
+  overwritten, no cutoff brings them back: state that limit with the result.
 - With `no`, or no Backtest line, do not use the endpoint as past data. With
   `with limits` or `partial`, use only the fields, symbols and dates the line
   allows.
-- Do not start before the first usable cutoff. It was measured on one symbol;
-  check the first available data for yours.
-- A 400, a 500 or a timeout means unavailable, not "no data". Never fill the
-  gap with current data.
+- Do not start before the first usable cutoff. It is usually measured on one
+  symbol, so check the first available data for yours. When the line gives no
+  start, check that the data covers your range.
+- Correct a 400 and retry a timeout as in [Calling Arrays](#calling-arrays). A
+  cutoff that still fails is unavailable, not "no data". Never fill the gap with
+  current data.
 
 Recipes that need the most care:
 
-- Company profile (2), X post by URL (10) and the real-time quotes in 12 return
+- Company profile (2), X post by URL (10) and the real-time quotes (12) return
   only the current state: not for a backtest.
 - Stock metrics (8): only indicators that splits do not change, such as
   `RSI_14`. P/E, market cap and moving averages can show recalculated values at

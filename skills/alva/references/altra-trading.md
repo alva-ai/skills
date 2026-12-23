@@ -299,13 +299,18 @@ events: [
 // trigger: { kind: "event", source: "earnings" }; in decide: ctx.events
 ```
 
-- `availableAt` is when the information could be known: the engine schedules by it. For Arrays
-  data use the row's `observed_at` (Unix seconds, so multiply by 1000), the first time Arrays
-  had the row; if the endpoint returns none, use the field its document names instead. For
-  other sources use the provider's publication time. Never use the event time or the time your
-  own script fetched or backfilled the row.
-- Before using an Arrays endpoint here, read its **Backtest** line:
-  [Data For A Backtest](data-skills.md#data-for-a-backtest).
+- `availableAt` is when the information could be known: the engine schedules by it. Use the
+  provider's publication/observation time, or the time another Automation produced its signal.
+  Never use the event time or the time your own script fetched or backfilled the row.
+- **Arrays data:** first read the endpoint's **Backtest** line
+  ([Data For A Backtest](data-skills.md#data-for-a-backtest)). `availableAt` is the row's
+  `observed_at`, when Arrays first had it, in Unix seconds (multiply by 1000), except:
+  - The line says the content was usable later (parsed or fetched after `observed_at`): add
+    that delay.
+  - The row can be revised, or the response has no observation time (a price-target
+    consensus): fetch with the cutoff at a decision time and use that cutoff.
+  - `observed_at_source` is `inferred` or `published`: the time is an estimate. Say so in the
+    result.
 - `(source, id)` identifies an event; a higher `revision` supersedes earlier ones. `payload` is
   JSON (`null` when empty).
 - Events at or before the run start are not delivered (`records.lateEvents`).
@@ -551,9 +556,9 @@ const params = {
   or no snapshot was recorded in the 15 minutes before `as_of` (or now). Repeat with only
   `symbol` and the same `as_of` to tell them apart; an older snapshot is never substituted.
 - Other endpoints: `/api/v1/crypto/options/contracts` (the list, `status` `active` | `expired`
-  | `all`; current state only, so never pick a backtest's contract from it), `/quotes` (one contract's history: `trading_pair`, `start_time`, `end_time`,
-  `interval` `5min` | `1h` | `1d`), `/delivery-prices` (settlement prices in USD; `start_time`
-  and `end_time` required).
+  | `all`; current state only, so never pick a backtest's contract from it), `/quotes` (one
+  contract's history: `trading_pair`, `start_time`, `end_time`, `interval` `5min` | `1h` |
+  `1d`), `/delivery-prices` (settlement prices in USD; `start_time` and `end_time` required).
 
 **Run it.** A run that names an option anywhere (also only as an input or a trigger) needs an
 option data source, and a run with an option in `universe` needs a USD account; without them

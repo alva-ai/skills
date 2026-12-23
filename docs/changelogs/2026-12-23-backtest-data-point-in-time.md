@@ -14,8 +14,10 @@ out `observed_at`, the first time Arrays had the row.
 
 - `data-skills.md`: new section "Data For A Backtest". A backtest reads the endpoint document
   first, recipes included, and follows its Backtest line. Names the recipes that need care.
-- `altra-trading.md`: `availableAt` is `observed_at` for Arrays data; the option contract list
+- `altra-trading.md`: `availableAt` is `observed_at` for Arrays data, with three exceptions
+  (content usable later, revisable or untimed rows, estimated times); the option contract list
   is current state only; results name the limited endpoints they used.
+- `altra-v1-legacy.md`: raw data from Arrays follows the same section.
 - `request-routing.md`: the backtest gate links to the new section.
 
 The endpoint list stays in the Arrays documents, so a status change needs no skill change.

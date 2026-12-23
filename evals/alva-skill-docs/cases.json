@@ -2629,12 +2629,22 @@
           "file": "references/data-skills.md",
           "heading": "Data For A Backtest",
           "includes": [
-            "recipes included, read the endpoint's current document and follow the **Backtest** line",
+            "A backtest or event study may use only what was known",
+            "Before calling an Arrays endpoint for one, recipes included, read the endpoint's current document and follow its **Backtest** line",
+            "Use the document and the line of the exact path you call",
             "`time_type=OBSERVED_AT` with `end_time` at the decision time",
+            "Where old values are overwritten, no cutoff brings them back",
             "or no Backtest line, do not use the endpoint as past data",
             "Do not start before the first usable cutoff",
             "Never fill the gap with current data",
             "pass `as_of` with `time_type=EVENT_DATE`, from 2026-04-01"
+          ]
+        },
+        {
+          "file": "references/data-skills.md",
+          "heading": "Discovery Pipeline",
+          "includes": [
+            "self-contained read-only calls. Exception: [data for a backtest](#data-for-a-backtest)"
           ]
         },
         {
@@ -2647,9 +2657,17 @@
         {
           "file": "references/altra-trading.md",
           "includes": [
-            "For Arrays data use the row's `observed_at`",
+            "`availableAt` is the row's `observed_at`, when Arrays first had it",
+            "the time another Automation produced its signal",
+            "The line says the content was usable later",
             "never pick a backtest's contract from it",
             "whose **Backtest** line says `with limits` or `partial`"
+          ]
+        },
+        {
+          "file": "references/altra-v1-legacy.md",
+          "includes": [
+            "first follow [Data For A Backtest](data-skills.md#data-for-a-backtest)"
           ]
         },
         {

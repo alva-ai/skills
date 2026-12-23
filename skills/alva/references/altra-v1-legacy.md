@@ -546,7 +546,9 @@ dataGraph.registerRawData({
 
 **Raw data PIT rule**: Always use `observedAt` as the `date` field. This is the
 only PIT-safe timestamp -- it represents when the data became available, not
-when the event occurred.
+when the event occurred. When `fn` calls an Arrays endpoint, first follow
+[Data For A Backtest](data-skills.md#data-for-a-backtest) for whether it can be
+used and which time parameters to pass.
 
 ---
 
