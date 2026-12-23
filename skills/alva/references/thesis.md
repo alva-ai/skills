@@ -336,8 +336,8 @@ the message; when the message is about something else, answer that instead.
   (`alva thesis list --user '<their username>'`), read it, then draft the
   Update the message asks for, or ask how to update it. When the message
   matches none or several of them, ask which one.
-- A Remix of Thesis N, written by someone else: the message answers whether
-  to use it as is or make it their own thesis; follow [Remix](#remix).
+- A Remix of Thesis N: the message answers whether to use it as is or make it
+  their own thesis; follow [Remix](#remix).
 
 These reminders, and the market topic card reminder below, name the App's
 language: reply in it unless the user writes their own message in another
@@ -983,8 +983,8 @@ and RSS feeds in the GUI. Only source groups can be enabled here.
 
 ## Remix
 
-A Remix is the user's own new Thesis built from someone else's published
-view. It starts in one of two ways:
+A Remix is the user's own new Thesis built from a published one, someone
+else's or their own. It starts in one of two ways:
 
 - From the Remix button. Alva's Remix opening has already named the Remix,
   restated the Thesis and asked whether to use it as is or make it their own
@@ -1004,9 +1004,8 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    and tickers. From a quote,
    copy the version the user quoted: read it with
    `alva thesis version get --number 'N' --version 'V'` (the quote's
-   `author-version-id`). A Thesis of the user's own is not
-   remixed: offer an Update instead, as in
-   [Existing Thesis lifecycle](#existing-thesis-lifecycle).
+   `author-version-id`). A Thesis of the user's own is
+   remixed the same way, into a new Thesis; do not offer an Update instead.
 2. From a quote only, do what the opening does: name the Remix and restate
    its view in one sentence with its author and directions, then ask the
    question, for example “改写 alice 的观点：……（看空 QQQ）。原样用，还是按你的
@@ -1045,7 +1044,8 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
 The user is publishing their own view, so speak of it that way. Name the
 source by its author, “alice 的观点” / "alice's thesis", in every line
 including Notes, never “原文” / “原观点” / "the original text" or “版本” /
-"version", and say nothing about how a Remix works
+"version"; when the source is their own, say “你之前的观点” / "your earlier
+thesis". Say nothing about how a Remix works
 inside. Do not announce steps such as reading the source, following a flow or
 publishing: your first words are the preview or your question. The opening,
 the preview and the published Thesis card say enough. Each Remix
@@ -1057,8 +1057,7 @@ Publish with the `create` command in [Confirmation](#confirmation), adding
 
 The new Thesis shows that it was remixed from the source, and the source's
 author is told when it is public. A source that has since turned private or
-been deleted still publishes. With reason `THESIS_REMIX_OWN`, offer an
-Update of that Thesis instead. `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
+been deleted still publishes. `THESIS_REMIX_SOURCE_NOT_FOUND` means the value
 names no released Thesis, such as a number passed for the `id`: read the
 source again and retry once with its `id`; if it still fails, say so and
 offer to publish it as an ordinary Thesis, without `--remixed-from`, after a
