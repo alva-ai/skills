@@ -109,8 +109,8 @@ set `publishTime` (`[startTime, endTime)`) with the same start. Without
 best first: follow `nextPageToken` with the same request until it is empty,
 because an empty page can continue.
 
-A ranked read is one response. Worldline reads every match of the window,
-grades the `rankWindowSize` (1..500) whose best passage is closest to
+A ranked read is one response. Worldline grades the `rankWindowSize`
+(1..500) matches of the window whose best passage is closest to
 `rerankQuery`, and returns the useful ones, best first, each with a
 `grade.usefulProbability` at or above `minUsefulProbability` (0.5 when unset).
 It has no page token. Send the question as `rerankQuery` and as
@@ -118,12 +118,15 @@ It has no page token. Send the question as `rerankQuery` and as
 words), so that each grade sees the item's closest passage. A request with
 `rerankQuery` cannot have `entities` or `keywordQueries`. On a listing or an
 attribution read without `rankWindowSize`, `rerankQuery` keeps only the useful
-matches of each page. A ranked read reads its whole window, so keep the window
-to days, not weeks: a long window is slow. Run several questions as parallel
-reads and deduplicate by `item.name`. Prefer `createAsyncWorldlineClient()` for
-independent reads; the synchronous client blocks the script even inside
-`Promise.all`. The example's questions, window and result count are starting
-values to adapt, not limits on research depth.
+matches of each page. A longer window is slower, and a long one is ranked
+from a shortlist of its matches, so its answer is approximate and can miss
+some. Set the window to the period that the question needs: days for recent
+news, weeks or months for a trend or a debate. For what one person or
+publisher said over time, use an attribution read instead. Run several
+questions as parallel reads and deduplicate by `item.name`. Prefer
+`createAsyncWorldlineClient()` for independent reads; the synchronous client
+blocks the script even inside `Promise.all`. The example's questions, window
+and result count are starting values to adapt, not limits on research depth.
 
 Run with `alva run --code` (or an existing script):
 
