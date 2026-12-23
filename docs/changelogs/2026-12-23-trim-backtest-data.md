@@ -14,6 +14,5 @@ agent to the endpoint document only, while the shared rules are in the skill's `
   say. The per-recipe notes are gone.
 - `altra-trading.md`: `availableAt` keeps the two exceptions that change its value; reporting
   estimated times moves to Result Validity.
-- `altra-v1-legacy.md`: the open-interest example makes one call and fails at the row limit; the
-  PIT checklist names `observed_at`.
+- `altra-v1-legacy.md`: shorter pointer after the example; the PIT checklist names `observed_at`.
 - `cases.json`: `target.backtest-data` checks the key rules and links, not each sentence.

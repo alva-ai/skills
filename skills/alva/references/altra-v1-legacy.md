@@ -524,21 +524,27 @@ dataGraph.registerRawData({
   fields: [num("sumOpenInterestValue")],
   fn: (fromExclusive, toInclusive) => {
     // Altra passes milliseconds; Arrays takes Unix seconds, both ends inclusive.
-    // The data starts in 2020; a start_time near 0 is rejected.
+    // The data starts in 2020. One call returns at most 1000 daily rows, so split.
     const start = Math.max(Math.floor(fromExclusive / 1000) + 1, 1577836800);
     const end = Math.floor(toInclusive / 1000);
-    const resp = http.syncFetch(
-      `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&time_type=OBSERVED_AT&start_time=${start}&end_time=${end}&interval=1d&limit=1000`,
-      { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
-    );
-    const result = JSON.parse(resp.text());
-    if (!result.success) {
-      throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+    const step = 900 * 86400;
+    const rows = [];
+    for (let from = start; from <= end; from += step) {
+      const to = Math.min(from + step - 1, end);
+      const resp = http.syncFetch(
+        `${ARRAYS_BASE}/api/v1/crypto/open-interest?symbol=BTCUSDT&time_type=OBSERVED_AT&start_time=${from}&end_time=${to}&interval=1d&limit=1000`,
+        { headers: { Authorization: "Bearer " + ARRAYS_JWT } },
+      );
+      const result = JSON.parse(resp.text());
+      if (!result.success) {
+        throw new Error("getOpenInterest failed: " + JSON.stringify(result));
+      }
+      if (result.data.length >= 1000) throw new Error("Row limit reached: use a smaller step");
+      rows.push(...result.data);
     }
-    if (result.data.length >= 1000) throw new Error("Row limit reached: split the range");
 
     return {
-      data: result.data
+      data: rows
         .map((d) => ({
           date: d.observed_at * 1000, // MUST use the observation time for PIT safety
           sumOpenInterestValue: d.sum_open_interest_value,
