@@ -212,9 +212,11 @@ endpoint's current document and follow its **Backtest** line:
 - Do not start before the first usable cutoff. It is usually measured on one
   symbol, so check the first available data for yours. When the line gives no
   start, check that the data covers your range.
-- Correct a 400 and retry a timeout as in [Calling Arrays](#calling-arrays). A
-  cutoff that still fails is unavailable, not "no data". Never fill the gap with
-  current data.
+- Fix a 400 that names a malformed or missing parameter and retry a timeout as in
+  [Calling Arrays](#calling-arrays), but never move the cutoff later to make a
+  call succeed: a 400 can mean the data was not available yet. A cutoff that
+  still fails is unavailable, not "no data". Never fill the gap with current
+  data.
 
 Recipes that need the most care:
 
@@ -224,7 +226,8 @@ Recipes that need the most care:
   `RSI_14`. P/E, market cap and moving averages can show recalculated values at
   past dates.
 - Earnings dates (13): for the calendar as it stood at a past time, pass `as_of`
-  with `time_type=EVENT_DATE`, from 2026-04-01.
+  with `time_type=EVENT_DATE`, from 2026-04-01. Leave out reports dated before
+  2026-04-01: they can come back with later corrections.
 
 ## Common recipes
 

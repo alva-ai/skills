@@ -306,9 +306,13 @@ events: [
   ([Data For A Backtest](data-skills.md#data-for-a-backtest)). `availableAt` is the row's
   `observed_at`, when Arrays first had it, in Unix seconds (multiply by 1000), except:
   - The line says the content was usable later (parsed or fetched after `observed_at`): add
-    that delay.
-  - The row can be revised, or the response has no observation time (a price-target
-    consensus): fetch with the cutoff at a decision time and use that cutoff.
+    the delay it gives. When it gives none (SEC earnings releases), do not guess one: leave
+    the content out of a run where the time of day matters.
+  - The endpoint returns the version known at the cutoff, or the response has no observation
+    time (a price-target consensus): fetch with the cutoff at a decision time and use that
+    cutoff. Revisions stored as separate rows keep their own `observed_at`.
+  - Old values are overwritten: a corrected value keeps the original `observed_at`, and no
+    cutoff shows the earlier one. State that limit in the result.
   - `observed_at_source` is `inferred` or `published`: the time is an estimate. Say so in the
     result.
 - `(source, id)` identifies an event; a higher `revision` supersedes earlier ones. `payload` is
