@@ -480,7 +480,21 @@ Reuse catalog entity IDs already verified by a tool when the asset identity has
 not changed. If there is no specific asset mention or requested binding, leave
 entity IDs empty.
 
-Pass each ticker named in the body or by the author to `--tickers` in the
+A Thesis's assets are its investment targets, not every name in its body:
+
+- An asset the author takes a side on, plans to trade, or compares as a leg of
+  the call (long A over B: both).
+- With no such asset, the one the whole Thesis is about, such as a
+  [research Thesis](#research-theses)'s subject.
+- Any asset the author asks to attach, whatever its role in the body.
+
+Leave out an asset the body names only as an example, a comparison, a
+customer, supplier or competitor, or in passing. In "I'm bullish on $TSM.
+Whether Nvidia or AMD wins, TSMC makes the chips", the only asset is TSM.
+When an Update's body still names an asset the Thesis already has, keep it
+unless the author drops it. Do not list what you left out or ask about it.
+
+Pass each target's ticker to `--tickers` in the
 directions call below: the catalog looks it up without a model. Read
 `tickerMatches` before `returnPreview`: `RESOLVED` is selected and its
 `assetId` is in `returnPreview.stances`; `AMBIGUOUS` (BTC the ETF or the
@@ -491,7 +505,7 @@ every confirmed ID (a chosen candidate, a reused or discovered one) in
 `--entity-ids`.
 
 Only call `alva thesis asset-candidates --text '<exact body>'` without
-`--no-discovery` for an asset named without a ticker (a company name or a
+`--no-discovery` for a target named without a ticker (a company name or a
 description) or an `UNRESOLVED` ticker. It is a read-only fallback for missing
 IDs or ambiguous mentions; it runs model discovery and is slow, so run it at
 most once per body. Check its candidates against the stated asset; never
