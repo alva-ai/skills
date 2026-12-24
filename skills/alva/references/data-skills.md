@@ -213,6 +213,10 @@ rules below.
 
 ### 1. US equity price / history
 
+**In a backtest,** first read the **Backtest** line of `stocks-kline`
+([why](#data-for-a-backtest)), then send `time_type=OBSERVED_AT` and `end_time`
+on every request, repeats included. The examples below omit `time_type`.
+
 HTTP recipes 1–4 and 7–14 share this call, with the Arrays host fixed in the script.
 For an explicitly configured alternative, verify its current endpoint contract
 before adapting the host.
@@ -356,6 +360,10 @@ Each `data` item includes `symbol`, `name`, `exchange`, `is_listed`, `is_adr`,
 using it; no match is not proof that a security does not exist.
 
 ### 3. SEC earnings release
+
+**In a backtest,** first read the **Backtest** line of `sec-earnings-release`
+([why](#data-for-a-backtest)), then send `time_type=OBSERVED_AT` and `end_time`
+on every request, repeats included. The example below omits both.
 
 Contract: `arrays-data-api-equity-events sec-earnings-release`. Required:
 `symbol`, `period_type` (`quarterly` or `annual`), `fiscal_year`; quarterly

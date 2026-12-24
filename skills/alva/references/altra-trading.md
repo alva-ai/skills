@@ -5,6 +5,11 @@ backtest, portfolio simulation, signal, rebalance or order-logic strategy. One s
 definition runs both as a backtest and as a live strategy that persists its decisions, orders
 and equity to a Feed. Do not hand-roll trading loops: they easily introduce look-ahead bias.
 
+**Before the first Arrays request of a backtest,** read
+[Data For A Backtest](data-skills.md#data-for-a-backtest) and the **Backtest** line of each
+endpoint you call. Send the time parameters that line names on every request, repeats and
+gap-filling included.
+
 altra2 covers US, Hong Kong, Shanghai/Shenzhen and Korea equities and crypto spot and
 perpetuals on Binance and Hyperliquid. It also paper-trades Deribit BTC options, in simulation
 only ([Deribit BTC Options](#deribit-btc-options)).

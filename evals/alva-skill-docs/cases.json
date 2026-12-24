@@ -2696,6 +2696,27 @@
           ]
         },
         {
+          "file": "references/data-skills.md",
+          "heading": "1. US equity price / history",
+          "includes": [
+            "first read the **Backtest** line of `stocks-kline` ([why](#data-for-a-backtest)), then send `time_type=OBSERVED_AT` and `end_time` on every request"
+          ]
+        },
+        {
+          "file": "references/data-skills.md",
+          "heading": "3. SEC earnings release",
+          "includes": [
+            "first read the **Backtest** line of `sec-earnings-release` ([why](#data-for-a-backtest)), then send `time_type=OBSERVED_AT` and `end_time` on every request"
+          ]
+        },
+        {
+          "file": "references/altra-trading.md",
+          "heading": "Altra Trading Engine",
+          "includes": [
+            "Send the time parameters that line names on every request, repeats and gap-filling included"
+          ]
+        },
+        {
           "file": "references/altra-trading.md",
           "includes": [
             "`availableAt` is the row's `observed_at`",
