@@ -1438,8 +1438,8 @@ Refresh it only when the user asks for a refresh or for an Overview written now.
 A question about the Overview, a Thesis check or an old `updatedDate` is not such
 a request: answer from the read, and offer a refresh at most once if fresher
 content would help, saying it uses credits. A request to refresh is enough: do
-not ask for a second confirmation. Anyone who can read the Thesis can refresh
-it, not only its author.
+not ask for a second confirmation. Any signed-in reader of the Thesis can refresh
+it, not only its author; a group guest cannot.
 
 ```sh
 alva thesis overview refresh --id '<id>' --request-id '<new UUID>'
@@ -1447,9 +1447,14 @@ alva thesis overview refresh --id '<id>' --request-id '<new UUID>'
 
 The command returns at once. Tell the user that the refresh has started, that it
 uses this account's credits by actual usage if it updates the Overview, and that
-every reader of the Thesis will see the result. Then run `overview get` about
-every 30 seconds until its `refresh.state` is `DONE`. After about 5 minutes still
-`RUNNING`, say so, stop, and check again when they ask. Report the `outcome`:
+every reader of the Thesis will see the result. Follow it by repeating the exact
+command with the same request UUID about every 30 seconds until `state` is
+`DONE`: a repeat returns this refresh's current state and never starts or charges
+for a second one. Stop after about 5 minutes without `DONE`, whatever the state,
+say it is still unfinished, and check again the same way when they ask. Do not
+take the outcome from `overview get`: its `refresh` is the Thesis's newest one,
+which can be someone else's. Report this refresh's `outcome`, and read the new
+content with `overview get`:
 
 | `outcome` | Tell the user |
 |-----------|---------------|
@@ -1459,15 +1464,15 @@ every 30 seconds until its `refresh.state` is `DONE`. After about 5 minutes stil
 | `BUSY` | Another run held the Thesis; not charged. Offer another try later |
 
 A refused refresh starts nothing and charges nothing. By its `reason`:
-`THESIS_OVERVIEW_REFRESH_BUSY` means a run is already in progress: another
-reader's refresh, which `overview get` shows as `RUNNING` and this account does
-not pay for, or the daily run; read the result instead of asking again.
+`THESIS_OVERVIEW_REFRESH_BUSY` means another refresh or the daily run is already
+in progress; its result will show in `overview get`, so read that instead of
+asking again, and do not say who started or pays for it.
 `THESIS_OVERVIEW_REFRESH_UNAVAILABLE` means it cannot be refreshed now, usually
 around the daily run (about 07:30 to 08:10 New York) or because the Thesis's
 Overview is not set up yet. `INSUFFICIENT_CREDITS` means the account has no
-credits left. Say which one it is and do not retry in a
-loop. When an answer is lost, repeat the command with the same request UUID; a
-new one can start, and charge for, a second refresh.
+credits left. Say which one it is and do not retry in a loop. When an answer is
+lost, repeat the command with the same request UUID; a new one can start, and
+charge for, a second refresh.
 
 ### Notifications and Today
 

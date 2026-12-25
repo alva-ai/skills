@@ -2331,6 +2331,8 @@
             "every reader of the Thesis will see the result",
             "not charged",
             "do not retry in a loop",
+            "a repeat returns this refresh's current state and never starts or charges\nfor a second one",
+            "which can be someone else's",
             "repeat the command with the same request UUID"
           ]
         }
