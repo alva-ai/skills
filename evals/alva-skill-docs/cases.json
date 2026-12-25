@@ -2309,6 +2309,34 @@
       ]
     },
     {
+      "id": "target.thesis-overview-refresh",
+      "group": "target",
+      "target": "corpus",
+      "description": "An Overview question reads it; only a request to refresh spends credits, without a second confirmation, and the outcome and charge are reported.",
+      "file_includes": [
+        {
+          "file": "SKILL.md",
+          "includes": [
+            "[Overview](references/thesis.md#overview)",
+            "run it only when the user asks for one"
+          ]
+        },
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "alva thesis overview get --id '<id>'",
+            "alva thesis overview refresh --id '<id>' --request-id '<new UUID>'",
+            "Refresh it only when the user asks",
+            "do not ask for a second confirmation",
+            "every reader of the Thesis will see the result",
+            "not charged",
+            "do not retry in a loop",
+            "repeat the command with the same request UUID"
+          ]
+        }
+      ]
+    },
+    {
       "id": "target.thesis-platform-tracking",
       "group": "target",
       "target": "corpus",
