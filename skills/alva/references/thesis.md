@@ -543,7 +543,7 @@ Otherwise read `returnPreview`:
   whether the return stays off or the author turns it on without a
   direction; a failed or rate-limited call always stops publication. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
-- `askSwitch` true lets the author turn off the return on an Update.
+- `askSwitch` true lets the author turn off the return.
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
   so its return holds at its current value until a later Update adds one. It
   publishes like any other Update; do not ask for a separate confirmation or
@@ -790,8 +790,8 @@ whenever the Agent drafts or paraphrases any text, adds any ticker absent from
 that preview or resolves a new ticker, changes the return setting
 (`--track-return`), cannot store a requested direction under the Thesis's
 return state (for example, setting a direction on a research Thesis whose
-return is off), or, for a Thesis without a Trader,
-opens or reverses a long or short on an Update or Remix
+return is off), opens or reverses a long or short on an Update or Remix
+of a Thesis without a Trader,
 without explicit weights from the author (even for a single ticker, including
 one listed with no direction: shares reset to equal and fully invested, so any
 cash would be invested), changes a share while an

@@ -1918,7 +1918,7 @@ const MUTATIONS = [
   {
     id: "thesis-single-ticker-reversal-direct-publishes",
     file: "references/thesis.md",
-    remove: "opens or reverses a long or short on an Update or Remix\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
+    remove: "opens or reverses a long or short on an Update or Remix\nof a Thesis without a Trader,\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
     replacement: "reverses a direction on an Update that holds other tickers",
     expectFailedCases: ["target.thesis-confirm-with-exact-override"],
   },
