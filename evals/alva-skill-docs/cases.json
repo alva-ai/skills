@@ -101,7 +101,7 @@
             "A Thesis of the user's own is\n   remixed the same way, into a new Thesis; do not offer an Update instead.",
             "when the source is their own, say “你之前的观点” / \"your earlier\nthesis\"",
             "Using it as is goes straight to the publication preview",
-            "Keep the\n   source's weights only while its assets and directions are unchanged",
+            "Keep the\n   source's weights only while its assets and directions are unchanged\n   and the new draft gets no Trader",
             "Images are not copied.",
             "Every copied claim becomes the user's own; [Authorship](#authorship)",
             "“改写自 alice 的观点” / \"Remixed from alice's thesis\"",
@@ -3020,7 +3020,7 @@
             "with a blank line between paragraphs",
             "touches only what the author asked to change",
             "a length or format the author asked for wins over the defaults here",
-            "The first line always names the asset or theme and the author's direction\n  (for a [research Thesis](#research-theses), the subject it follows).",
+            "The first line names the asset or theme and any direction the author gave. Without a direction, lead with the subject it follows.",
             "tests, risks, data or framing, goes in Notes as a suggestion.",
             "Keep it short: about 50 words (about 100 Chinese characters)",
             "Lead into it with at most one short line"
@@ -3330,7 +3330,7 @@
             "`stance`). Publish exactly these in `--entity-stances`.",
             "If any is `UNKNOWN`",
             "do not publish",
-            "When the author asks to publish without a return and `askSwitch` is true",
+            "on Create or when `askSwitch` is true show",
             "--track-return false",
             "The author can correct a direction.",
             "the Agent never changes a direction on its own",
@@ -3338,11 +3338,11 @@
             "do not block publication",
             "name the change in the preview",
             "A relative call",
-            "has no direction and no\n  return",
+            "has no direction. Say so in one line.",
             "lastLegRemoved",
             "THESIS_RETURN_SWITCH_FINAL",
             "Never send\n`UNKNOWN` to clear a direction",
-            "also\nfor the last long or short",
+            "on an Update publishes as an exit, also for the last long or short",
             "returns a Thesis whose\n`currentVersion.id` is still the `--expected-author-version-id` you sent,\nnothing was stored",
             "THESIS_ARCHIVED",
             "发布这条 Update 会同时取消归档",
@@ -3351,7 +3351,7 @@
             "alva thesis return --id '<thesis id>' [--detail]",
             "the total cannot be added up from Update returns",
             "“收益：关闭” / \"Return: off\"",
-            "publish with `--track-return false` only after they confirm that preview",
+            "Only publish with `--track-return false` after they confirm that preview",
             "Answer only\nwhat the user asks about; do not volunteer how returns are measured.",
             "“看多 / 看空 / 无方向”",
             "“Bullish / Bearish / No direction”",
@@ -3382,6 +3382,14 @@
           ]
         },
         {
+          "file": "references/agent-routine.md",
+          "includes": [
+            "let the user pick Long, Short or No direction",
+            "with its direction as Long, Short or No direction"
+          ],
+          "excludes": ["Long, Short or Not tracked"]
+        },
+        {
           "file": "SKILL.md",
           "includes": [
             "[Thesis return](references/thesis.md#thesis-return)"
@@ -3390,22 +3398,70 @@
       ]
     },
     {
+      "id": "target.thesis-new-trader",
+      "group": "target",
+      "target": "corpus",
+      "description": "A new Trader starts in cash, can ask questions and has no return before its first fill. The author may opt out before creation. Only Signal uses trade modes.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "Run this even for a new Thesis with no assets",
+            "On **Create**, `tracking` `ON` means a Trader",
+            "even with `NONE` or no ticker",
+            "on Create or when `askSwitch` is true show",
+            "up to 45 minutes. Trader Agent then starts with cash and may ask questions.",
+            "for a new Trader, say it starts in cash",
+            "When `thesis get` returns `tradingMode` `TRADER` on creation",
+            "Trader Agent 开始模拟交易",
+            "Trader Agent starts paper trading",
+            "manual, auto and yolo do not apply",
+            "paper account's return since its first\nfill",
+            "While `return` or its `firstFillAt` is null, there is no return yet",
+            "even with `tracking` `ON` or a value of zero",
+            "the first fill it holds only cash",
+            "Use `trade-mode` and `proposals` commands only for `SIGNAL`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target.thesis-trader-update",
+      "group": "target",
+      "target": "corpus",
+      "description": "Trader Updates keep the author's directions, carry chat sizing in the body and leave the actual holdings to Trader Agent.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "with `tradingMode` `TRADER` in `thesis get`, `returnPreview.stances` is\nempty",
+            "Keep retained directions from `currentVersion.assets`",
+            "Use `NONE` for a new ticker without a\ndirection",
+            "For a Trader, include sizing in the body. If the author gave a size only in chat, propose adding it to the body",
+            "Omit this line on\n  a `TRADER` Update",
+            "assets from `currentVersion.assets` for `TRADER`",
+            "`return.allocation` (`--detail`) shows what Trader Agent holds"
+          ]
+        }
+      ]
+    },
+    {
       "id": "target.thesis-research",
       "group": "target",
       "target": "corpus",
-      "description": "A user who wants to follow a subject without a view is offered a research Thesis, not pushed to a side; its preview says it tracks no return and records no direction; a view or a return request offers an Update that turns the return on.",
+      "description": "A user can follow a subject without taking a side. Use the preview or an explicit opt-out to identify a research Thesis. It records no direction and can later start tracking.",
       "file_includes": [
         {
           "file": "SKILL.md",
           "includes": [
-            "[research Thesis](references/thesis.md#research-theses), never push for a side"
+            "[Thesis](references/thesis.md#thesis-discussion), never push for a side"
           ]
         },
         {
           "file": "references/thesis.md",
           "includes": [
             "#### Research Theses",
-            "is not pushed to pick a side: offer a\n[research Thesis](#research-theses).",
+            "can follow it as a Thesis without\npicking a side.",
             "- `research`: publishing the draft as is makes or keeps a",
             "When `research` is true and the return stays off, an `UNKNOWN` stance does\n  not stop publication",
             "“收益：不计算（研究类 thesis）” / \"Return: not tracked (research Thesis)\"",
@@ -3476,7 +3532,7 @@
             "When a publish reply to an earlier full Create or Update\npublication preview also specifies exact, unambiguous changes from this closed\nlist—a listed ticker's direction, removing a listed ticker, visibility, Signal\nfilters on Create, explicit valid position weights, or a verbatim wording\nswap/deletion supplied word for word by the author—apply them and publish\ndirectly without a second preview",
             "This exception applies only to Create and Update\npublication previews, not to rebalance proposals (modifying a proposal's\nweights or terms starts a normal Update preview) or to an existing Thesis's\nseparate `signal-preferences set` confirmation.",
             "Still show a new preview\nwhenever the Agent drafts or paraphrases any text, adds any ticker absent from\nthat preview or resolves a new ticker, changes the return setting\n(`--track-return`), cannot store a requested direction under the Thesis's\nreturn state",
-            "opens or reverses a long or short on an Update or Remix\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
+            "opens or reverses a long or short on an Update or Remix\nof a Thesis without a Trader,\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
             "implicitly changes other tickers' positions without explicit\nweights from the author",
             "Only when publishing applied a direct-publish override\nunder [Confirmation](#confirmation) (outside onboarding, which still uses its\nverbatim sentence), name that applied override in one short phrase.",
             "proceed without asking again (or apply a direct-publish override under\n[Confirmation](#confirmation))"
@@ -3542,7 +3598,7 @@
             "**Hide it from others, or show it again**: `set-visibility`; no Update.",
             "set-signal-enabled --id <id> --enabled\n  false",
             "The return is unaffected.",
-            "possible only while `tracking` is `UNSET`",
+            "follow `askSwitch` in the Update preview",
             "**Bring back an archived Thesis**: an Update with `--archived false`",
             "Lead with archiving",
             "archive only after the author accepts",
@@ -3981,8 +4037,9 @@
             "Leave out Visibility,\n  Positions, Signals and the Thesis return line (except a\n  [research Thesis](#research-theses)'s)",
             "\"Want me to\n  publish it, or change anything?\"",
             "“发布” / \"Publish\" and “再改改” / \"Change something\"",
-            "and publish\n  with the return on",
-            "Say this sentence word for word",
+            "Keep the preview's return\n  setting by default. Honor an explicit opt-out",
+            "For `tradingMode` `TRADER`, use the Trader sentence",
+            "For `SIGNAL`, say this sentence word for word",
             "\"Published. I'm already reading sources for it, and its simulated return\n  starts today.\"",
             "“已发布。我已经开始为它阅读资料，模拟收益从今天开始计算。”",
             "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`",
@@ -4158,7 +4215,7 @@
             "**Visibility**, only when private (public is the default), or when the\n  Thesis carries images: then show it as public",
             "**Signals**, only when the author limited them",
             "**Notes**, only when something needs the author's attention.",
-            "The Thesis return is on by default and the preview does not mention it."
+            "Leave `--track-return` out by default."
           ]
         },
         {
