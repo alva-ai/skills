@@ -868,6 +868,27 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-trader-update-clears-directions",
+    file: "references/thesis.md",
+    remove: "Keep retained directions from `currentVersion.assets`",
+    replacement: "Clear all retained directions",
+    expectFailedCases: ["target.thesis-trader-update"],
+  },
+  {
+    id: "thesis-new-trader-requires-a-direction",
+    file: "references/thesis.md",
+    remove: "even with `NONE` or no ticker",
+    replacement: "only with a long or short ticker",
+    expectFailedCases: ["target.thesis-new-trader"],
+  },
+  {
+    id: "thesis-new-trader-promises-return-at-creation",
+    file: "references/thesis.md",
+    remove: "paper account's return since its first\nfill",
+    replacement: "return since publication",
+    expectFailedCases: ["target.thesis-new-trader"],
+  },
+  {
     id: "thesis-onboarding-return-clause-unless-off",
     file: "references/thesis.md",
     remove: "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`;",
@@ -975,7 +996,7 @@ const MUTATIONS = [
   {
     id: "thesis-onboarding-offers-turn-off",
     file: "references/thesis.md",
-    remove: "and publish\n  with the return on.",
+    remove: "Keep the preview's return\n  setting by default. Honor an explicit opt-out",
     replacement: "and add \"Turn off return and publish\" when `askSwitch` is true.",
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
@@ -1897,7 +1918,7 @@ const MUTATIONS = [
   {
     id: "thesis-single-ticker-reversal-direct-publishes",
     file: "references/thesis.md",
-    remove: "opens or reverses a long or short on an Update or Remix\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
+    remove: "opens or reverses a long or short on an Update or Remix\nof a Thesis without a Trader,\nwithout explicit weights from the author (even for a single ticker, including\none listed with no direction: shares reset to equal and fully invested, so any\ncash would be invested)",
     replacement: "reverses a direction on an Update that holds other tickers",
     expectFailedCases: ["target.thesis-confirm-with-exact-override"],
   },
