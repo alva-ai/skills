@@ -868,6 +868,13 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-trader-update-clears-directions",
+    file: "references/thesis.md",
+    remove: "Keep retained directions from `currentVersion.assets`",
+    replacement: "Clear all retained directions",
+    expectFailedCases: ["target.thesis-trader-update"],
+  },
+  {
     id: "thesis-new-trader-requires-a-direction",
     file: "references/thesis.md",
     remove: "even with `NONE` or no ticker",

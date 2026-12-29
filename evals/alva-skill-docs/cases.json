@@ -101,7 +101,7 @@
             "A Thesis of the user's own is\n   remixed the same way, into a new Thesis; do not offer an Update instead.",
             "when the source is their own, say “你之前的观点” / \"your earlier\nthesis\"",
             "Using it as is goes straight to the publication preview",
-            "Keep the\n   source's weights only while its assets and directions are unchanged",
+            "Keep the\n   source's weights only while its assets and directions are unchanged\n   and the new draft gets no Trader",
             "Images are not copied.",
             "Every copied claim becomes the user's own; [Authorship](#authorship)",
             "“改写自 alice 的观点” / \"Remixed from alice's thesis\"",
@@ -3420,6 +3420,14 @@
           ]
         },
         {
+          "file": "references/agent-routine.md",
+          "includes": [
+            "let the user pick Long, Short or No direction",
+            "with its direction as Long, Short or No direction"
+          ],
+          "excludes": ["Long, Short or Not tracked"]
+        },
+        {
           "file": "SKILL.md",
           "includes": [
             "[Thesis return](references/thesis.md#thesis-return)"
@@ -3439,7 +3447,7 @@
             "Run this even for a new Thesis with no assets",
             "On **Create**, `tracking` `ON` means a Trader",
             "even with `NONE` or no ticker",
-            "opt out when `tracking` is `ON` and `askSwitch` is false",
+            "on Create or when `askSwitch` is true show",
             "up to 45 minutes. Trader Agent then starts with cash and may ask questions.",
             "for a new Trader, say it starts in cash",
             "When `thesis get` returns `tradingMode` `TRADER` on creation",
@@ -3447,7 +3455,30 @@
             "Trader Agent starts paper trading",
             "manual, auto and yolo do not apply",
             "paper account's return since its first\nfill",
-            "`tracking` `ON` with `return` null is normal"
+            "While `return` or its `firstFillAt` is null, there is no return yet",
+            "even with `tracking` `ON` or a value of zero",
+            "the first fill it holds only cash",
+            "Use `trade-mode` and `proposals` commands only for `SIGNAL`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target.thesis-trader-update",
+      "group": "target",
+      "target": "corpus",
+      "description": "Trader Updates keep the author's directions, carry chat sizing in the body and leave the actual holdings to Trader Agent.",
+      "file_includes": [
+        {
+          "file": "references/thesis.md",
+          "includes": [
+            "with `tradingMode` `TRADER` in `thesis get`, `returnPreview.stances` is\nempty",
+            "Keep retained directions from `currentVersion.assets`",
+            "Use `NONE` for a new ticker without a\ndirection",
+            "For a Trader, include sizing in the body. If the author gave a size only in chat, propose adding it to the body",
+            "Omit this line on\n  a `TRADER` Update",
+            "assets from `currentVersion.assets` for `TRADER`",
+            "`return.allocation` (`--detail`) shows what Trader Agent holds"
           ]
         }
       ]

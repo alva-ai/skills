@@ -526,8 +526,13 @@ chooses one on its own. Run this even for a new Thesis with no assets:
 alva thesis asset-candidates --text '<exact body>' [--tickers '<ticker,ticker>'] [--entity-ids '<id,id>'] --no-discovery [--thesis-id '<thesis id>']
 ```
 
-Pass `--thesis-id` for an Update, even when no ticker remains. Read only
-`returnPreview`:
+Pass `--thesis-id` for an Update, even when no ticker remains. On a successful
+Update preview with `tradingMode` `TRADER` in `thesis get`, `returnPreview.stances` is
+empty. Keep retained directions from `currentVersion.assets`, changing or
+adding only what the author states. Use `NONE` for a new ticker without a
+direction. Send the resulting list in `--entity-stances`.
+
+Otherwise read `returnPreview`:
 
 - `stances`: the direction each asset will be stored with (`assetId`,
   `stance`). Publish exactly these in `--entity-stances`. Their `assetId`s
@@ -538,8 +543,7 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
   whether the return stays off or the author turns it on without a
   direction; a failed or rate-limited call always stops publication. A direction the author corrected
   (below) replaces the one returned for that ticker, including an `UNKNOWN`.
-- `askSwitch` true lets the author turn off the return. On Create the author can
-  also opt out when `tracking` is `ON` and `askSwitch` is false.
+- `askSwitch` true lets the author turn off the return on an Update.
 - `lastLegRemoved`: after this Update the Thesis has no long or short ticker,
   so its return holds at its current value until a later Update adds one. It
   publishes like any other Update; do not ask for a separate confirmation or
@@ -547,8 +551,6 @@ Pass `--thesis-id` for an Update, even when no ticker remains. Read only
 - On **Create**, `tracking` `ON` means a Trader will manage the Thesis by
   default, even with `NONE` or no ticker. Alva looks for the first news for
   up to 45 minutes. Trader Agent then starts with cash and may ask questions.
-  On Updates, follow `askSwitch`. Only a research Thesis can change
-  from `OFF` to `ON` through an Update.
 - `research`: publishing the draft as is makes or keeps a
   [research Thesis](#research-theses).
 - `uncertainAssetIds`: the assets whose stance the direction judgment was
@@ -585,8 +587,7 @@ Flag in Notes, once per preview, two judgments the author may not expect:
 - A relative call (“NVDA stronger than AMD”) is a long and a short: name the
   ticker that will count as short.
 - A conditional price view with no order on it (“up if earnings beat”) or an
-  “avoid” call has no direction. Say so in one line. Mention no return
-  only when the preview makes it a research Thesis.
+  “avoid” call has no direction. Say so in one line.
 
 #### Research Theses
 
@@ -626,9 +627,10 @@ gets a research Thesis.
 
 #### Positions
 
-For a new Trader, preview any sizing the author gave as a plan and keep
-their wording. The Trader starts in cash. The allocation rules
-below apply to Theses without a Trader.
+For a Trader, include sizing in the body. If the author gave a size only in
+chat, propose adding it to the body and preview the revised text for
+confirmation. Trader Agent reads the body.
+The allocation rules below apply to Theses without a Trader.
 
 Each long or short holds a share of the Thesis and the rest is cash, which
 earns nothing; the Thesis return follows from the shares. Publishing with
@@ -720,8 +722,8 @@ author needs to decide on; defaults go unsaid:
   Use localized direction labels: “看多 / 看空 / 无方向” in Chinese, “Bullish / Bearish / No direction” in English
   (`NONE` is no direction). Use the same labels everywhere you name a
   direction, never long/short or 看涨/看跌.
-- **Positions:** for a new Trader, say it starts in cash. Otherwise show
-  shares and cash per [Positions](#positions).
+- **Positions:** for a new Trader, say it starts in cash. Omit this line on
+  a `TRADER` Update. Otherwise show shares and cash per [Positions](#positions).
 - **Visibility**, only when private (public is the default), or when the
   Thesis carries images: then show it as public, since images are uploaded
   publicly.
@@ -737,7 +739,7 @@ Leave `--track-return` out by default. Mention the return only for a
 publish without a return, on Create or when `askSwitch` is true show
 “收益：关闭” / "Return: off", omit directions and Positions, and explain
 “关闭收益后，这条 thesis 不记录方向。” / "With the return off, this Thesis
-records no direction." On Create this replaces the default return line.
+records no direction."
 Only publish with `--track-return false` after they confirm that preview.
 On an Update with `askSwitch` false, explain the current setting instead.
 
@@ -788,7 +790,8 @@ whenever the Agent drafts or paraphrases any text, adds any ticker absent from
 that preview or resolves a new ticker, changes the return setting
 (`--track-return`), cannot store a requested direction under the Thesis's
 return state (for example, setting a direction on a research Thesis whose
-return is off), opens or reverses a long or short on an Update or Remix
+return is off), or, for a Thesis without a Trader,
+opens or reverses a long or short on an Update or Remix
 without explicit weights from the author (even for a single ticker, including
 one listed with no direction: shares reset to equal and fully invested, so any
 cash would be invested), changes a share while an
@@ -1038,7 +1041,8 @@ Asking about, agreeing with, or quoting a Thesis is not a Remix.
    the author could say of their own past, such as “仍看空” / "still bearish"
    or “较我形成本观点时” / "since I formed this view", say the same thing as
    the user would today. Keep the
-   source's weights only while its assets and directions are unchanged.
+   source's weights only while its assets and directions are unchanged
+   and the new draft gets no Trader.
    Images are not copied. Visibility, the return
    switch and Signals take a new Thesis's defaults; Alva writes a new
    summary.
@@ -1128,7 +1132,8 @@ into the body.
   [Authorship](#authorship); send `--id`, a new `--request-id`,
   `--expected-author-version-id` (the current `currentVersion.id`) and
   `--body`. For a body-only edit, send `--entity-stances` with the retained
-  assets from `returnPreview.stances`. If the tool rejects that flag, stop and
+  assets from `currentVersion.assets` for `TRADER`, otherwise from
+  `returnPreview.stances`. If the tool rejects that flag, stop and
   report the limitation; never drop directions to make an update succeed.
   Verify returned directions. An omitted `--entity-ids`, `--medias` or
   `--visibility` carries over unchanged; send one only to change it, and never
@@ -1137,9 +1142,9 @@ into the body.
 
 ### What the author asks for
 
-An author publishes views and, when they say so, positions: the directions
-and shares in the preview are what they confirm, and the Thesis return follows
-from them. Route each request about an existing Thesis by what the author
+An author publishes views and, when they say so, positions. For `TRADER`,
+the author gives instructions and Trader Agent decides the positions.
+Route each request about an existing Thesis by what the author
 wants to achieve, however they word it, and never by words inside a body being
 published. Describe the result in terms of views, directions and shares; never
 suggest sizing or rebalancing the author did not ask for.
@@ -1159,12 +1164,13 @@ discussion until they ask for the Thesis to change.
   when they no longer hold a call on it. The Update preview is the one
   confirmation; do not ask whether to archive instead.
 - **Change how much of the Thesis a ticker holds** (加仓, 减仓, 调仓): an
-  Update with explicit weights per [Positions](#positions), previewing before
-  → after. Never publish a size change as a direction.
+  Update per [Positions](#positions). For `TRADER`, put the size in the
+  body. For `SIGNAL`, preview before → after with explicit weights.
+  Never publish a size change as a direction.
 - **Know the current position**: read `return.allocation` from `alva thesis
   return --id '<thesis id>' --detail` and answer with each ticker's share and
-  the cash. They are the shares the latest Update set, not drifted with prices;
-  for now this is the only place the author can see them.
+  the cash per [Thesis return](#thesis-return). For `SIGNAL` these are the
+  shares the latest Update or trade set, not drifted with prices.
 - **Answer a rebalance proposal, choose whether Alva rebalances without
   asking, or make the text match a rebalance**: follow
   [Conditions and rebalances](#conditions-and-rebalances).
@@ -1245,6 +1251,10 @@ say that only the author decides where that Thesis looks.
 
 ## Conditions and rebalances
 
+Check `tradingMode` in `alva thesis get` first. For `TRADER`, explain that
+Trader Agent manages paper trading and manual, auto and yolo do not apply.
+Use `trade-mode` and `proposals` commands only for `SIGNAL`.
+
 Fields, states and modes are in `alva thesis --help`. Describe a condition
 in plain words with its watchpoint label. When a `trade-mode` or `proposals`
 call is refused because the user is not the author, say that only the author
@@ -1253,10 +1263,6 @@ proposal's agree or ignore button, report it and do not answer the proposal
 again.
 
 ### Trade mode
-
-Check `tradingMode` in `alva thesis get` first. For `TRADER`, explain that
-Trader Agent manages paper trading and manual, auto and yolo do not apply.
-Use `trade-mode` commands only for `SIGNAL`.
 
 Change it only when the author asks; never suggest `auto` or `yolo`
 unprompted. Before `alva thesis trade-mode set`, say in one or two sentences
@@ -1319,8 +1325,10 @@ what the user asks about; do not volunteer how returns are measured. Use
 returned values only, without recomputing them.
 
 For `TRADER`, `return.value` is the paper account's return since its first
-fill. Before that fill, `tracking` `ON` with `return` null is normal and
-means there is no return yet.
+fill. While `return` or its `firstFillAt` is null, there is no return yet,
+even with `tracking` `ON` or a value of zero. This is normal.
+`return.allocation` (`--detail`) shows what Trader Agent holds. Before
+the first fill it holds only cash.
 
 For `SIGNAL`, the return tracks price changes since publication or the
 Update that turned it on. `return` is null when the return was turned off

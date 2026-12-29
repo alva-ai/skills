@@ -13,8 +13,12 @@ can also have tracking on and no return yet.
 - Read the published trading mode for the completion message, return and
   trade controls. A Trader starts in cash after the first news search. Its
   return starts at the first fill. Manual, auto and yolo apply to Signal.
-- Keep Update rules, confirmation and the existing completion card. The two
-  slim references carry the creation guidance separately.
+- Keep stored directions on Trader Updates and confirm sizing in the body.
+  A Remix with a new Trader starts in cash. Use actual holdings and the first
+  fill for position and return questions. Preserve Signal rules, confirmation
+  and the existing completion card.
+- Label a missing direction as such in the routine. The two slim references
+  cover creation and carrying sizing from chat into the body separately.
 
 ## Verification
 

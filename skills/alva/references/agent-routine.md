@@ -90,7 +90,7 @@ must not contain them.
   then use `returnPreview.stances` (no `returnPreview` counts as a failed call); a
   failed call → try once more.
   `UNKNOWN` is an answer, not a failure: show that asset as "direction not
-  judged" and let the user pick Long, Short or Not tracked, or leave it out;
+  judged" and let the user pick Long, Short or No direction, or leave it out;
   never pick one yourself. Keep the others with their directions. No asset
   keeps a direction, or the call fails again → still offer the view, saying it
   would be published with no assets and no directions; ask whether to publish
@@ -98,7 +98,7 @@ must not contain them.
 
 **User present** → one confirmation with two parts: "Save to your Alva memory?"
 (bullets) and "Publish as theses?" (a checklist: each body in full, each asset
-with its direction as Long, Short or Not tracked in the user's language, and
+with its direction as Long, Short or No direction in the user's language, and
 any Notes). Tell them plainly: every thesis is published private by default;
 they can make any of them public now, and can change it later in the Alva app
 or by asking you (`alva thesis set-visibility --id <id> --visibility public|private`).
