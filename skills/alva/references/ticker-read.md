@@ -1,7 +1,8 @@
 # Ticker Read
 
 Use this reference for company analysis, earnings interpretation, investor
-focus, an unusual move, a catalyst check, or a comparison of what changed.
+focus, an unusual move, a catalyst check, market-wide breaking news, or a
+comparison of what changed.
 Standalone price and security-identity lookups use [data-skills.md](data-skills.md).
 Treat these as first-tier ticker-read sources: check
 the matching official Platform Data method before generic search, then add Data
@@ -21,7 +22,7 @@ and asking.
 
 ## Source Router
 
-The five official methods form two lanes. Fetch the selected method's current
+The four official methods form two lanes. Fetch the selected method's current
 instructions from Skillhub before first use; reuse applicable instructions
 already read in this session. Refresh on an environment change or contract
 mismatch, since contracts and public paths can change.
@@ -36,7 +37,9 @@ primary ticker-state source for hour-scale tracking, not a live quote.
 | --- | --- | --- |
 | `alva/company-anomaly-read` | Primary intraday/hourly-scale tracking: whether a covered US ticker is anomalous now, its current signal, the latest confirmed attribution in the active episode, or anomaly history. | Public read-only coverage is a curated roughly 3,000-symbol US universe with roughly 15-minute checks during US market hours. A quiet state does not prove that price was flat or that no news exists. |
 | `alva/what-investors-are-looking-for` | An explicit raw WILF-card request, or compatibility fallback when Markets Narrative is unavailable. | Markets Narrative is the default reader for ordinary investor-focus questions. Per-ticker WILF cards cover roughly 2,960 symbols; the feed contains generated card content, not prices, charts, fundamentals, or raw source documents. During the catalog rename rollout, the active profile may still expose it as `alva/wilf`. |
-| `alva/query-breaking-news-feed` | Current macro/cross-market event discovery that may explain market, sector, or highly watched-company behavior. | It is not a company-by-company news feed. Missing coverage means the feed did not surface a matching event, not that no event exists. |
+
+For macro and cross-market events, read [Market backdrop](#market-backdrop)
+directly; it needs no Skillhub method.
 
 ### Build-on-demand lane
 
@@ -134,6 +137,33 @@ Markets returns the current backend view, not historical point-in-time truth.
 If the command is unavailable, continue with available sources; do not construct
 GraphQL, ALFS paths, owners, or environment mappings.
 
+### Market backdrop
+
+A public Platform Data feed of macro, rates, currency, commodity, geopolitical,
+broad-risk, and major-industry events, plus some crypto and highly watched
+company stories. Read it with
+`alva fs read --path '/alva/home/lake/feeds/market-backdrop/v1/data/backdrop/<stream>/<selector>'`:
+
+| Stream | Selector | Returns |
+| --- | --- | --- |
+| `breaking` | `@range/<startMs>..<endMs>` (Unix ms) | One record per event detected in that window. A non-null `updateOf` is the id of the earlier record it updates. |
+| `events` | `@last/1` | The latest snapshot: `items[]` of developing stories, each with dated `developments`. |
+| `themes` | `@last/1` | The latest snapshot of widely discussed topics. `items[]` can be empty, and discussion is not confirmation of an event. |
+
+Start with `breaking` for what just happened, with a window that fits the
+question: the last 24 hours by default, or since the last US market close when
+a weekend or holiday falls in between. Add `events` for how a story developed.
+It pauses overnight and while US markets are closed for a weekend or holiday, so
+check its `asOf` before calling it current. Its item times carry no zone and are
+US Eastern.
+
+Verify material claims against the linked `sources`; many are X posts. `affects`
+is an expected direction, not a measured price move.
+
+This is not a company-by-company news feed. On a miss, say it **did not surface
+a matching event**, not that nothing happened. After a miss or a failed read,
+continue with [News](search.md#news).
+
 ## Intent Routing
 
 ### Intraday and hourly-scale tracking
@@ -143,7 +173,7 @@ GraphQL, ALFS paths, owners, or environment mappings.
 2. Load and follow `alva/company-anomaly-read` first.
 3. Use its current-state or bounded-history workflow for the requested horizon,
    including its rules for keeping current and prior attributions distinct.
-4. Add Breaking News only when a current macro/sector event may explain the
+4. Add Market backdrop only when a current macro/sector event may explain the
    move. Add Markets Narrative only when investor context helps interpret it.
 
 A quiet state does not prove that price was flat. It means no anomaly rule
@@ -162,7 +192,7 @@ For every broad ticker read, check the Direct-read lane before generic search:
 3. Read Markets Narrative when the question needs current investor priorities,
    debate, competitive context, or recent changes. Report `asOf` and
    `generatedAt`.
-4. Query Breaking News when the user asks about recent catalysts, today's
+4. Read Market backdrop when the user asks about recent catalysts, today's
    context, or a move that may be market- or sector-driven.
 5. Use Data Skills for live price, returns, fundamentals, valuation, estimates,
    and peer facts, then apply the normal Complex Ask Router.
@@ -209,7 +239,7 @@ If the user declined that kind of offer earlier, pick the next that fits.
    explained, then run `alva/company-move-attribution` over the kept records. If
    either method is unavailable in the active profile, follow the Availability
    Gate instead of fabricating the missing workflow.
-4. Use `alva/query-breaking-news-feed` as a separate current macro/sector
+4. Use [Market backdrop](#market-backdrop) as a separate current macro/sector
    discovery check when relevant. Do not imply that its events were inputs to
    the no-web attribution run unless they are actually present in the supplied
    records.
@@ -225,22 +255,14 @@ fallback reaches WILF, report its `date` / `as_of` and `gaps`; never generate
 missing WILF coverage for a read-only request.
 
 When the question also asks what may matter today, combine the Narrative with
-`alva/query-breaking-news-feed` for current macro/cross-market event discovery.
-Verify material event claims against source entries marked
-`supports_event: true`; `sourceConfidence` and `primarySourceUrl` alone are not
-verification.
+[Market backdrop](#market-backdrop) for current macro/cross-market event
+discovery.
 
 ### Breaking events and catalysts
 
-Use `alva/query-breaking-news-feed` for recent macro, rates, currency,
-commodity, geopolitical, crypto, broad-risk, major-industry, and highly watched
-company events. Check the audit freshness; the method defines a latest audit as
-stale after 30 minutes.
-
-For a ticker or keyword miss, say the feed **did not surface a matching event**.
-Because it is not a company-by-company news feed, continue with ordinary
-company news or primary-source search when the question requires exhaustive
-company coverage.
+For recent market-wide or industry events, read [Market backdrop](#market-backdrop)
+first. When the question needs complete coverage of one company, add its own
+news from [News](search.md#news) and primary sources.
 
 ## Synthesis Gate
 
@@ -253,11 +275,11 @@ where they affect the conclusion.
 | Performance now | Data Skills | Price/return basis, as-of time, fundamentals or valuation periods. |
 | Investor focus | Markets Narrative; WILF only as compatibility fallback | Narrative `asOf` / `generatedAt`; on WILF fallback, weekly `date` / `as_of` and `gaps`. |
 | Anomaly state | Company Anomaly | Current timeline timestamp, active/quiet state, episode identity, and attribution timestamp. |
-| Current catalysts | Breaking News plus supporting sources | Observation/update time, whether a source supports the event, and coverage limits. |
+| Current catalysts | Market backdrop plus supporting sources | Publication and `asOf` time, whether a source supports the event, and coverage limits. |
 | Custom move explanation | Aggregate + Move Attribution | Records run time, supplied move basis, decomposition, dated evidence, and confidence. |
 
 Separate upstream facts, computed values, and model-generated analysis. A
 missing feed, source gap, quiet anomaly, or unsurfaced breaking event is a
 coverage statement, never a negative conclusion about the company. Synthesize
-the selected layers into one answer rather than returning five disconnected
+the selected layers into one answer rather than returning disconnected
 source summaries.

@@ -945,7 +945,6 @@
             "alva/company-move-attribution",
             "alva/company-data-aggregate",
             "alva/what-investors-are-looking-for",
-            "alva/query-breaking-news-feed",
             "Direct-read lane",
             "Build-on-demand lane",
             "Use `alva/company-anomaly-read` as the first direct-read check for intraday and hourly-scale market tracking"
@@ -970,9 +969,48 @@
             "[ticker-read.md](ticker-read.md) owns source selection",
             "alva/company-anomaly-read",
             "alva/what-investors-are-looking-for",
-            "alva/query-breaking-news-feed",
             "alva/company-data-aggregate",
             "alva/company-move-attribution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform-data.market-backdrop",
+      "group": "platform-data",
+      "target": "corpus",
+      "description": "Market-wide breaking events route to the public Market backdrop feed, with its streams, freshness limits and news fallback in one section, and the retired breaking-news method is gone.",
+      "excludes": [
+        "query-breaking-news-feed"
+      ],
+      "section_includes": [
+        {
+          "file": "SKILL.md",
+          "heading": "Routing",
+          "label": "market-wide news intent",
+          "includes": [
+            "market-wide breaking news"
+          ]
+        },
+        {
+          "file": "references/ticker-read.md",
+          "heading": "Market backdrop",
+          "label": "market backdrop contract",
+          "includes": [
+            "/alva/home/lake/feeds/market-backdrop/v1/data/backdrop/<stream>/<selector>",
+            "@range/<startMs>..<endMs>",
+            "or since the last US market close when a weekend or holiday falls in between",
+            "It pauses overnight and while US markets are closed",
+            "This is not a company-by-company news feed",
+            "After a miss or a failed read, continue with [News](search.md#news)"
+          ]
+        },
+        {
+          "file": "references/search.md",
+          "heading": "News",
+          "label": "news search pointer",
+          "includes": [
+            "[Market backdrop](ticker-read.md#market-backdrop)"
           ]
         }
       ]
