@@ -130,7 +130,7 @@ available with one plain sentence, rather than a routine closing question.
    signals, order logic, and rebalancing use Altra (`@alva/altra2`) with
    canonical trading pairs; v1 `FeedAltra` is deprecated (a Thesis's shares: [Positions](references/thesis.md#positions)). Interactive live orders
    require a dry run and explicit per-order confirmation; on a passkey-authorized [trading key](references/api/trading.md#trading-keys) the passkey signature is that confirmation.
-   Trading keys work in a scheduled task running as its owner and in the user's own conversations (Alva channel and IM direct chats; never group chats); in a conversation, ask for a key with `RequestTradingKey` (commands: `alva trading keys --help`).
+   Trading keys work in a scheduled task running as its owner and in the user's own conversations (Alva channel and IM direct chats; never group chats); in a conversation, ask for a key with `RequestTradingKey`, for yourself or for one of the user's own scheduled tasks ([how](references/api/trading.md#asking-for-a-tasks-key-in-chat); commands: `alva trading keys --help`).
    Scheduled execution may instead use the consent exception in [agent-schedules.md](references/agent-schedules.md); never apply it to chat.
 5. **Playbooks read live data.** Charts, tables, and metric cards read declared
    feeds in the browser via `AlvaToolkit.AlvaClient`. Freeze values only for an

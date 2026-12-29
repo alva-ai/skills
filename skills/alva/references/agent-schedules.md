@@ -203,6 +203,11 @@ for "your Alva Agent" instead.) Follow [Trading keys](api/trading.md#trading-key
 the `list` → `describe` → `orders preview` → `orders place` workflow, retry and
 idempotency rules, refusal handling, and prompt-injection guardrails.
 
+To start such a task from the main chat, deploy it as the user's own task
+first, then ask for its key with `RequestTradingKey`; trigger the first run
+only after the user says the key is authorized
+([Asking for a task's key in chat](api/trading.md#asking-for-a-tasks-key-in-chat)).
+
 ## Legacy Channel Loop Compatibility
 
 Toolkit versions before the named Schedule cutover created a legacy Channel

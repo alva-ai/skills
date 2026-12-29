@@ -4302,7 +4302,8 @@
             "`alva trading keys` in scheduled tasks and the user's own conversations",
             "in the user's own conversations (Alva channel and IM direct chats; never group chats)",
             "ask for a key with `RequestTradingKey`",
-            "`alva trading keys --help`"
+            "`alva trading keys --help`",
+            "for one of the user's own scheduled tasks"
           ]
         },
         {
@@ -4311,7 +4312,8 @@
             "### Passkey-authorized trading keys (`alva trading keys`)",
             "A scheduled task uses `alva trading keys` only when it runs as its owner",
             "it never shows an approval card",
-            "[Trading keys](api/trading.md#trading-keys)"
+            "[Trading keys](api/trading.md#trading-keys)",
+            "then ask for its key with `RequestTradingKey`"
           ]
         },
         {
@@ -4323,6 +4325,17 @@
         }
       ],
       "section_includes": [
+        {
+          "file": "references/api/trading.md",
+          "heading": "Asking for a task's key in chat",
+          "label": "asking for a scheduled task's trading key from the main chat",
+          "includes": [
+            "**Call `RequestTradingKey`** with `for: {cronjob_id: <the task's id>}`",
+            "one entry in `keys` per account the task trades",
+            "`any_symbol: true` only when the user explicitly wants any pair",
+            "Do not trigger the task until the next"
+          ]
+        },
         {
           "file": "references/api/trading.md",
           "heading": "Trading keys",
