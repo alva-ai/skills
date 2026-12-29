@@ -868,6 +868,20 @@ const MUTATIONS = [
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
   {
+    id: "thesis-new-trader-requires-a-direction",
+    file: "references/thesis.md",
+    remove: "even with `NONE` or no ticker",
+    replacement: "only with a long or short ticker",
+    expectFailedCases: ["target.thesis-new-trader"],
+  },
+  {
+    id: "thesis-new-trader-promises-return-at-creation",
+    file: "references/thesis.md",
+    remove: "paper account's return since its first\nfill",
+    replacement: "return since publication",
+    expectFailedCases: ["target.thesis-new-trader"],
+  },
+  {
     id: "thesis-onboarding-return-clause-unless-off",
     file: "references/thesis.md",
     remove: "Keep the simulated-return clause only when the published\n  Thesis's return `tracking` is `ON`;",
@@ -975,7 +989,7 @@ const MUTATIONS = [
   {
     id: "thesis-onboarding-offers-turn-off",
     file: "references/thesis.md",
-    remove: "and publish\n  with the return on.",
+    remove: "Keep the preview's return\n  setting by default. Honor an explicit opt-out",
     replacement: "and add \"Turn off return and publish\" when `askSwitch` is true.",
     expectFailedCases: ["target.thesis-onboarding-first-thesis"],
   },
